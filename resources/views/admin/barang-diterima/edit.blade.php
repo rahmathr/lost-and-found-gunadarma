@@ -30,7 +30,7 @@
         @include('admin.barang-diterima._form')
     </form>
 
-    {{-- Form pengelolaan foto berada di luar form edit untuk mencegah nested form. --}
+    {{-- Form pengelolaan foto berada di luar form edit untuk mencegah nested form. --}}
     @foreach ($barangTemuan->foto as $fotoLama)
         <form id="hapus-foto-barang-{{ $fotoLama->id_foto }}" method="POST" action="{{ route('admin.barang-diterima.foto.hapus', ['id' => $barangTemuan->id_barang, 'foto' => $fotoLama->id_foto]) }}" style="display:none">
             @csrf

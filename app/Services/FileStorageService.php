@@ -287,15 +287,14 @@ class FileStorageService
     }
 
     /**
-     * Membersihkan direktori lama dan prefix R2
-     * untuk perintah reset aplikasi.
+     * Membersihkan direktori pada disk yang aktif
+     * sesuai konfigurasi lingkungan aplikasi.
      */
     public function deleteDirectoryForReset(
         string $directory,
         string $type
     ): void {
         $this->validateType($type);
-
         $directory = $this->validatePath($directory);
 
         $allowedDirectories = $type === 'public'
@@ -308,29 +307,13 @@ class FileStorageService
             );
         }
 
-        // Bersihkan penyimpanan lokal lama.
-        $legacyDisk = $type === 'public'
-            ? 'public'
-            : 'local';
+        // Reset hanya menyentuh disk aktif pada lingkungan ini.
+        $disk = $this->configuredDisk($type);
 
-        $this->storageDisk($legacyDisk)->deleteDirectory($directory);
+        $directoryToDelete = Str::startsWith($disk, 'r2-')
+            ? 'r2/' . $directory
+            : $directory;
 
-        // Bersihkan direktori R2 jika konfigurasinya tersedia.
-        $r2Disk = $type === 'public'
-            ? 'r2-public'
-            : 'r2-private';
-
-        $r2Config = config("filesystems.disks.{$r2Disk}", []);
-
-        if (
-            !empty($r2Config['bucket']) &&
-            !empty($r2Config['key']) &&
-            !empty($r2Config['secret']) &&
-            !empty($r2Config['endpoint'])
-        ) {
-            $this->storageDisk($r2Disk)->deleteDirectory(
-                'r2/' . $directory
-            );
-        }
+        $this->storageDisk($disk)->deleteDirectory($directoryToDelete);
     }
 }
