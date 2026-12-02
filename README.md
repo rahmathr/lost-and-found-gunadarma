@@ -131,37 +131,19 @@ Buat database MySQL terlebih dahulu sebelum menjalankan migration.
 php artisan migrate
 ```
 
-### 7. Konfigurasi akun demo (opsional)
-
-Untuk membuat akun awal melalui seeder, tambahkan password demo pada `.env`:
-
-```env
-DEMO_ACCOUNT_PASSWORD=
-```
-
-Isi dengan password lokal yang kuat. Jangan memasukkan password asli ke repository.
-
-Jalankan:
-
-```bash
-php artisan db:seed
-```
-
-Seeder akun menggunakan `firstOrCreate()`. Akun yang sudah ada tidak akan diperbarui atau ditimpa password-nya.
-
-### 8. Instal dependensi frontend
+### 7. Instal dependensi frontend
 
 ```bash
 npm install
 ```
 
-### 9. Build asset frontend
+### 8. Build asset frontend
 
 ```bash
 npm run build
 ```
 
-### 10. Jalankan aplikasi
+### 9. Jalankan aplikasi
 
 ```bash
 php artisan serve
@@ -211,7 +193,6 @@ php artisan route:list
 - Jangan mengunggah backup database atau data pengguna.
 - Jangan memasukkan password, API key, maupun kredensial pribadi ke source code.
 - Gunakan password yang kuat.
-- Jangan menggunakan akun demo untuk lingkungan produksi.
 
 ## Struktur Role
 
