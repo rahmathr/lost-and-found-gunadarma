@@ -9,7 +9,7 @@ class KampusSeeder extends Seeder
 {
     public function run(): void
     {
-        Kampus::updateOrCreate(
+        Kampus::firstOrCreate(
             ['id_kampus' => 1],
             [
                 'nama_kampus' => 'Universitas Gunadarma',

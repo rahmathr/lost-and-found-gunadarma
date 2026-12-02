@@ -8,13 +8,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Data awal aplikasi: kampus dan akun petugas saja.
-        // Tidak membuat akun Pelapor maupun data transaksi contoh.
+        // Data dasar untuk pengembangan lokal.
         $this->call([
             KampusSeeder::class,
-            SuperAdminSeeder::class,
-            AdminKampusSeeder::class,
-            SatpamSeeder::class,
         ]);
     }
 }
