@@ -7,13 +7,13 @@ Lost & Found Gunadarma menyediakan sistem terpusat untuk pencatatan barang temua
 ## Fitur Utama
 
 ### 1. Super Admin
-- Dashboard lintas kampus.
+- Melihat dashboard lintas kampus.
 - Mengelola data kampus.
 - Mengelola akun Admin Kampus.
 - Melihat riwayat aktivitas sistem.
 
 ### 2. Admin Kampus
-- Dashboard pengelolaan kampus.
+- Melihat dashboard pengelolaan kampus.
 - Mengelola akun Satpam.
 - Memeriksa dan memvalidasi barang temuan.
 - Mengelola laporan kehilangan.
@@ -39,7 +39,7 @@ Lost & Found Gunadarma menyediakan sistem terpusat untuk pencatatan barang temua
 |---|---|
 | PHP | 8.3 atau lebih baru |
 | Laravel | 13 |
-| Database | SQLite atau MySQL |
+| Database | MySQL / MariaDB |
 | Frontend | Blade, HTML, CSS, JavaScript |
 | CSS Framework | Tailwind CSS 4 |
 | Build Tool | Vite 8 |
@@ -53,15 +53,16 @@ Pastikan perangkat sudah memiliki:
 - PHP 8.3 atau lebih baru.
 - Composer 2.
 - Node.js dan npm.
-- Database SQLite atau MySQL.
+- MySQL atau MariaDB.
 - Git.
+- XAMPP (disarankan untuk lingkungan pengembangan lokal Windows).
 
-## Instalasi
+## Installation
 
 ### 1. Clone repository
 
 ```bash
-git clone URL_REPOSITORY
+git clone https://github.com/rahmathr/lost-and-found-gunadarma.git
 ```
 
 Masuk ke folder proyek:
@@ -76,43 +77,31 @@ cd lost-and-found-gunadarma
 composer install
 ```
 
-### 3. Buat file environment
+### 3. Buat file Environment
 
-```bash
-cp .env.example .env
-```
+Salin `.env.example` menjadi `.env`.
 
-Untuk Windows PowerShell, jika perintah `cp` tidak tersedia:
+Untuk Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-### 4. Buat application key
+### 4. Buat Application Key
 
 ```bash
 php artisan key:generate
 ```
 
-### 5. Konfigurasi database
+### 5. Konfigurasi Database
 
-Buka file `.env`.
+Jalankan MySQL atau MariaDB melalui XAMPP, kemudian buat database:
 
-**Pilihan A: SQLite**
-
-```env
-DB_CONNECTION=sqlite
+```sql
+CREATE DATABASE lost_and_found_gunadarma;
 ```
 
-Pastikan file database tersedia:
-
-```powershell
-New-Item -ItemType File -Path database/database.sqlite -Force
-```
-
-**Pilihan B: MySQL**
-
-Sesuaikan konfigurasi berikut dengan database lokal:
+Periksa konfigurasi database di file `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -123,21 +112,25 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Buat database MySQL terlebih dahulu sebelum menjalankan migration.
+Sesuaikan username dan password dengan konfigurasi database lokal masing-masing.
 
-### 6. Jalankan migration
+### 6. Jalankan Migration
 
 ```bash
 php artisan migrate
 ```
 
-### 7. Instal dependensi frontend
+Migration membuat struktur tabel aplikasi. Perintah ini tidak membuat akun pengguna secara otomatis.
+
+**Penting:** Repository ini tidak menyediakan akun demo atau password default. Jangan menjalankan seeder akun lama atau membuat akun dengan password tetap. Proses provisioning akun Super Admin pertama harus menggunakan mekanisme yang aman dan telah diotorisasi.
+
+### 7. Instal dependensi Frontend
 
 ```bash
 npm install
 ```
 
-### 8. Build asset frontend
+### 8. Build Asset Frontend
 
 ```bash
 npm run build
@@ -149,10 +142,20 @@ npm run build
 php artisan serve
 ```
 
-Buka aplikasi melalui:
+Buka aplikasi melalui browser:
 
 ```text
 http://127.0.0.1:8000
+```
+
+## Konfigurasi Bahasa
+
+Pengaturan bahasa aplikasi menggunakan konfigurasi Environment berikut:
+
+```env
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
+APP_FAKER_LOCALE=id_ID
 ```
 
 ## Konfigurasi Email
@@ -173,7 +176,25 @@ MAIL_FROM_NAME="${APP_NAME}"
 
 Jangan publikasikan kredensial email atau password SMTP ke repository.
 
-## Pengujian
+## File Storage
+
+Aplikasi menggunakan local filesystem untuk menyimpan file unggahan.
+
+Konfigurasi utama:
+
+```env
+FILESYSTEM_DISK=local
+```
+
+Untuk file yang dapat diakses secara publik, pastikan symbolic link storage tersedia:
+
+```bash
+php artisan storage:link
+```
+
+Jangan mengunggah file `.env`, file backup, atau file unggahan pengguna ke repository.
+
+## Testing
 
 Untuk menjalankan pengujian aplikasi:
 
@@ -193,6 +214,9 @@ php artisan route:list
 - Jangan mengunggah backup database atau data pengguna.
 - Jangan memasukkan password, API key, maupun kredensial pribadi ke source code.
 - Gunakan password yang kuat.
+- Jangan menggunakan akun demo atau password default.
+- Jangan menjalankan perintah reset database pada database yang berisi data penting.
+- Buat backup database dan file storage sebelum melakukan perubahan yang berisiko.
 
 ## Struktur Role
 
@@ -203,7 +227,7 @@ Aplikasi memiliki empat jenis pengguna dengan hak akses berbeda:
 - Satpam
 - Pelapor
 
-Setiap role memiliki akses sesuai tanggung jawabnya dalam proses pengelolaan barang hilang dan temuan.
+Setiap role memiliki akses sesuai tanggung jawabnya dalam proses pengelolaan barang hilang dan barang temuan.
 
 ## Pengembang
 
