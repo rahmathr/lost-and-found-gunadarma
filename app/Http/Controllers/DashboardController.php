@@ -38,6 +38,7 @@ class DashboardController extends Controller
         $kampus = Kampus::query()
             ->withCount([
                 'adminKampus',
+                'barangDitemukan as barang_total_count',
 
                 'barangDitemukan as barang_dipublikasikan_count'
                     => function ($query) use ($statusDipublikasikan) {
@@ -91,7 +92,7 @@ class DashboardController extends Controller
         // Nilai maksimum untuk menentukan tinggi batang grafik.
         $nilaiMaksimum = max(
             1,
-            (int) $kampusDitampilkan->max('barang_dipublikasikan_count'),
+            (int) $kampusDitampilkan->max('barang_total_count'),
             (int) $kampusDitampilkan->max('barang_diserahkan_count')
         );
 
@@ -214,7 +215,11 @@ class DashboardController extends Controller
 
         $barangDipublikasikan = BarangDitemukan::where('id_satpam', $idSatpam)
             ->where('sumber_penerimaan', 'Satpam')
-            ->where('status', 'Dipublikasikan')
+            ->whereIn('status', [
+                'Dipublikasikan',
+                'Dalam Proses Penyerahan',
+                'Diserahkan',
+            ])
             ->count();
 
         $barangDitolak = BarangDitemukan::where('id_satpam', $idSatpam)

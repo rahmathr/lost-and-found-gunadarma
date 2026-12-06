@@ -19,7 +19,13 @@ class Satpam extends Model
         'nama',
         'email',
         'password_hash',
+        'status_aktif',
     ];
+
+    protected function casts(): array
+    {
+        return ['status_aktif' => 'boolean'];
+    }
 
     public function kampus(): BelongsTo
     {

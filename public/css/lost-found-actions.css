@@ -1,11 +1,11 @@
 /*
- * Lost & Found Gunadarma — shared action/button system.
- * Phase 1: button geometry, interaction states, and semantic action colors.
- * Intentionally scoped to content surfaces and known public/auth action classes.
+ * Lost & Found Gunadarma
+ * Standar tombol lintas peran dan halaman publik.
+ * Tidak mengubah struktur layout, sidebar, atau fungsi tombol.
  */
 
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
-    button,
+    button[type="submit"]:not(.lf-password-toggle),
     a.button,
     a.primary,
     a.secondary,
@@ -66,10 +66,14 @@
     text-decoration: none !important;
     vertical-align: middle !important;
     cursor: pointer;
-    transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+    transition:
+        background-color .16s ease,
+        border-color .16s ease,
+        color .16s ease,
+        box-shadow .16s ease;
 }
 
-/* Aksi ringkas di dalam tabel/kartu tetap ringkas, tetapi geometri dan radius sama. */
+/* Tombol ringkas untuk tabel dan kartu */
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
     .action-link,
     .action-button,
@@ -86,9 +90,9 @@
     font-size: 13px !important;
 }
 
-/* Aksi utama: satu ungu Gunadarma untuk semua peran. */
+/* Tombol utama */
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
-    button:not(.btn-delete):not(.danger):not(.sa-btn-danger):not(.satpam-btn-danger):not(.claim-action-danger):not(.secondary):not(.btn-secondary):not(.sa-btn-secondary),
+    button[type="submit"]:not(.lf-password-toggle):not(.btn-delete):not(.danger):not(.sa-btn-danger):not(.satpam-btn-danger):not(.claim-action-danger):not(.satpam-btn-warning):not(.claim-action-warning):not(.secondary):not(.btn-secondary):not(.sa-btn-secondary),
     a.primary,
     .btn-primary,
     .primary,
@@ -104,7 +108,7 @@
 }
 
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
-    button:not(.btn-delete):not(.danger):not(.sa-btn-danger):not(.satpam-btn-danger):not(.claim-action-danger):not(.secondary):not(.btn-secondary):not(.sa-btn-secondary),
+    button[type="submit"]:not(.lf-password-toggle):not(.btn-delete):not(.danger):not(.sa-btn-danger):not(.satpam-btn-danger):not(.claim-action-danger):not(.satpam-btn-warning):not(.claim-action-warning):not(.secondary):not(.btn-secondary):not(.sa-btn-secondary),
     a.primary,
     .btn-primary,
     .primary,
@@ -115,11 +119,11 @@
     .button-primary
 ):hover:not(:disabled) {
     background-color: #62408b !important;
-    border: 1px solid #62408b !important;
+    border-color: #62408b !important;
     color: #fff !important;
 }
 
-/* Aksi sekunder. */
+/* Tombol sekunder */
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
     a.secondary,
     .secondary,
@@ -146,7 +150,7 @@
     color: #392451 !important;
 }
 
-/* Aksi berbahaya/hapus: warna merah dipertahankan secara konsisten. */
+/* Tombol hapus dan tindakan berbahaya */
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
     .btn-delete,
     .danger,
@@ -171,7 +175,7 @@
     color: #fff !important;
 }
 
-/* Aksi peringatan tetap berbeda dari aksi utama dan aksi hapus. */
+/* Tombol peringatan */
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) :is(
     .satpam-btn-warning,
     .claim-action-warning
@@ -190,16 +194,32 @@
     color: #704500 !important;
 }
 
-/* Tombol pencarian dan filter yang tidak memakai kelas warna khusus. */
-:where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) button:not([class]),
-:where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) button[type="submit"]:not([class]) {
+/* Tombol submit tanpa class, misalnya filter Super Admin */
+:where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) button[type="submit"]:not([class]):not(.lf-password-toggle) {
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 9px 15px;
     border: 1px solid #4b2d73;
+    border-radius: 7px;
     background-color: #4b2d73;
     color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
+:where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) button[type="submit"]:not([class]):hover:not(:disabled) {
+    background-color: #62408b;
+    border-color: #62408b;
+}
+
+/* Fokus keyboard dan kondisi nonaktif */
 :where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) button:focus-visible,
-:where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) a:is(.button, .primary, .secondary, .danger, .btn, .sa-btn, .satpam-btn, .action-link, .action-button):focus-visible {
+:where(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface) a:is(
+    .button, .primary, .secondary, .danger, .btn, .sa-btn, .satpam-btn,
+    .action-link, .action-button
+):focus-visible {
     outline: 3px solid rgba(112, 64, 165, .25);
     outline-offset: 2px;
 }
@@ -210,8 +230,16 @@
     cursor: not-allowed;
 }
 
-/* Public pages and authentication screens use standalone layouts. */
-:is(.navbar .register-button, .submit-button, .resend, .search-button, .detail-button, .home-primary, .home-secondary) {
+/* Halaman publik dan autentikasi */
+:is(
+    .navbar .register-button,
+    .submit-button,
+    .resend,
+    .search-button,
+    .detail-button,
+    .home-primary,
+    .home-secondary
+) {
     box-sizing: border-box !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -235,7 +263,8 @@
 
 :is(.submit-button, .search-button, .home-primary):hover:not(:disabled) {
     background-color: #62408b !important;
-    border: 1px solid #62408b !important;
+    border-color: #62408b !important;
+    color: #fff !important;
 }
 
 :is(.resend, .home-secondary) {
@@ -244,12 +273,132 @@
     color: #49365e !important;
 }
 
+:is(.resend, .home-secondary):hover:not(:disabled) {
+    background-color: #e7dfef !important;
+    border-color: #d7c9e3 !important;
+    color: #392451 !important;
+}
+
 :is(.navbar .register-button, .detail-button) {
     border: 1px solid #e2d9eb !important;
 }
 
-:is(.navbar .register-button, .detail-button):focus-visible,
-:is(.submit-button, .resend, .search-button, .home-primary, .home-secondary):focus-visible {
+:is(
+    .navbar .register-button,
+    .detail-button,
+    .submit-button,
+    .resend,
+    .search-button,
+    .home-primary,
+    .home-secondary
+):focus-visible {
     outline: 3px solid rgba(112, 64, 165, .25) !important;
     outline-offset: 2px !important;
+}
+
+/* Filter halaman publik */
+.lf-filter--public .lf-filter__actions button[type="submit"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid #4b2d73;
+    border-radius: 7px;
+    background: #4b2d73;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lf-filter--public .lf-filter__actions button[type="submit"]:hover:not(:disabled) {
+    background: #62408b;
+    border-color: #62408b;
+}
+
+/* Jangan normalisasi tombol ikon mata password */
+button.lf-password-toggle,
+button.lf-password-toggle:hover,
+button.lf-password-toggle:focus,
+button.lf-password-toggle:focus-visible {
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #62408b !important;
+}
+
+button.lf-password-toggle:hover {
+    background: #f1ebf7 !important;
+}
+
+button.lf-password-toggle:focus-visible {
+    outline: 2px solid #7040a5 !important;
+    outline-offset: 1px !important;
+}
+
+button.lf-password-toggle svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+    min-width: 19px !important;
+    min-height: 19px !important;
+    stroke: currentColor !important;
+    pointer-events: none !important;
+}
+
+/* Foto laporan Pelapor - tampilan lebih ringkas */
+.pelapor-page-surface .lf-photo-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pelapor-page-surface .lf-photo-item {
+    width: 104px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid #e2d9eb;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.pelapor-page-surface .lf-photo-preview {
+    display: block;
+    width: 100%;
+    line-height: 0;
+}
+
+.pelapor-page-surface .lf-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 88px;
+    object-fit: cover;
+    border: 1px solid #e2d9eb;
+    border-radius: 5px;
+}
+
+.pelapor-page-surface .lf-photo-item .lf-photo-delete {
+    width: 100%;
+    min-height: 32px !important;
+    height: 32px;
+    padding: 5px 6px !important;
+    border-radius: 5px !important;
+    font-size: 12px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap;
 }

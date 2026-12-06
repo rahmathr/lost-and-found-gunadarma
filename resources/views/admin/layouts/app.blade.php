@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ asset('images/gunadarma-logo.png') }}">
 
     <title>@yield('title', 'Admin Kampus - Lost &amp; Found')</title>
 
@@ -565,21 +566,7 @@
         .admin-sidebar .sidebar-logout button:hover, .admin-sidebar > form:not(.sidebar-logout) button:hover {
             background:#7040a5 !important; color:#fff !important;
         }
-        @media(max-width:760px) {
-            .admin-sidebar {
-                position:relative !important; top:auto !important; bottom:auto !important; left:auto !important;
-                width:100% !important; min-width:0 !important; max-width:none !important;
-                height:auto !important; min-height:0 !important; max-height:none !important;
-                overflow:visible !important; padding:12px !important;
-            }
-            .admin-nav { display:grid !important; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)) !important; gap:8px !important; }
-            .admin-sidebar .nav-group { margin:0 0 8px !important; }
-            .admin-sidebar .nav-group-title { padding:5px 8px !important; }
-            .admin-sidebar .sidebar-logout, .admin-sidebar > form:not(.sidebar-logout) {
-                margin-top:8px !important; padding-top:8px !important;
-            }
-            .admin-main { margin-left:0 !important; }
-        }
+
             /* Standar tombol hapus Admin Kampus */
         .admin-content button.btn-delete,
         .admin-content .btn-delete {
@@ -619,6 +606,8 @@
     <link rel="stylesheet" href="{{ asset('css/lost-found-status.css') }}">
     <link rel="stylesheet" href="{{ asset('css/lost-found-sidebar-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/lost-found-actions.css') }}?v=20261119-1">
+
+    {{-- Breadcrumb Global --}}
 <style>
 
 /* Password toggle control: scoped so it cannot inherit global button sizing */
@@ -638,6 +627,247 @@ button.lf-password-toggle:hover{background:#f1ebf7!important}
 button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outline-offset:1px!important}
 button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
 
+
+        /* FIX MOBILE SIDEBAR: NAVIGASI SATU KOLOM */
+        @media (max-width: 760px) {
+            .admin-sidebar {
+                position: relative !important;
+                top: auto !important;
+                bottom: auto !important;
+                left: auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding: 12px !important;
+            }
+
+            .admin-brand {
+                width: 100% !important;
+                margin-bottom: 12px !important;
+            }
+
+            .admin-nav {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                gap: 8px !important;
+            }
+
+            .admin-sidebar .nav-group {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                margin: 0 !important;
+                gap: 4px !important;
+            }
+
+            .admin-sidebar .nav-group-title {
+                width: 100% !important;
+            }
+
+            .admin-sidebar .admin-nav a {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            .admin-sidebar .sidebar-logout {
+                width: 100% !important;
+                margin-top: 8px !important;
+            }
+
+            .admin-sidebar .sidebar-logout,
+            .admin-sidebar > form:not(.sidebar-logout) {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .admin-main {
+                width: 100% !important;
+                min-width: 0 !important;
+                margin-left: 0 !important;
+            }
+
+            .admin-topbar {
+                width: 100% !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 6px !important;
+                padding: 12px !important;
+            }
+
+            .admin-content {
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 14px 12px !important;
+            }
+        }
+
+/* KOREKSI UKURAN ITEM SIDEBAR MOBILE */
+@media (max-width: 760px) {
+    .admin-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .admin-sidebar .nav-group {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        height: auto !important;
+    }
+
+    .admin-sidebar .nav-group-title {
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 0 4px !important;
+        padding: 5px 8px !important;
+    }
+
+    .admin-sidebar .admin-nav a {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 42px !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* MOBILE OFFCANVAS SIDEBAR ADMIN KAMPUS */
+.admin-mobile-menu-toggle,
+.admin-sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .admin-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: min(280px, 85vw) !important;
+        min-width: 0 !important;
+        max-width: 280px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        z-index: 1201 !important;
+        transform: translateX(-105%) !important;
+        transition: transform .25s ease !important;
+        box-shadow: 4px 0 18px rgba(0,0,0,.18) !important;
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .admin-sidebar-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1200 !important;
+        background: rgba(20, 12, 30, .48) !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transition: opacity .25s ease, visibility .25s ease !important;
+    }
+
+    .admin-sidebar-overlay.is-visible {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .admin-main {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .admin-topbar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        min-height: 60px !important;
+        padding: 10px 14px !important;
+    }
+
+    .admin-mobile-menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 9px !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 5px !important;
+        border: 1px solid #e5dced !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        cursor: pointer !important;
+    }
+
+    .admin-mobile-menu-toggle span {
+        display: block !important;
+        width: 19px !important;
+        height: 2px !important;
+        border-radius: 2px !important;
+        background: #4b2d73 !important;
+    }
+
+    .admin-topbar h1 {
+        min-width: 0 !important;
+        margin: 0 !important;
+        font-size: 17px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .admin-user {
+        margin-left: auto !important;
+        font-size: 12px !important;
+        text-align: right !important;
+    }
+
+    body.admin-sidebar-open {
+        overflow: hidden !important;
+    }
+}
+
+/* KOREKSI TINGGI SIDEBAR MOBILE ADMIN */
+@media (max-width: 760px) {
+    .admin-sidebar {
+        top: 0 !important;
+        bottom: 0 !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        box-sizing: border-box !important;
+    }
+
+    .admin-sidebar-overlay {
+        inset: 0 !important;
+    }
+}
 </style>
 </head>
 
@@ -646,9 +876,20 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 
         @include('admin.partials.sidebar')
 
+        <div class="admin-sidebar-overlay" id="adminSidebarOverlay" aria-hidden="true"></div>
+
         <main class="admin-main">
 
             <header class="admin-topbar">
+                <button type="button" class="admin-mobile-menu-toggle"
+    id="adminMobileMenuToggle"
+    aria-label="Buka menu navigasi"
+    aria-expanded="false"
+    aria-controls="adminSidebar">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
                 <h1>@yield('heading', 'Admin Kampus')</h1>
 
                 <div class="admin-user">
@@ -663,6 +904,56 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
         </main>
     </div>
 
+<script id="admin-mobile-sidebar-script">
+/* MOBILE SIDEBAR TOGGLE ADMIN KAMPUS */
+(function () {
+    const sidebar = document.querySelector('.admin-sidebar');
+    const toggle = document.getElementById('adminMobileMenuToggle');
+    const overlay = document.getElementById('adminSidebarOverlay');
+
+    if (!sidebar || !toggle || !overlay) return;
+
+
+    function openMenu() {
+        sidebar.scrollTop = 0;
+        sidebar.classList.add('is-open');
+        overlay.classList.add('is-visible');
+        document.body.classList.add('admin-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Tutup menu navigasi');
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove('is-open');
+        overlay.classList.remove('is-visible');
+        document.body.classList.remove('admin-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Buka menu navigasi');
+    }
+
+    toggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('is-open')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    overlay.addEventListener('click', closeMenu);
+
+    sidebar.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 760) closeMenu();
+    });
+})();
+</script>
 <script id="lf-password-toggle-script">
 (function(){
  function icon(show){return show

@@ -113,7 +113,7 @@ class BarangTemuanController extends Controller
     {
         $this->satpamLogin($request);
 
-        return redirect()->route('satpam.barang-temuan.index');
+        return view('satpam.barang-temuan.create');
     }
 
     /**
@@ -133,6 +133,7 @@ class BarangTemuanController extends Controller
                 'required',
                 'string',
                 'max:80',
+                \Illuminate\Validation\Rule::in(config('kategori_barang')),
             ],
             'deskripsi_publik' => [
                 'required',
@@ -250,6 +251,14 @@ class BarangTemuanController extends Controller
                 ->with('error', 'Barang yang sudah diproses Admin tidak dapat diedit.');
         }
 
+        $kategoriDiizinkan = config('kategori_barang', []);
+
+        if (
+            $barangTemuan->kategori &&
+            !in_array($barangTemuan->kategori, $kategoriDiizinkan, true)
+        ) {
+            $kategoriDiizinkan[] = $barangTemuan->kategori;
+        }
         $validated = $request->validate([
             'nama_publik' => [
                 'required',
@@ -260,6 +269,7 @@ class BarangTemuanController extends Controller
                 'required',
                 'string',
                 'max:80',
+                \Illuminate\Validation\Rule::in($kategoriDiizinkan),
             ],
             'deskripsi_publik' => [
                 'required',
@@ -363,16 +373,31 @@ class BarangTemuanController extends Controller
         $path = $gambar->path_foto;
 
         DB::transaction(function () use ($gambar, $barang) {
+            $idFotoUtama = $barang->foto()
+                ->where('is_utama', true)
+                ->orderBy('urutan')
+                ->orderBy('id_foto')
+                ->value('id_foto');
+
+            if ((int) $idFotoUtama === (int) $gambar->id_foto) {
+                $idFotoUtama = null;
+            }
+
             $gambar->delete();
 
             $sisa = $barang->foto()
                 ->orderBy('urutan')
+                ->orderBy('id_foto')
                 ->get();
+
+            if ($idFotoUtama === null && $sisa->isNotEmpty()) {
+                $idFotoUtama = $sisa->first()->id_foto;
+            }
 
             foreach ($sisa as $i => $item) {
                 $item->update([
                     'urutan' => $i,
-                    'is_utama' => $i === 0,
+                    'is_utama' => (int) $item->id_foto === (int) $idFotoUtama,
                 ]);
             }
         });
@@ -381,7 +406,6 @@ class BarangTemuanController extends Controller
 
         return back()->with('success', 'Foto barang berhasil dihapus.');
     }
-
     /**
      * Menetapkan foto utama barang temuan.
      */
@@ -395,15 +419,20 @@ class BarangTemuanController extends Controller
             'Foto tidak dapat diubah setelah barang diproses Admin.'
         );
 
-        $barang->foto()->where('id_foto', $foto)->firstOrFail();
+        $barang->foto()
+            ->where('id_foto', $foto)
+            ->firstOrFail();
 
-        $barang->foto()->update(['is_utama' => false]);
+        DB::transaction(function () use ($barang, $foto) {
+            $barang->foto()->update(['is_utama' => false]);
 
-        $barang->foto()->where('id_foto', $foto)->update(['is_utama' => true]);
+            $barang->foto()
+                ->where('id_foto', $foto)
+                ->update(['is_utama' => true]);
+        });
 
         return back()->with('success', 'Foto utama berhasil diperbarui.');
     }
-
     /**
      * Menghapus barang temuan.
      */

@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminKampus;
+use App\Models\RiwayatAktivitas;
 use App\Models\Satpam;
 use App\Rules\GunadarmaEmail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Database\QueryException;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class SatpamController extends Controller
@@ -91,7 +92,7 @@ class SatpamController extends Controller
             'password' => [
                 'required',
                 'string',
-                'min:8',
+                Password::min(12)->letters()->numbers()->symbols(),
                 'confirmed',
             ],
         ]);
@@ -169,7 +170,7 @@ class SatpamController extends Controller
             'password' => [
                 'nullable',
                 'string',
-                'min:8',
+                Password::min(12)->letters()->numbers()->symbols(),
                 'confirmed',
             ],
         ]);
@@ -210,28 +211,42 @@ class SatpamController extends Controller
     }
 
     /**
-     * Menghapus Satpam.
+     * Mengaktifkan atau menonaktifkan akun Satpam tanpa menghapus riwayat.
      */
-    public function destroy(Request $request, Satpam $satpam)
+    public function ubahStatus(Request $request, Satpam $satpam)
     {
         $admin = $this->adminLogin($request);
-
         $this->periksaKepemilikan($satpam, $admin);
 
-        try {
-            $satpam->delete();
+        $statusAktif = DB::transaction(function () use ($satpam, $admin) {
+            $akun = Satpam::whereKey($satpam->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
 
-            return redirect()
-                ->route('admin.satpam.index')
-                ->with('success', 'Satpam berhasil dihapus.');
+            $akun->status_aktif = !$akun->status_aktif;
+            $akun->save();
 
-        } catch (QueryException $e) {
-            return redirect()
-                ->route('admin.satpam.index')
-                ->with(
-                    'error',
-                    'Satpam tidak dapat dihapus karena masih memiliki data barang temuan atau data terkait lainnya.'
-                );
-        }
+            RiwayatAktivitas::create([
+                'id_super_admin' => null,
+                'id_admin' => $admin->id_admin,
+                'id_satpam' => null,
+                'tindakan' => $akun->status_aktif
+                    ? 'Satpam diaktifkan kembali: ' . $akun->nama
+                    : 'Satpam dinonaktifkan: ' . $akun->nama,
+                'waktu' => now(),
+                'referensi_jenis' => 'satpam',
+                'referensi_id' => $akun->id_satpam,
+            ]);
+
+            return $akun->status_aktif;
+        });
+
+        $pesan = $statusAktif
+            ? 'Akun Satpam berhasil diaktifkan kembali.'
+            : 'Akun Satpam berhasil dinonaktifkan.';
+
+        return redirect()
+            ->route('admin.satpam.index')
+            ->with('success', $pesan);
     }
 }

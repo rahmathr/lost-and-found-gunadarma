@@ -99,26 +99,44 @@
     @error('foto.*') <div class="field-error">{{ $message }}</div> @enderror
 
     @if(isset($laporan) && $laporan->foto->isNotEmpty())
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;">
+        <div class="lf-photo-list">
             @foreach($laporan->foto as $fotoLaporan)
-                <div style="width:95px;display:flex;flex-direction:column;align-items:stretch;gap:7px;">
-                    <a href="{{ route('pelapor.laporan-kehilangan.foto', ['id' => $laporan->id_laporan, 'foto' => $fotoLaporan->id_foto_laporan]) }}" target="_blank" rel="noopener" style="display:block;line-height:0;">
-                        <img src="{{ route('pelapor.laporan-kehilangan.foto', ['id' => $laporan->id_laporan, 'foto' => $fotoLaporan->id_foto_laporan]) }}" alt="Foto barang hilang" style="width:95px;height:95px;object-fit:cover;border:1px solid #ccc;border-radius:5px;">
+                <div class="lf-photo-item">
+                    <a
+                        href="{{ route('pelapor.laporan-kehilangan.foto', ['id' => $laporan->id_laporan, 'foto' => $fotoLaporan->id_foto_laporan]) }}"
+                        target="_blank"
+                        rel="noopener"
+                        class="lf-photo-preview"
+                    >
+                        <img
+                            src="{{ route('pelapor.laporan-kehilangan.foto', ['id' => $laporan->id_laporan, 'foto' => $fotoLaporan->id_foto_laporan]) }}"
+                            alt="Foto barang hilang"
+                        >
                     </a>
+
                     @if($laporan->status === 'Diajukan')
-                        <button type="submit" form="hapus-foto-laporan-{{ $fotoLaporan->id_foto_laporan }}" class="btn-delete" onclick="return confirm('Hapus foto ini saja? Laporan tidak akan dihapus.')">Hapus Foto</button>
+                        <button
+                            type="submit"
+                            form="hapus-foto-laporan-{{ $fotoLaporan->id_foto_laporan }}"
+                            class="btn-delete lf-photo-delete"
+                            onclick="return confirm('Hapus foto ini saja? Laporan tidak akan dihapus.')"
+                        >
+                            Hapus Foto
+                        </button>
                     @endif
                 </div>
             @endforeach
         </div>
+
         <small>Foto yang sudah ada tetap tersimpan. Unggah foto tambahan jika diperlukan.</small>
     @endif
+
 </div>
 
 <div class="form-actions">
 
     <button type="submit" class="button button-primary">
-        {{ isset($laporan) ? 'Simpan Perubahan' : 'Simpan Laporan' }}
+        {{ isset($laporan) ? 'Perbarui' : 'Simpan Laporan' }}
     </button>
 
     <a

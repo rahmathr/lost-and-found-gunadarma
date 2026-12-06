@@ -1,17 +1,13 @@
 @extends('pelapor.layouts.app')
 
-@section('title', 'Barang Tersedia - Lost & Found Gundar')
-@section('heading', 'Barang Tersedia')
+@section('title', 'Cari Barang Temuan - Lost & Found Gundar')
+@section('heading', 'Cari Barang Temuan')
 @section('active', 'barang')
 
 @section('content')
 <div class="pelapor-content-panel pelapor-klaim-tersedia">
 
-<h1>Barang Ditemukan yang Tersedia</h1>
 
-    <p>
-        Berikut barang temuan yang sudah divalidasi dan dapat diajukan klaimnya.
-    </p>
 
     <p>
         <a href="{{ route('dashboard.pelapor') }}" class="secondary">
@@ -47,8 +43,94 @@
             .pelapor-klaim-tersedia th:last-child,
             .pelapor-klaim-tersedia td:last-child { width: 132px; min-width: 132px; }
         }
-    </style>
 
+        /* FIX MOBILE BARANG TERSEDIA PELAPOR */
+        @media (max-width: 600px) {
+            .pelapor-klaim-tersedia {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                padding: 12px !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+
+            .pelapor-klaim-tersedia h1 {
+                font-size: 19px !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            .pelapor-klaim-tersedia > p {
+                max-width: 100% !important;
+                overflow-wrap: anywhere !important;
+                line-height: 1.6 !important;
+            }
+
+            .pelapor-klaim-tersedia > p a {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-height: 42px !important;
+                margin: 0 0 8px !important;
+                padding: 10px 12px !important;
+                box-sizing: border-box !important;
+                text-align: center !important;
+                white-space: normal !important;
+            }
+
+            .pelapor-klaim-table-wrap {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                overscroll-behavior-x: contain !important;
+                touch-action: pan-x pan-y !important;
+                border-radius: 8px !important;
+            }
+
+            .pelapor-klaim-table-wrap table {
+                width: 850px !important;
+                min-width: 850px !important;
+                max-width: none !important;
+                table-layout: auto !important;
+            }
+
+            .pelapor-klaim-table-wrap th,
+            .pelapor-klaim-table-wrap td {
+                padding: 9px 8px !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+            }
+
+            .pelapor-klaim-tersedia .detail-barang-action {
+                min-width: 108px !important;
+                white-space: nowrap !important;
+            }
+
+            .pelapor-klaim-tersedia > div[style*="margin-top"] {
+                max-width: 100% !important;
+                overflow-x: auto !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .pelapor-klaim-tersedia {
+                padding: 10px !important;
+            }
+
+            .pelapor-klaim-table-wrap th,
+            .pelapor-klaim-table-wrap td {
+                padding: 8px 6px !important;
+            }
+        }
+</style>
+
+    <div class="pelapor-klaim-table-wrap">
     <table>
         <thead>
             <tr>
@@ -90,6 +172,7 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 
     <div style="margin-top:20px;">
         {{ $barangTemuan->links() }}

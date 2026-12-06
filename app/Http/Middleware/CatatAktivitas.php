@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\RiwayatAktivitas;
+use App\Models\Penyerahan;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -14,11 +15,21 @@ class CatatAktivitas
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
+        // Perubahan status akun dicatat oleh controller dalam transaksi.
+        $routeNameForSkip = $request->route()?->getName();
+
+        if (in_array($routeNameForSkip, [
+            'super-admin.admin-kampus.status',
+            'admin.satpam.status',
+        ], true)) {
+            return $response;
+        }
 
         // Hanya mencatat request yang berhasil mengubah data.
         if (
             !in_array($request->method(), ['POST', 'PUT', 'PATCH', 'DELETE'])
             || $response->getStatusCode() >= 400
+            || ($response->isRedirection() && ($request->session()->has('errors') || $request->session()->has('error')))
         ) {
             return $response;
         }
@@ -29,7 +40,7 @@ class CatatAktivitas
             return $response;
         }
 
-        // Menentukan kolom aktor berdasarkan role.
+        // Menentukan identitas pelaku berdasarkan role.
         $aktor = [
             'id_super_admin' => null,
             'id_admin' => null,
@@ -50,8 +61,7 @@ class CatatAktivitas
                 break;
 
             default:
-                // Aktivitas Pelapor tidak dimasukkan ke tabel ini
-                // karena skema tabel tidak menyediakan id_pelapor.
+                // Aktivitas Pelapor tidak dicatat pada tabel ini.
                 return $response;
         }
 
@@ -66,19 +76,6 @@ class CatatAktivitas
             default => 'Melakukan',
         };
 
-        $aksiKhusus = [
-            'validasi' => 'Memvalidasi',
-            'setujui' => 'Menyetujui',
-            'tolak' => 'Menolak',
-            'store' => 'Menyimpan',
-        ];
-
-        $aksiRoute = end($routeParts);
-
-        if (isset($aksiKhusus[$aksiRoute])) {
-            $namaAksi = $aksiKhusus[$aksiRoute];
-        }
-
         $namaModul = count($routeParts) >= 2
             ? $routeParts[count($routeParts) - 2]
             : $routeName;
@@ -86,22 +83,112 @@ class CatatAktivitas
         $namaModul = Str::headline(str_replace('-', ' ', $namaModul));
 
         $tindakan = $namaAksi . ' data ' . $namaModul;
-
-        // Mengambil ID dari parameter route jika tersedia.
         $referensiId = null;
-
-        foreach ($route?->parameters() ?? [] as $parameter) {
-            if (is_numeric($parameter)) {
-                $referensiId = (int) $parameter;
-                break;
-            }
-        }
-
-        // Jenis referensi diambil dari nama route.
         $referensiJenis = count($routeParts) >= 2
             ? Str::limit($routeParts[count($routeParts) - 2], 50, '')
             : null;
 
+        // Login dicatat dengan istilah yang lebih jelas.
+        if ($routeName === 'login.process' && $request->isMethod('POST')) {
+            $tindakan = 'Masuk ke Sistem';
+            $referensiJenis = 'login';
+        }
+
+        // Pencatatan khusus perubahan status Admin Kampus.
+        if ($routeName === 'super-admin.admin-kampus.status') {
+            $target = $route?->parameter('adminKampus');
+
+            if (is_object($target) && method_exists($target, 'getKey')) {
+                $referensiId = $target->getKey();
+                $referensiJenis = 'admin_kampus';
+
+                $tindakan = (bool) $target->status_aktif
+                    ? 'Mengaktifkan Kembali Akun Admin Kampus'
+                    : 'Menonaktifkan Akun Admin Kampus';
+            }
+        }
+
+        // Pencatatan khusus perubahan status Satpam.
+        if ($routeName === 'admin.satpam.status') {
+            $target = $route?->parameter('satpam');
+
+            if (is_object($target) && method_exists($target, 'getKey')) {
+                $referensiId = $target->getKey();
+                $referensiJenis = 'satpam';
+
+                $tindakan = (bool) $target->status_aktif
+                    ? 'Mengaktifkan Kembali Akun Satpam'
+                    : 'Menonaktifkan Akun Satpam';
+            }
+        }
+
+        // Mengambil ID dari parameter route untuk aktivitas lainnya.
+        if ($referensiId === null) {
+            foreach ($route?->parameters() ?? [] as $parameter) {
+                if (is_object($parameter) && method_exists($parameter, 'getKey')) {
+                    $referensiId = $parameter->getKey();
+                    break;
+                }
+
+                if (is_numeric($parameter)) {
+                    $referensiId = (int) $parameter;
+                    break;
+                }
+            }
+        }
+
+        // Istilah khusus untuk beberapa tindakan.
+        $aksiKhusus = [
+            'validasi' => 'Memvalidasi',
+            'setujui' => 'Menyetujui',
+            'minta-bukti' => 'Meminta Bukti Tambahan',
+            'tolak' => 'Menolak',
+            'store' => 'Menyimpan',
+        ];
+
+        $routeAction = end($routeParts);
+
+        // Pencatatan khusus seluruh keputusan klaim.
+        if (
+            str_contains($routeName, 'manajemen-klaim')
+            && isset($aksiKhusus[$routeAction])
+        ) {
+            $tindakan = $aksiKhusus[$routeAction] . ' Klaim';
+            $referensiJenis = 'klaim';
+        } elseif (
+            !in_array($routeName, [
+                'login.process',
+                'super-admin.admin-kampus.status',
+                'admin.satpam.status',
+            ], true)
+            && isset($aksiKhusus[$routeAction])
+        ) {
+            $tindakan = $aksiKhusus[$routeAction] . ' data ' . $namaModul;
+        }
+
+        // Referensi khusus penyerahan: parameter route adalah id_klaim,
+        // sedangkan riwayat aktivitas harus menunjuk id_penyerahan.
+        if ($routeName === 'admin.penyerahan.store') {
+            try {
+                $idKlaim = $route?->parameter('id');
+
+                $penyerahan = is_numeric($idKlaim)
+                    ? Penyerahan::where('id_klaim', (int) $idKlaim)->first()
+                    : null;
+            } catch (Throwable $e) {
+                report($e);
+                return $response;
+            }
+
+            // Jangan mencatat aktivitas jika transaksi tidak menghasilkan penyerahan.
+            if (!$penyerahan) {
+                return $response;
+            }
+
+            $tindakan = 'Mencatat Penyerahan Barang';
+            $referensiJenis = 'penyerahan';
+            $referensiId = $penyerahan->id_penyerahan;
+        }
         try {
             RiwayatAktivitas::create(array_merge($aktor, [
                 'tindakan' => Str::limit($tindakan, 160, ''),
@@ -110,8 +197,7 @@ class CatatAktivitas
                 'referensi_id' => $referensiId,
             ]));
         } catch (Throwable $e) {
-            // Kegagalan pencatatan log tidak boleh menggagalkan
-            // proses utama yang sudah berhasil.
+            // Kegagalan pencatatan log tidak menggagalkan proses utama.
             report($e);
         }
 

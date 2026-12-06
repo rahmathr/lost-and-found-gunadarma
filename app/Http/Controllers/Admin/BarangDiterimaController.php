@@ -21,6 +21,9 @@ class BarangDiterimaController extends Controller
 
     /**
      * Menghapus file publik dengan penanganan kegagalan.
+     *
+     * @param string $path
+     * @return void
      */
     private function hapusFilePublik(string $path): void
     {
@@ -40,6 +43,9 @@ class BarangDiterimaController extends Controller
     /**
      * Membersihkan file yang sempat diunggah
      * ketika transaksi database gagal.
+     *
+     * @param array $paths
+     * @return void
      */
     private function bersihkanFilePublik(array $paths): void
     {
@@ -48,7 +54,13 @@ class BarangDiterimaController extends Controller
         }
     }
 
-    private function adminLogin(Request $request)
+    /**
+     * Memastikan admin kampus sudah login.
+     *
+     * @param Request $request
+     * @return AdminKampus
+     */
+    private function adminLogin(Request $request): AdminKampus
     {
         $auth = $request->session()->get('auth');
 
@@ -59,7 +71,14 @@ class BarangDiterimaController extends Controller
         return AdminKampus::findOrFail($auth['id']);
     }
 
-    private function cariBarang(Request $request, $id)
+    /**
+     * Mencari barang berdasarkan ID dan kepemilikan admin.
+     *
+     * @param Request $request
+     * @param int|string $id
+     * @return BarangDitemukan
+     */
+    private function cariBarang(Request $request, $id): BarangDitemukan
     {
         $admin = $this->adminLogin($request);
 
@@ -70,6 +89,12 @@ class BarangDiterimaController extends Controller
             ->firstOrFail();
     }
 
+    /**
+     * Menampilkan daftar barang yang diterima langsung oleh admin.
+     *
+     * @param Request $request
+     * @return \Illuminate\View\View
+     */
     public function index(Request $request)
     {
         $admin = $this->adminLogin($request);
@@ -85,6 +110,12 @@ class BarangDiterimaController extends Controller
         return view('admin.barang-diterima.index', compact('barangTemuan'));
     }
 
+    /**
+     * Menampilkan form pencatatan barang.
+     *
+     * @param Request $request
+     * @return \Illuminate\View\View
+     */
     public function create(Request $request)
     {
         $this->adminLogin($request);
@@ -92,16 +123,28 @@ class BarangDiterimaController extends Controller
         return view('admin.barang-diterima.create');
     }
 
+    /**
+     * Menyimpan barang yang diterima langsung oleh admin.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
         $admin = $this->adminLogin($request);
 
         $validated = $request->validate([
             'nama_publik' => 'required|string|max:150',
-            'kategori' => 'required|string|max:80',
+            'kategori' => ['required', 'string', 'max:80', \Illuminate\Validation\Rule::in(config('kategori_barang'))],
             'deskripsi_publik' => 'nullable|string',
             'tanggal_ditemukan' => 'required|date',
             'lokasi_ditemukan' => 'required|string|max:180',
+
+            // Ketiga checklist wajib disetujui.
+            'check_data' => 'required|accepted',
+            'check_fisik' => 'required|accepted',
+            'check_deskripsi' => 'required|accepted',
+
             'foto' => 'nullable|array|max:4',
             'foto.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
@@ -164,6 +207,13 @@ class BarangDiterimaController extends Controller
             ->with('success', 'Barang berhasil dicatat.');
     }
 
+    /**
+     * Menampilkan halaman edit barang.
+     *
+     * @param Request $request
+     * @param int|string $id
+     * @return \Illuminate\View\View
+     */
     public function edit(Request $request, $id)
     {
         $barangTemuan = $this->cariBarang($request, $id);
@@ -171,13 +221,28 @@ class BarangDiterimaController extends Controller
         return view('admin.barang-diterima.edit', compact('barangTemuan'));
     }
 
+    /**
+     * Memperbarui data barang.
+     *
+     * @param Request $request
+     * @param int|string $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function update(Request $request, $id)
     {
         $barangTemuan = $this->cariBarang($request, $id);
 
+        $kategoriDiizinkan = config('kategori_barang', []);
+
+        if (
+            $barangTemuan->kategori &&
+            !in_array($barangTemuan->kategori, $kategoriDiizinkan, true)
+        ) {
+            $kategoriDiizinkan[] = $barangTemuan->kategori;
+        }
         $validated = $request->validate([
             'nama_publik' => 'required|string|max:150',
-            'kategori' => 'required|string|max:80',
+            'kategori' => ['required', 'string', 'max:80', \Illuminate\Validation\Rule::in($kategoriDiizinkan)],
             'deskripsi_publik' => 'nullable|string',
             'tanggal_ditemukan' => 'required|date',
             'lokasi_ditemukan' => 'required|string|max:180',
@@ -244,6 +309,14 @@ class BarangDiterimaController extends Controller
             ->with('success', 'Data barang berhasil diperbarui.');
     }
 
+    /**
+     * Menghapus foto barang tertentu.
+     *
+     * @param Request $request
+     * @param int|string $id
+     * @param int|string $foto
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function hapusFoto(Request $request, $id, $foto)
     {
         $barang = $this->cariBarang($request, $id);
@@ -274,6 +347,14 @@ class BarangDiterimaController extends Controller
         return back()->with('success', 'Foto barang berhasil dihapus.');
     }
 
+    /**
+     * Menjadikan foto tertentu sebagai foto utama.
+     *
+     * @param Request $request
+     * @param int|string $id
+     * @param int|string $foto
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function fotoUtama(Request $request, $id, $foto)
     {
         $barang = $this->cariBarang($request, $id);
@@ -291,6 +372,13 @@ class BarangDiterimaController extends Controller
         return back()->with('success', 'Foto utama berhasil diperbarui.');
     }
 
+    /**
+     * Menghapus data barang yang diterima.
+     *
+     * @param Request $request
+     * @param int|string $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function destroy(Request $request, $id)
     {
         $barangTemuan = $this->cariBarang($request, $id);

@@ -1,14 +1,14 @@
 @extends('pelapor.layouts.app')
 
-@section('title', 'Detail Klaim - Lost & Found Gundar')
-@section('heading', 'Detail Klaim')
+@section('title', 'Detail Klaim Barang - Lost & Found Gundar')
+@section('heading', 'Detail Klaim Barang')
 @section('active', 'laporan')
 
 @section('content')
-<div class="pelapor-content-panel">
+<div class="pelapor-content-panel pelapor-klaim-detail">
 
-    <div class="page-heading">
-        <h1>Detail Klaim Barang</h1>
+<div class="page-heading">
+
         <a href="{{ route('dashboard.pelapor') }}" class="secondary">Kembali ke Dashboard</a>
     </div>
 
@@ -135,4 +135,115 @@
     </p>
 
 </div>
+
 @endsection
+
+@push('styles')
+<style>
+/* FIX MOBILE DETAIL KLAIM PELAPOR */
+@media (max-width: 600px) {
+    .pelapor-klaim-detail {
+        min-width: 0;
+        width: 100%;
+        padding: 14px;
+        box-sizing: border-box;
+    }
+
+    .pelapor-klaim-detail .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .pelapor-klaim-detail .page-heading h1 {
+        font-size: 20px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .pelapor-klaim-detail .page-heading a {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .pelapor-klaim-detail .summary-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px;
+    }
+
+    .pelapor-klaim-detail .summary-card {
+        min-width: 0;
+        padding: 14px;
+        box-sizing: border-box;
+    }
+
+    .pelapor-klaim-detail .section-title {
+        font-size: 17px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .pelapor-klaim-detail .table-wrapper {
+        width: 100%;
+        min-width: 0;
+        overflow: visible;
+    }
+
+    .pelapor-klaim-detail .table-wrapper table,
+    .pelapor-klaim-detail .table-wrapper tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .pelapor-klaim-detail .table-wrapper tr {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e7eb;
+        box-sizing: border-box;
+    }
+
+    .pelapor-klaim-detail .table-wrapper th,
+    .pelapor-klaim-detail .table-wrapper td {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        padding: 5px 0;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+    }
+
+    .pelapor-klaim-detail .table-wrapper th {
+        font-size: 12px;
+    }
+
+    .pelapor-klaim-detail .table-wrapper td {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .pelapor-klaim-detail > p:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .pelapor-klaim-detail > p:last-child a {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 11px 14px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .pelapor-klaim-detail .alert {
+        overflow-wrap: anywhere;
+        line-height: 1.6;
+    }
+}
+</style>
+@endpush

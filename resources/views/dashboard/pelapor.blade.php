@@ -4,14 +4,52 @@
 @section('heading', 'Dashboard Pelapor')
 @section('active', 'dashboard')
 
+@push('styles')
+<style>
+/* FIX SPACING AKSI CEPAT PELAPOR */
+.pelapor-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.pelapor-quick-actions > .button {
+    margin: 0;
+}
+
+/* FIX MOBILE AKSI CEPAT PELAPOR */
+@media (max-width: 600px) {
+    .pelapor-quick-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .pelapor-quick-actions .button {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        box-sizing: border-box !important;
+        white-space: normal !important;
+        text-align: center !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+</style>
+@endpush
 @section('content')
-<div class="header">
-            <h1>Dashboard Pelapor</h1>
-            <p>
-                Selamat datang, <strong>{{ $pelapor->nama }}</strong>!
-                Berikut ringkasan aktivitas akun Anda.
-            </p>
-        </div>
+
 
         {{-- Statistik --}}
         <div class="statistics">
@@ -45,6 +83,7 @@
             @if ($laporanTerbaru->isEmpty())
                 <p class="empty">Belum ada laporan kehilangan.</p>
             @else
+                <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
@@ -76,6 +115,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
             @endif
         </section>
 
@@ -86,6 +126,7 @@
             @if ($klaimTerbaru->isEmpty())
                 <p class="empty">Belum ada klaim barang.</p>
             @else
+                <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr>
@@ -123,6 +164,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
             @endif
         </section>
 
@@ -130,16 +172,18 @@
         <section class="section">
             <h2>Aksi Cepat</h2>
 
-            <a href="{{ route('pelapor.laporan-kehilangan.create') }}" class="button">
-                + Buat Laporan Kehilangan
-            </a>
+            <div class="pelapor-quick-actions">
+                <a href="{{ route('pelapor.laporan-kehilangan.create') }}" class="button">
+                    + Buat Laporan Kehilangan
+                </a>
 
-            <a href="{{ route('pelapor.klaim.index') }}" class="button">
-                Cari Barang Ditemukan
-            </a>
+                <a href="{{ route('pelapor.klaim.index') }}" class="button">
+                    Cari Barang Ditemukan
+                </a>
 
-            <a href="{{ route('pelapor.klaim.riwayat') }}" class="button">
-                Lihat Riwayat Klaim
-            </a>
+                <a href="{{ route('pelapor.klaim.riwayat') }}" class="button">
+                    Lihat Riwayat Klaim
+                </a>
+            </div>
         </section>
 @endsection

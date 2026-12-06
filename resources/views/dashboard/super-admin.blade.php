@@ -228,7 +228,42 @@
 .sa-dashboard-legend{font-size:13px}
 .sa-dashboard-chart-label{font-size:13px}
 @media(max-width:700px){.sa-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sa-dashboard-table-wrapper table{min-width:700px}}
-@media(max-width:480px){.sa-dashboard-stats{grid-template-columns:1fr}}
+@media(max-width:520px){.sa-dashboard-stats{grid-template-columns:1fr}}
+
+/* FIX VISIBILITAS BATANG GRAFIK SUPER ADMIN */
+.sa-dashboard-chart .sa-dashboard-chart-group {
+    min-height: 165px;
+    min-width: 0;
+}
+
+.sa-dashboard-chart .sa-dashboard-bars {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    height: 145px !important;
+    min-height: 145px !important;
+    visibility: visible !important;
+}
+
+.sa-dashboard-chart .sa-dashboard-bar {
+    display: block !important;
+    flex: 0 0 35px !important;
+    width: 35px !important;
+    min-height: 2px !important;
+    max-height: 140px;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.sa-dashboard-chart .sa-dashboard-bar-found {
+    background-color: #c4b5fd !important;
+    border: 1px solid #8b5cf6 !important;
+}
+
+.sa-dashboard-chart .sa-dashboard-bar-handed {
+    background-color: #a7f3d0 !important;
+    border: 1px solid #34d399 !important;
+}
 </style>
 @endpush
 
@@ -333,7 +368,7 @@
             @if ($kampusDitampilkan->isNotEmpty())
                 @foreach ($kampusDitampilkan as $item)
                     @php
-                        $tinggiDitemukan = ($item->barang_dipublikasikan_count / $nilaiMaksimum) * 140;
+                        $tinggiDitemukan = ($item->barang_total_count / $nilaiMaksimum) * 140;
                         $tinggiDiserahkan = ($item->barang_diserahkan_count / $nilaiMaksimum) * 140;
                     @endphp
 
@@ -341,13 +376,13 @@
                         <div class="sa-dashboard-bars">
                             <div
                                 class="sa-dashboard-bar sa-dashboard-bar-found"
-                                title="Dipublikasikan: {{ $item->barang_dipublikasikan_count }}"
-                                @style(['height' => $tinggiDitemukan . 'px'])
+                                title="Ditemukan: {{ $item->barang_total_count }}"
+                                style="display:block; height:{{ max(2, $tinggiDitemukan) }}px; min-height:2px;"
                             ></div>
                             <div
                                 class="sa-dashboard-bar sa-dashboard-bar-handed"
                                 title="Diserahkan: {{ $item->barang_diserahkan_count }}"
-                                @style(['height' => $tinggiDiserahkan . 'px'])
+                                style="display:block; height:{{ max(2, $tinggiDiserahkan) }}px; min-height:2px;"
                             ></div>
                         </div>
                         <div class="sa-dashboard-chart-label">

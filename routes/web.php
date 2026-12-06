@@ -51,12 +51,14 @@ Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1')
     ->name('login.process');
 
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->name('register');
 
 Route::post('/register', [AuthController::class, 'register'])
+    ->middleware('throttle:3,1')
     ->name('register.process');
 
 Route::get('/verifikasi-email', [AuthController::class, 'showVerification'])
@@ -116,11 +118,14 @@ Route::middleware(['role:super_admin'])
         Route::resource('kampus', KampusController::class)
             ->except(['show']);
 
+        Route::patch('admin-kampus/{adminKampus}/status', [AdminKampusController::class, 'ubahStatus'])
+            ->name('admin-kampus.status');
+
         Route::resource('admin-kampus', AdminKampusController::class)
             ->parameters([
                 'admin-kampus' => 'adminKampus',
             ])
-            ->except(['show']);
+            ->except(['show', 'destroy']);
 
         Route::get(
             'riwayat-aktivitas',
@@ -142,8 +147,11 @@ Route::middleware(['role:admin_kampus'])
     ->group(function () {
 
         // Manajemen Satpam
+        Route::patch('satpam/{satpam}/status', [SatpamController::class, 'ubahStatus'])
+            ->name('satpam.status');
+
         Route::resource('satpam', SatpamController::class)
-            ->except(['show']);
+            ->except(['show', 'destroy']);
 
         // Validasi Barang
         Route::get(

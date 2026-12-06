@@ -3,10 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ asset('images/gunadarma-logo.png') }}">
 
     <title>@yield('title', 'Area Pelapor - Lost &amp; Found Gundar')</title>
+    <link rel="stylesheet" href="{{ asset('css/lostfound-filters.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lost-found-status.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lost-found-sidebar-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/lost-found-actions.css') }}?v=20261119-1">
 
-    <style>
+    {{-- Breadcrumb Global --}}
+<style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -332,7 +338,6 @@
         .pelapor-page-surface .status,
         .pelapor-page-surface .action-button,
         .pelapor-page-surface .pagination,
-        .pelapor-page-surface .breadcrumb,
         .pelapor-page-surface .product-image {
             font-size: 13px !important;
         }
@@ -494,9 +499,7 @@
         .pelapor-page-surface .status-other { background:#f2edfa; border-color:#d8c8eb; color:#593b7b; }
         .pelapor-page-surface .action-button { display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:7px 11px; border-radius:6px; background:#f0eaf7; color:#4b2d73; text-decoration:none; font-size:12px; font-weight:600; }
         .pelapor-page-surface .action-button:hover { background:#e5d9f1; }
-        .pelapor-page-surface .breadcrumb { margin:0 0 12px; color:#756b80; font-size:13px; }
-        .pelapor-page-surface .breadcrumb a { color:#5b3c7d; text-decoration:none; }
-        .pelapor-page-surface .page-title { margin:0 0 18px; }
+.pelapor-page-surface .page-title { margin:0 0 18px; }
         .pelapor-page-surface .page-layout { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(250px,.9fr); gap:18px; align-items:start; margin:0; }
         .pelapor-page-surface .form-panel,.pelapor-page-surface .tips-panel,.pelapor-page-surface .panel { min-width:0; background:#fff; border:1px solid #eee8f2; border-radius:10px; box-shadow:0 2px 8px rgba(35,22,49,.05); }
         .pelapor-page-surface .form-panel { padding:22px; }
@@ -719,10 +722,7 @@
 
     </style>
 
-    <link rel="stylesheet" href="{{ asset('css/lostfound-filters.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/lost-found-status.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/lost-found-sidebar-icons.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/lost-found-actions.css') }}?v=20261119-1">
+
 <style>
 
 /* Password toggle control: scoped so it cannot inherit global button sizing */
@@ -743,12 +743,185 @@ button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outl
 button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
 
 </style>
+
+<style>
+/* FIX MOBILE OFFCANVAS SIDEBAR PELAPOR */
+.pelapor-mobile-menu-toggle,
+.pelapor-sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .pelapor-shell {
+        display: block !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+    }
+
+    .pelapor-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        z-index: 1201 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        width: min(280px, 85vw) !important;
+        min-width: 0 !important;
+        max-width: 280px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 14px 12px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+        transform: translateX(-105%) !important;
+        transition: transform .25s ease !important;
+        box-shadow: 4px 0 18px rgba(0,0,0,.18) !important;
+    }
+
+    .pelapor-sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .pelapor-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 0 !important;
+        padding: 0 !important;
+    }
+
+    .pelapor-sidebar .nav-group {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 3px !important;
+        margin: 0 0 12px !important;
+    }
+
+    .pelapor-nav a,
+    .pelapor-nav button {
+        width: 100% !important;
+        min-height: 42px !important;
+        flex: 0 0 auto !important;
+        padding: 10px 11px !important;
+    }
+
+    .pelapor-sidebar .sidebar-logout {
+        margin-top: 10px !important;
+    }
+
+    .pelapor-sidebar-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1200 !important;
+        background: rgba(20,12,30,.48) !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transition: opacity .25s ease, visibility .25s ease !important;
+    }
+
+    .pelapor-sidebar-overlay.is-visible {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .pelapor-main {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .pelapor-topbar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 11px !important;
+        min-height: 58px !important;
+        padding: 9px 12px !important;
+    }
+
+    .pelapor-mobile-menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 8px !important;
+        border: 1px solid #e5dced !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        cursor: pointer !important;
+    }
+
+    .pelapor-mobile-menu-toggle span {
+        display: block !important;
+        width: 19px !important;
+        height: 2px !important;
+        border-radius: 2px !important;
+        background: #4b2d73 !important;
+    }
+
+    .pelapor-topbar h1 {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        font-size: 16px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .pelapor-user {
+        flex: 0 1 auto !important;
+        max-width: 105px !important;
+        margin-left: auto !important;
+        font-size: 10px !important;
+        text-align: right !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .pelapor-content {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 14px 10px 24px !important;
+    }
+
+    body.pelapor-sidebar-open {
+        overflow: hidden !important;
+    }
+}
+
+/* FIX TINGGI PENUH SIDEBAR PELAPOR */
+@media (max-width: 760px) {
+    .pelapor-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+    }
+}</style>
 </head>
 
 <body>
 <div class="pelapor-shell">
 
-    <aside class="pelapor-sidebar">
+    <aside class="pelapor-sidebar" id="pelaporSidebar">
         <div class="pelapor-brand">
             <img src="{{ asset('images/gunadarma-logo.png') }}" alt="Logo Universitas Gunadarma">
 
@@ -766,13 +939,13 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 
             <div class="nav-group">
                 <div class="nav-group-title">Laporan Saya</div>
-                <a href="{{ route('pelapor.laporan-kehilangan.index') }}" class="{{ request()->routeIs('pelapor.laporan-kehilangan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'file-text']) Laporan &amp; Klaim Saya</a>
-                <a href="{{ route('pelapor.laporan-kehilangan.create') }}" class="{{ request()->routeIs('pelapor.laporan-kehilangan.create') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'file-plus']) Buat Laporan</a>
+                <a href="{{ route('pelapor.laporan-kehilangan.index') }}" class="{{ request()->routeIs('pelapor.laporan-kehilangan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'file-text']) Laporan dan Klaim Saya</a>
+                <a href="{{ route('pelapor.laporan-kehilangan.create') }}" class="{{ request()->routeIs('pelapor.laporan-kehilangan.create') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'file-plus']) Buat Laporan Kehilangan</a>
             </div>
 
             <div class="nav-group">
-                <div class="nav-group-title">Pencarian &amp; Klaim</div>
-                <a href="{{ route('pelapor.klaim.index') }}" class="{{ request()->routeIs('pelapor.klaim.index','pelapor.klaim.show') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'search']) Cari Barang</a>
+                <div class="nav-group-title">Pencarian dan Klaim</div>
+                <a href="{{ route('pelapor.klaim.index') }}" class="{{ request()->routeIs('pelapor.klaim.index','pelapor.klaim.show') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'search']) Cari dan Klaim Barang</a>
                 <a href="{{ route('pelapor.klaim.riwayat') }}" class="{{ request()->routeIs('pelapor.klaim.riwayat') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'history']) Riwayat Klaim</a>
             </div>
 
@@ -782,10 +955,13 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
             </form>
         </nav>
     </aside>
+    <div class="pelapor-sidebar-overlay" id="pelaporSidebarOverlay" aria-hidden="true"></div>
+
 
     <main class="pelapor-main">
 
         <header class="pelapor-topbar">
+            <button type="button" class="pelapor-mobile-menu-toggle" id="pelaporMobileMenuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="pelaporSidebar"><span></span><span></span><span></span></button>
             <h1>@yield('heading')</h1>
 
             <div class="pelapor-user">
@@ -802,6 +978,54 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
     </main>
 </div>
 
+<script id="pelapor-mobile-sidebar-script">
+(function () {
+    var sidebar = document.getElementById('pelaporSidebar');
+    var toggle = document.getElementById('pelaporMobileMenuToggle');
+    var overlay = document.getElementById('pelaporSidebarOverlay');
+
+    if (!sidebar || !toggle || !overlay) return;
+
+    function openMenu() {
+        sidebar.scrollTop = 0;
+        sidebar.classList.add('is-open');
+        overlay.classList.add('is-visible');
+        document.body.classList.add('pelapor-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Tutup menu navigasi');
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove('is-open');
+        overlay.classList.remove('is-visible');
+        document.body.classList.remove('pelapor-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Buka menu navigasi');
+    }
+
+    toggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('is-open')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    overlay.addEventListener('click', closeMenu);
+
+    sidebar.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 760) closeMenu();
+    });
+})();
+</script>
 <script id="lf-password-toggle-script">
 (function(){
  function icon(show){return show

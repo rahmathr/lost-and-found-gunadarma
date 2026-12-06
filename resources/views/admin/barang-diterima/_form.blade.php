@@ -34,15 +34,28 @@
 <div class="field">
     <label for="kategori">Kategori *</label>
 
-    <input
-        type="text"
-        id="kategori"
-        name="kategori"
-        value="{{ old('kategori', $barangTemuan->kategori ?? '') }}"
-        maxlength="80"
-        placeholder="Mis. Elektronik"
-        required
+    <select id="kategori" name="kategori" required>
+        <option value="">Pilih kategori</option>
+        @foreach (config('kategori_barang') as $kategori)
+            <option
+                value="{{ $kategori }}"
+                @selected(old('kategori', $barangTemuan->kategori ?? '') === $kategori)
+            >
+                {{ $kategori }}
+            </option>
+        @endforeach
+@if (
+    !empty($barangTemuan?->kategori) &&
+    !in_array($barangTemuan->kategori, config('kategori_barang', []), true)
+)
+    <option
+        value="{{ $barangTemuan->kategori }}"
+        @selected(old('kategori', $barangTemuan->kategori) === $barangTemuan->kategori)
     >
+        {{ $barangTemuan->kategori }} (Kategori lama)
+    </option>
+@endif
+    </select>
 
     @error('kategori')
         <div class="error">{{ $message }}</div>
@@ -65,7 +78,7 @@
     @enderror
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+<div class="date-location-grid">
 
     <div class="field">
         <label for="tanggal_ditemukan">Tanggal Ditemukan *</label>
@@ -74,7 +87,7 @@
             type="date"
             id="tanggal_ditemukan"
             name="tanggal_ditemukan"
-            value="{{ old('tanggal_ditemukan', isset($barangTemuan) ? $barangTemuan->tanggal_ditemukan->format('Y-m-d') : '') }}"
+            value="{{ old('tanggal_ditemukan', isset($barangTemuan) && $barangTemuan->tanggal_ditemukan ? \Carbon\Carbon::parse($barangTemuan->tanggal_ditemukan)->format('Y-m-d') : '') }}"
             required
         >
 
@@ -103,26 +116,66 @@
 
 </div>
 
-
-<div class="field">
+<div class="field photo-upload-field">
     <label for="foto">Foto Barang (maksimal 4 foto, masing-masing 5 MB)</label>
-    <input type="file" id="foto" name="foto[]" accept="image/jpeg,image/png,image/webp" multiple>
-    <small style="display:block;color:#666;margin-top:5px;">Format JPG, PNG, atau WebP. Foto yang sudah ada tetap dipertahankan.</small>
-    @error('foto') <div class="error">{{ $message }}</div> @enderror
-    @if(isset($barangTemuan) && $barangTemuan->foto->isNotEmpty())
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
-            @foreach($barangTemuan->foto as $fotoLama)
-                <div style="width:110px;display:flex;flex-direction:column;align-items:stretch;gap:7px;">
-                    <img src="{{ app(\App\Services\FileStorageService::class)->url($fotoLama->path_foto) }}" alt="Foto barang" style="width:110px;height:85px;object-fit:cover;border-radius:6px;border:1px solid #ddd;">
-                    @if($fotoLama->is_utama)<small>Foto utama</small>@endif
-                    <button type="submit" form="foto-utama-{{ $fotoLama->id_foto }}">Jadikan utama</button>
-                    <button type="submit" form="hapus-foto-barang-{{ $fotoLama->id_foto }}" class="btn-delete" onclick="return confirm('Hapus foto ini saja? Data barang tidak akan dihapus.')">Hapus Foto</button>
-                </div>
-            @endforeach
-        </div>
-    @endif
+
+    <input
+        type="file"
+        id="foto"
+        name="foto[]"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+    >
+
+    <small style="display:block;color:#666;margin-top:5px;">
+        Format JPG, PNG, atau WebP. Foto yang sudah ada tetap dipertahankan.
+    </small>
+
+    @error('foto')
+        <div class="error">{{ $message }}</div>
+    @enderror
 </div>
 
+@if(isset($barangTemuan) && $barangTemuan->foto->isNotEmpty())
+    <div class="existing-photos">
+        @foreach($barangTemuan->foto as $fotoLama)
+            <div class="existing-photo-item">
+                <img
+                    src="{{ app(\App\Services\FileStorageService::class)->url($fotoLama->path_foto) }}"
+                    alt="Foto barang"
+                    class="existing-photo-image"
+                >
+
+                @if($fotoLama->is_utama)
+                    <small class="main-photo-label">Foto utama</small>
+                @else
+                    <small class="main-photo-label">Foto barang</small>
+                @endif
+
+                <div class="photo-actions">
+                    <button
+                        type="submit"
+                        form="foto-utama-barang-{{ $fotoLama->id_foto }}"
+                        class="photo-action photo-primary"
+                        style="background:#4b2e70!important;border:1px solid #4b2e70!important;color:#fff!important;"
+                    >
+                        Jadikan Utama
+                    </button>
+
+                    <button
+                        type="submit"
+                        form="hapus-foto-barang-{{ $fotoLama->id_foto }}"
+                        class="photo-action btn-delete"
+                        style="background:#b42318!important;border:1px solid #b42318!important;color:#fff!important;"
+                        onclick="return confirm('Hapus foto ini saja? Data barang tidak akan dihapus.')"
+                    >
+                        Hapus Foto
+                    </button>
+                </div>
+            </div>
+        @endforeach
+    </div>
+@endif
 <div class="actions">
     <button type="submit" class="primary">
         Simpan Barang

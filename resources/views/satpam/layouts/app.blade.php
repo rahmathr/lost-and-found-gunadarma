@@ -3,31 +3,430 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ asset('images/gunadarma-logo.png') }}">
     <title>@yield('title', 'Area Satpam - Lost &amp; Found Gundar')</title>
     <style>
-        *{box-sizing:border-box}
-        html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#30283a;background:#f7f5fa}
-        .satpam-shell{display:flex;min-height:100vh}
-        .satpam-sidebar{width:240px;flex:0 0 240px;background:#4b2d73;color:#fff;display:flex;flex-direction:column}
-        .satpam-brand{display:flex;align-items:center;gap:10px;padding:16px 14px;min-height:82px;border-bottom:1px solid rgba(255,255,255,.14)}
-        .satpam-brand img{width:42px;height:42px;object-fit:contain;background:transparent;border-radius:0;padding:0}
-        .satpam-brand strong{display:block;font-size:13px;line-height:1.35}
-        .satpam-brand small{display:block;margin-top:3px;color:#e6d9f3;font-size:10px}
-        .satpam-nav{padding:12px 10px;display:flex;flex-direction:column;gap:5px}
-        .satpam-nav a,.satpam-nav button{display:block;width:100%;padding:11px 12px;border:0;border-radius:6px;background:transparent;color:#fff;text-align:left;text-decoration:none;font-size:13px;cursor:pointer}
-        .satpam-nav a:hover,.satpam-nav a.active,.satpam-nav button:hover{background:#7040a5}
-        .satpam-nav form{margin-top:10px}
-        .satpam-main{flex:1;min-width:0}
-        .satpam-topbar{min-height:64px;padding:12px 24px;background:#fff;border-bottom:1px solid #e7e0ef;display:flex;justify-content:space-between;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}
-        .satpam-topbar h1{font-size:18px;margin:0;color:#392451}
-        .satpam-user{font-size:12px;color:#6c6177;text-align:right;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
-        .satpam-content{padding:22px;min-width:0;width:100%;max-width:100%;overflow-x:hidden}
-        .satpam-content table{max-width:100%}
-        .satpam-content .table-responsive,.satpam-content .table-body{overflow-x:auto}
-        .satpam-content input,.satpam-content select,.satpam-content textarea{max-width:100%}
-        .satpam-content .container{margin:0 auto!important}
-        @media(max-width:760px){.satpam-shell{display:block}.satpam-sidebar{width:100%;min-height:0}.satpam-brand{min-height:66px}.satpam-nav{flex-direction:row;flex-wrap:wrap;padding:8px}.satpam-nav a,.satpam-nav button{width:auto;flex:1 1 auto}.satpam-nav form{margin:0;flex:1 1 auto}.satpam-topbar{align-items:flex-start;flex-direction:column;padding:14px 16px}.satpam-user{text-align:left}.satpam-content{padding:14px}.satpam-content .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.satpam-content .columns{grid-template-columns:1fr!important}}
-    </style>
+        /* DASAR LAYOUT SATPAM */
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            font-family: Arial, sans-serif;
+            color: #30283a;
+            background: #f7f5fa;
+        }
+
+        .satpam-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .satpam-sidebar {
+            width: 240px;
+            flex: 0 0 240px;
+            background: #4b2d73;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .satpam-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 14px;
+            min-height: 82px;
+            border-bottom: 1px solid rgba(255,255,255,.14);
+        }
+
+        .satpam-brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+        }
+
+        .satpam-brand strong {
+            display: block;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .satpam-brand small {
+            display: block;
+            margin-top: 3px;
+            color: #e6d9f3;
+            font-size: 10px;
+        }
+
+        .satpam-nav {
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .satpam-nav a,
+        .satpam-nav button {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #fff;
+            text-align: left;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .satpam-nav a:hover,
+        .satpam-nav a.active,
+        .satpam-nav button:hover {
+            background: #7040a5;
+        }
+
+        .satpam-nav form {
+            margin-top: 10px;
+        }
+
+        .satpam-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .satpam-topbar {
+            min-height: 64px;
+            padding: 12px 24px;
+            background: #fff;
+            border-bottom: 1px solid #e7e0ef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+
+        .satpam-topbar h1 {
+            font-size: 18px;
+            margin: 0;
+            color: #392451;
+        }
+
+        .satpam-user {
+            font-size: 12px;
+            color: #6c6177;
+            text-align: right;
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+
+        .satpam-content {
+            padding: 22px;
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .satpam-content table {
+            max-width: 100%;
+        }
+
+        .satpam-content .table-responsive,
+        .satpam-content .table-body {
+            overflow-x: auto;
+        }
+
+        .satpam-content input,
+        .satpam-content select,
+        .satpam-content textarea {
+            max-width: 100%;
+        }
+
+        .satpam-content .container {
+            margin: 0 auto !important;
+        }
+
+        /* PENYELARASAN TOMBOL SATPAM */
+        .satpam-content .satpam-action {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 40px !important;
+            padding: 9px 15px !important;
+            border: 1px solid transparent !important;
+            border-radius: 7px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            line-height: 1.3 !important;
+            text-decoration: none !important;
+            text-align: center !important;
+            cursor: pointer !important;
+            transition: background-color .18s ease,
+                        border-color .18s ease,
+                        color .18s ease !important;
+        }
+
+        .satpam-content .satpam-action-primary {
+            background: #4b2d73 !important;
+            border-color: #4b2d73 !important;
+            color: #fff !important;
+        }
+
+        .satpam-content .satpam-action-primary:hover {
+            background: #62408b !important;
+            border-color: #62408b !important;
+            color: #fff !important;
+        }
+
+        .satpam-content .satpam-action-secondary {
+            background: #f1edf5 !important;
+            border-color: #e2d9eb !important;
+            color: #49365e !important;
+        }
+
+        .satpam-content .satpam-action-secondary:hover {
+            background: #e8e0ef !important;
+            border-color: #d5c8e1 !important;
+            color: #392451 !important;
+        }
+
+        .satpam-content .satpam-action-danger,
+        .satpam-content button.btn-delete,
+        .satpam-content .btn-delete {
+            background: #b42318 !important;
+            border-color: #b42318 !important;
+            color: #fff !important;
+        }
+
+        .satpam-content .satpam-action-danger:hover,
+        .satpam-content button.btn-delete:hover,
+        .satpam-content .btn-delete:hover {
+            background: #941f16 !important;
+            border-color: #941f16 !important;
+            color: #fff !important;
+        }
+
+        .satpam-content .table-actions .satpam-action,
+        .satpam-content .satpam-action-detail {
+            min-height: 36px !important;
+            padding: 7px 12px !important;
+            font-size: 13px !important;
+        }
+
+        .satpam-content .satpam-action:focus-visible {
+            outline: 3px solid rgba(98, 64, 139, .25) !important;
+            outline-offset: 2px !important;
+        }
+
+        .satpam-content .satpam-action:disabled {
+            opacity: .55 !important;
+            cursor: not-allowed !important;
+        }
+
+        /* Jangan mengubah ukuran tombol mata password */
+        .satpam-content button.lf-password-toggle {
+            min-height: 32px !important;
+            min-width: 34px !important;
+            width: 34px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 5px !important;
+            background: transparent !important;
+            color: #62408b !important;
+        }
+
+        @media (max-width: 760px) {
+            .satpam-shell {
+                display: block;
+            }
+
+            .satpam-sidebar {
+                width: 100%;
+                min-height: 0;
+            }
+
+            .satpam-brand {
+                min-height: 66px;
+            }
+
+            .satpam-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 8px;
+            }
+
+            .satpam-nav a,
+            .satpam-nav button {
+                width: auto;
+                flex: 1 1 auto;
+            }
+
+            .satpam-nav form {
+                margin: 0;
+                flex: 1 1 auto;
+            }
+
+            .satpam-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 14px 16px;
+            }
+
+            .satpam-user {
+                text-align: left;
+            }
+
+            .satpam-content {
+                padding: 14px;
+            }
+
+            .satpam-content .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .satpam-content .columns {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .satpam-content .satpam-form-actions {
+                display: flex;
+                flex-wrap: wrap;
+            }
+        }
+
+/* FIX MOBILE OFFCANVAS SIDEBAR SATPAM */
+.satpam-mobile-menu-toggle,
+.satpam-sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .satpam-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: min(280px, 85vw) !important;
+        min-width: 0 !important;
+        max-width: 280px !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+        z-index: 1201 !important;
+        transform: translateX(-105%) !important;
+        transition: transform .25s ease !important;
+        box-shadow: 4px 0 18px rgba(0,0,0,.18) !important;
+    }
+
+    .satpam-sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .satpam-sidebar-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1200 !important;
+        background: rgba(20,12,30,.48) !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transition: opacity .25s ease, visibility .25s ease !important;
+    }
+
+    .satpam-sidebar-overlay.is-visible {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .satpam-shell {
+        display: block !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+    }
+
+    .satpam-main {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .satpam-topbar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+        min-height: 60px !important;
+        padding: 10px 14px !important;
+    }
+
+    .satpam-mobile-menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 9px !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 5px !important;
+        border: 1px solid #e5dced !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        cursor: pointer !important;
+    }
+
+    .satpam-mobile-menu-toggle span {
+        display: block !important;
+        width: 19px !important;
+        height: 2px !important;
+        border-radius: 2px !important;
+        background: #4b2d73 !important;
+    }
+
+    .satpam-topbar h1 {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        font-size: 16px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .satpam-user {
+        flex: 0 1 auto !important;
+        margin-left: auto !important;
+        font-size: 10px !important;
+        text-align: right !important;
+    }
+
+    body.satpam-sidebar-open {
+        overflow: hidden !important;
+    }
+}
+</style>
+
     @stack('styles')
     <style>
 
@@ -222,6 +621,8 @@
     <link rel="stylesheet" href="{{ asset('css/lost-found-status.css') }}">
     <link rel="stylesheet" href="{{ asset('css/lost-found-sidebar-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/lost-found-actions.css') }}?v=20261119-1">
+
+    {{-- Breadcrumb Global --}}
 <style>
 
 /* Password toggle control: scoped so it cannot inherit global button sizing */
@@ -241,11 +642,79 @@ button.lf-password-toggle:hover{background:#f1ebf7!important}
 button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outline-offset:1px!important}
 button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
 
+
+/* FIX FINAL MOBILE OFFCANVAS SATPAM */
+@media (max-width: 760px) {
+    .satpam-shell {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: clip !important;
+    }
+
+    .satpam-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: min(280px, 85vw) !important;
+        min-width: 0 !important;
+        max-width: 280px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        z-index: 1201 !important;
+        transform: translateX(-105%) !important;
+        transition: transform .25s ease !important;
+        box-sizing: border-box !important;
+    }
+
+    .satpam-sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .satpam-sidebar-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1200 !important;
+    }
+
+    .satpam-main {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .satpam-topbar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        min-height: 60px !important;
+        height: auto !important;
+        padding: 10px 12px !important;
+    }
+
+    .satpam-mobile-menu-toggle {
+        display: inline-flex !important;
+    }
+}
 </style>
 </head>
 <body>
 <div class="satpam-shell">
-    <aside class="satpam-sidebar">
+    <aside class="satpam-sidebar" id="satpamSidebar">
         <div class="satpam-brand">
             <img src="{{ asset('images/gunadarma-logo.png') }}" alt="Logo Universitas Gunadarma">
             <div><strong>Lost &amp; Found Gundar</strong><small>Satpam / Petugas Keamanan</small></div>
@@ -256,21 +725,87 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
                 <a href="{{ route('dashboard.satpam') }}" class="{{ request()->routeIs('dashboard.satpam') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'dashboard']) Dashboard</a>
             </div>
             <div class="nav-group">
-                <div class="nav-group-title">Barang Temuan</div>
-                <a href="{{ route('satpam.barang-temuan.index') }}" class="{{ request()->routeIs('satpam.barang-temuan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'package-check']) Penerimaan Barang</a>
-            </div>
+    <div class="nav-group-title">Operasional Barang</div>
+    <a href="{{ route('satpam.barang-temuan.create') }}"
+       class="{{ request()->routeIs('satpam.barang-temuan.create') ? 'active' : '' }}">
+        @include('shared.sidebar-icon', ['name' => 'clipboard-plus'])
+        Catat Penerimaan Barang
+    </a>
+    <a href="{{ route('satpam.barang-temuan.index') }}"
+       class="{{ request()->routeIs('satpam.barang-temuan.index', 'satpam.barang-temuan.edit') ? 'active' : '' }}">
+        @include('shared.sidebar-icon', ['name' => 'package-check'])
+        Daftar Barang Diterima
+    </a>
+</div>
             <div class="nav-group">
-                <div class="nav-group-title">Arsip</div>
+                <div class="nav-group-title">Riwayat dan Arsip</div>
                 <a href="{{ route('satpam.riwayat-penerimaan.index') }}" class="{{ request()->routeIs('satpam.riwayat-penerimaan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'history']) Riwayat Penerimaan</a>
             </div>
             <form class="sidebar-logout" action="{{ route('logout') }}" method="POST">@csrf<button type="submit">@include('shared.sidebar-icon', ['name' => 'log-out']) Keluar</button></form>
         </nav>
     </aside>
+    <div class="satpam-sidebar-overlay" id="satpamSidebarOverlay" aria-hidden="true"></div>
     <main class="satpam-main">
-        <header class="satpam-topbar"><h1>@yield('heading')</h1><div class="satpam-user">{{ $satpam->nama ?? auth()->user()->name ?? 'Satpam' }} · {{ $satpam->kampus->nama_kampus ?? 'Kampus' }}</div></header>
+        <header class="satpam-topbar">
+    <button type="button" class="satpam-mobile-menu-toggle"
+        id="satpamMobileMenuToggle" aria-controls="satpamSidebar"
+        aria-expanded="false" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+    </button>
+    <h1>@yield('heading')</h1><div class="satpam-user">{{ $satpam->nama ?? auth()->user()->name ?? 'Satpam' }} · {{ $satpam->kampus->nama_kampus ?? 'Kampus' }}</div></header>
         <div class="satpam-content">@yield('content')</div>
     </main>
 </div>
+
+<script id="satpam-mobile-sidebar-script">
+(function () {
+    const sidebar = document.querySelector('.satpam-sidebar');
+    const toggle = document.getElementById('satpamMobileMenuToggle');
+    const overlay = document.getElementById('satpamSidebarOverlay');
+
+    if (!sidebar || !toggle || !overlay) return;
+
+
+    function openMenu() {
+        sidebar.scrollTop = 0;
+        sidebar.classList.add('is-open');
+        overlay.classList.add('is-visible');
+        document.body.classList.add('satpam-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Tutup menu navigasi');
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove('is-open');
+        overlay.classList.remove('is-visible');
+        document.body.classList.remove('satpam-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Buka menu navigasi');
+    }
+
+    toggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('is-open')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    overlay.addEventListener('click', closeMenu);
+
+    sidebar.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 760) closeMenu();
+    });
+})();
+</script>
 
 <script id="lf-password-toggle-script">
 (function(){

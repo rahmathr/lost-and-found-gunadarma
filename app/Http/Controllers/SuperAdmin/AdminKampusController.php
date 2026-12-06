@@ -4,13 +4,14 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminKampus;
+use App\Models\RiwayatAktivitas;
 use App\Models\Kampus;
 use App\Rules\GunadarmaEmail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
-use Illuminate\Database\QueryException;
+use Illuminate\Validation\Rules\Password;
 
 class AdminKampusController extends Controller
 {
@@ -97,7 +98,8 @@ class AdminKampusController extends Controller
             'password' => [
                 'required',
                 'string',
-                'min:8',
+                Password::min(12)->letters()->numbers()->symbols(),
+                'confirmed',
             ],
         ], [
             'id_kampus.required' => 'Kampus wajib dipilih.',
@@ -107,7 +109,11 @@ class AdminKampusController extends Controller
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
             'password.required' => 'Kata sandi awal wajib diisi.',
-            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.min' => 'Kata sandi minimal 12 karakter.',
+            'password.letters' => 'Kata sandi wajib mengandung huruf.',
+            'password.numbers' => 'Kata sandi wajib mengandung angka.',
+            'password.symbols' => 'Kata sandi wajib mengandung simbol.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         $auth = $request->session()->get('auth');
@@ -177,7 +183,8 @@ class AdminKampusController extends Controller
             'password' => [
                 'nullable',
                 'string',
-                'min:8',
+                Password::min(12)->letters()->numbers()->symbols(),
+                'confirmed',
             ],
         ], [
             'id_kampus.required' => 'Kampus wajib dipilih.',
@@ -186,7 +193,11 @@ class AdminKampusController extends Controller
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
-            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.min' => 'Kata sandi minimal 12 karakter.',
+            'password.letters' => 'Kata sandi wajib mengandung huruf.',
+            'password.numbers' => 'Kata sandi wajib mengandung angka.',
+            'password.symbols' => 'Kata sandi wajib mengandung simbol.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         $data = [
@@ -207,24 +218,45 @@ class AdminKampusController extends Controller
     }
 
     /**
-     * Menghapus Admin Kampus.
+     * Mengaktifkan atau menonaktifkan akun Admin Kampus tanpa menghapus riwayat.
      */
-    public function destroy(AdminKampus $adminKampus)
+    public function ubahStatus(Request $request, AdminKampus $adminKampus)
     {
-        try {
-            $adminKampus->delete();
+        $auth = $request->session()->get('auth');
 
-            return redirect()
-                ->route('super-admin.admin-kampus.index')
-                ->with('success', 'Admin Kampus berhasil dihapus.');
-
-        } catch (QueryException $e) {
-            return redirect()
-                ->route('super-admin.admin-kampus.index')
-                ->with(
-                    'error',
-                    'Admin Kampus tidak dapat dihapus karena masih memiliki data yang berhubungan.'
-                );
+        if (!$auth || ($auth['role'] ?? null) !== 'super_admin' || empty($auth['id'])) {
+            abort(403, 'Akses tidak diizinkan.');
         }
+
+        $statusAktif = DB::transaction(function () use ($adminKampus, $auth) {
+            $akun = AdminKampus::whereKey($adminKampus->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $akun->status_aktif = !$akun->status_aktif;
+            $akun->save();
+
+            RiwayatAktivitas::create([
+                'id_super_admin' => $auth['id'],
+                'id_admin' => null,
+                'id_satpam' => null,
+                'tindakan' => $akun->status_aktif
+                    ? 'Admin Kampus diaktifkan kembali: ' . $akun->nama
+                    : 'Admin Kampus dinonaktifkan: ' . $akun->nama,
+                'waktu' => now(),
+                'referensi_jenis' => 'admin_kampus',
+                'referensi_id' => $akun->id_admin,
+            ]);
+
+            return $akun->status_aktif;
+        });
+
+        $pesan = $statusAktif
+            ? 'Akun Admin Kampus berhasil diaktifkan kembali.'
+            : 'Akun Admin Kampus berhasil dinonaktifkan.';
+
+        return redirect()
+            ->route('super-admin.admin-kampus.index')
+            ->with('success', $pesan);
     }
 }

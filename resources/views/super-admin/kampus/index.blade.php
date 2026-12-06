@@ -1,9 +1,9 @@
 @extends('super-admin.layouts.app')
-@section('title', 'Manajemen Kampus')
-@section('heading', 'Manajemen Kampus')
+@section('title', 'Kelola Data Kampus')
+@section('heading', 'Kelola Data Kampus')
 @push('styles')
 <style>
-    /* Tombol aksi khusus halaman Manajemen Kampus.
+    /* Tombol aksi khusus halaman Kelola Data Kampus.
        Tidak mengubah tombol di halaman Super Admin lainnya. */
     .sa-kampus-index .sa-kampus-row-actions {
         display: inline-flex;
@@ -133,7 +133,6 @@
 @section('content')
 <div class="sa-kampus-index">
 <div class="sa-card">
-    <p class="sa-description">Kelola data kampus yang terdaftar dalam sistem Lost &amp; Found Gundarma.</p>
     <div class="sa-actions"><a href="{{ route('super-admin.kampus.create') }}" class="sa-btn sa-btn-primary">+ Tambah Kampus</a></div>
     <div class="sa-table-wrap">
         <table class="sa-table">
@@ -143,7 +142,7 @@
                 <tr>
                     <td>{{ $kampus->firstItem() + $loop->index }}</td><td>{{ $item->nama_kampus }}</td><td>{{ $item->alamat ?? '-' }}</td>
                     <td><div class="sa-kampus-row-actions">
-                        <a href="{{ route('super-admin.kampus.edit', $item->id_kampus) }}" class="sa-btn">Edit</a>
+                        <a href="{{ route('super-admin.kampus.edit', $item->id_kampus) }}" class="sa-btn">Ubah</a>
                         <form action="{{ route('super-admin.kampus.destroy', $item->id_kampus) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus kampus ini?')">@csrf @method('DELETE')<button type="submit" class="sa-btn sa-btn-danger btn-delete">Hapus</button></form>
                     </div></td>
                 </tr>

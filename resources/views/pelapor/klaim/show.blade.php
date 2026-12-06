@@ -4,14 +4,203 @@
 @section('heading', 'Pengajuan Klaim Barang')
 @section('active', 'barang')
 
+@push('styles')
+<style>
+    /* Perapian checkbox persetujuan klaim */
+    .pelapor-content-panel .checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 17px;
+        cursor: pointer;
+        line-height: 1.5;
+    }
+
+    .pelapor-content-panel .checkbox input[type="checkbox"] {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        margin: 2px 0 0;
+        accent-color: #512d78;
+        cursor: pointer;
+    }
+
+    .pelapor-content-panel .checkbox span {
+        display: block;
+        line-height: 1.5;
+    }
+
+    /* FIX MOBILE PENGAJUAN KLAIM PELAPOR */
+    @media (max-width: 600px) {
+        .pelapor-page-surface > .pelapor-content-panel {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            padding: 12px !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+        }
+
+        .pelapor-content-panel > h2 {
+            font-size: 19px !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        .pelapor-content-panel .content {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 13px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .pelapor-content-panel .panel {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .pelapor-content-panel .panel-title {
+            overflow-wrap: anywhere !important;
+        }
+
+        .pelapor-content-panel .product-content {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            gap: 10px !important;
+        }
+
+        .pelapor-content-panel .product-image {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            height: 180px !important;
+            box-sizing: border-box !important;
+        }
+
+        .pelapor-content-panel .product-image img {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+        }
+
+        .pelapor-content-panel .product-name,
+        .pelapor-content-panel .product-info {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            overflow-wrap: anywhere !important;
+            line-height: 1.6 !important;
+        }
+
+        .pelapor-content-panel form {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .pelapor-content-panel textarea,
+        .pelapor-content-panel input[type="file"] {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            font-size: 16px !important;
+        }
+
+        .pelapor-content-panel textarea {
+            min-height: 110px !important;
+        }
+
+        .pelapor-content-panel input[type="file"] {
+            height: auto !important;
+            min-height: 42px !important;
+            padding: 9px !important;
+            overflow: hidden !important;
+        }
+
+        .pelapor-content-panel .info {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 11px !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        .pelapor-content-panel .checkbox {
+            width: 100% !important;
+            min-width: 0 !important;
+            align-items: flex-start !important;
+            gap: 9px !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        .pelapor-content-panel .checkbox span {
+            min-width: 0 !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        .pelapor-content-panel .buttons {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 9px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .pelapor-content-panel .buttons button,
+        .pelapor-content-panel .buttons a,
+        .pelapor-content-panel > a.btn {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            min-height: 42px !important;
+            margin: 0 !important;
+            padding: 10px 12px !important;
+            box-sizing: border-box !important;
+            text-align: center !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        .pelapor-content-panel .alert,
+        .pelapor-content-panel .field-error {
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow-wrap: anywhere !important;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .pelapor-page-surface > .pelapor-content-panel {
+            padding: 10px !important;
+        }
+
+        .pelapor-content-panel .product-image {
+            height: 160px !important;
+        }
+
+        .pelapor-content-panel .panel {
+            padding: 11px !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="pelapor-content-panel">
 
-<div class="breadcrumb">
-        Detail Barang &gt; Ajukan Klaim
-    </div>
 
-    <h2>Pengajuan Klaim Barang</h2>
+
 
     @if (session('error'))
         <div class="alert error">{{ session('error') }}</div>
@@ -36,7 +225,8 @@
 
         <div class="alert success">
             Kamu sudah pernah mengajukan klaim untuk barang ini.
-            Status: <span class="status {{ match ($klaim->status) {
+            Status:
+            <span class="status {{ match ($klaim->status) {
                 'Disetujui', 'Diserahkan' => 'status-approved',
                 'Ditolak' => 'status-rejected',
                 'Menunggu Verifikasi' => 'status-pending',
@@ -44,31 +234,57 @@
             } }}">{{ $klaim->status }}</span>
         </div>
 
-        @if($klaim->catatan_admin)
+        @if ($klaim->catatan_admin)
             <div class="alert error">
                 <strong>Catatan Admin:</strong><br>
                 {{ $klaim->catatan_admin }}
             </div>
         @endif
 
-        @if($klaim->status === 'Perlu Bukti Tambahan')
+        @if ($klaim->status === 'Perlu Bukti Tambahan')
             <section class="panel form-panel">
+
                 <h3>Kirim Bukti Tambahan</h3>
-                <p>Unggah bukti yang diminta Admin. Format JPG, PNG, atau PDF, maksimal 5 MB.</p>
-                <form action="{{ route('pelapor.klaim.upload-bukti', $klaim->id_klaim) }}" method="POST" enctype="multipart/form-data">
+
+                <p>
+                    Unggah bukti yang diminta Admin.
+                    Format JPG, PNG, atau PDF, maksimal 5 MB.
+                </p>
+
+                <form
+                    action="{{ route('pelapor.klaim.upload-bukti', $klaim->id_klaim) }}"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
                     @csrf
+
                     <label for="bukti_tambahan">File Bukti *</label>
-                    <input type="file" id="bukti_tambahan" name="bukti_tambahan" accept=".jpg,.jpeg,.png,.pdf" required>
+
+                    <input
+                        type="file"
+                        id="bukti_tambahan"
+                        name="bukti_tambahan"
+                        accept=".jpg,.jpeg,.png,.pdf"
+                        required
+                    >
+
                     @error('bukti_tambahan')
                         <div class="field-error">{{ $message }}</div>
                     @enderror
+
                     <div class="buttons" style="margin-top:15px;">
-                        <button type="submit" class="primary">Kirim Bukti Tambahan</button>
+                        <button type="submit" class="primary">
+                            Kirim Bukti Tambahan
+                        </button>
                     </div>
                 </form>
+
             </section>
-        @elseif($klaim->bukti_tambahan)
-            <p>Bukti tambahan sudah dikirim dan menunggu pemeriksaan Admin.</p>
+
+        @elseif ($klaim->bukti_tambahan)
+            <p>
+                Bukti tambahan sudah dikirim dan menunggu pemeriksaan Admin.
+            </p>
         @endif
 
         <a href="{{ route('pelapor.klaim.riwayat') }}" class="btn">
@@ -79,7 +295,7 @@
 
         <div class="content">
 
-            <!-- Panel Barang yang Diklaim -->
+            {{-- Panel Barang yang Diklaim --}}
             <section class="panel">
 
                 <div class="panel-title">
@@ -89,9 +305,12 @@
                 <div class="product-content">
 
                     <div class="product-image">
+
                         @php
-                            $fotoUtama = $barangTemuan->foto->firstWhere('is_utama', true) ?? $barangTemuan->foto->first();
+                            $fotoUtama = $barangTemuan->foto->firstWhere('is_utama', true)
+                                ?? $barangTemuan->foto->first();
                         @endphp
+
                         @if ($fotoUtama)
                             <img
                                 src="{{ app(\App\Services\FileStorageService::class)->url($fotoUtama->path_foto) }}"
@@ -101,6 +320,7 @@
                         @else
                             <span>Foto tidak tersedia</span>
                         @endif
+
                     </div>
 
                     <div class="product-name">
@@ -123,14 +343,15 @@
                 </div>
             </section>
 
-            <!-- Panel Formulir -->
+            {{-- Panel Formulir Bukti Kepemilikan --}}
             <section class="panel form-panel">
 
                 <h3>Bukti Kepemilikan</h3>
 
                 <form
                     action="{{ route('pelapor.klaim.store', $barangTemuan->id_barang) }}"
-                    method="POST">
+                    method="POST"
+                >
 
                     @csrf
 
@@ -150,18 +371,42 @@
                         <div class="field-error">{{ $message }}</div>
                     @enderror
 
-                    <div class="info">
-                        &#9432; Keterangan ini hanya dilihat Admin Kampus
-                        untuk verifikasi dan tidak ditampilkan ke publik.
+                    {{-- Informasi privasi --}}
+                    <div
+                        class="info"
+                        style="
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 8px;
+                            margin-top: 9px;
+                            padding: 13px 15px;
+                            border-radius: 8px;
+                            line-height: 1.6;
+                            box-sizing: border-box;
+                        "
+                    >
+                        <span style="flex-shrink: 0; margin-top: 1px;">
+                            &#9432;
+                        </span>
+
+                        <span>
+                            Keterangan ini hanya dilihat Admin Kampus
+                            untuk verifikasi dan tidak ditampilkan ke publik.
+                        </span>
                     </div>
 
-                    <label class="checkbox">
+                    {{-- Persetujuan --}}
+                    <label
+                        class="checkbox"
+                        style="margin-top: 17px;"
+                    >
                         <input
                             type="checkbox"
                             name="persetujuan"
                             value="1"
                             required
-                            @checked(old('persetujuan'))>
+                            @checked(old('persetujuan'))
+                        >
 
                         <span>
                             Saya menyatakan barang ini adalah milik saya
@@ -173,6 +418,7 @@
                         <div class="field-error">{{ $message }}</div>
                     @enderror
 
+                    {{-- Tombol --}}
                     <div class="buttons">
 
                         <button type="submit" class="primary">
@@ -181,7 +427,8 @@
 
                         <a
                             href="{{ route('pelapor.klaim.index') }}"
-                            class="btn">
+                            class="btn"
+                        >
                             Batal
                         </a>
 

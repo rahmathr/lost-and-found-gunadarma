@@ -30,3 +30,9 @@ Thumbs.db
 
 /AGENTS.md
 /CLAUDE.md
+# Backup dan audit lokal - jangan unggah ke Git
+/AUDIT-PUSH-20261206-102705/
+/backup-patch-akun-internal-20261206-100447/
+/backup-patch-validasi-akun-20261206-102314/
+/.gitignore.before-cleanup-*.bak
+/backup-composer-update-*/

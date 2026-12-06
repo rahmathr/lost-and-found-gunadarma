@@ -58,6 +58,8 @@ class KlaimController extends Controller
 
         $klaim = Klaim::where('id_barang', $barangTemuan->id_barang)
             ->where('id_pelapor', $idPelapor)
+            ->where('status', '!=', 'Ditolak')
+            ->latest('id_klaim')
             ->first();
 
         $sudahMengklaim = $klaim !== null;
@@ -92,28 +94,37 @@ class KlaimController extends Controller
             'persetujuan.accepted' => 'Kamu harus menyetujui pernyataan kepemilikan.',
         ]);
 
-        $barangTemuan = BarangDitemukan::where('id_barang', $id)
-            ->where('status', 'Dipublikasikan')
-            ->firstOrFail();
+        try {
+            DB::transaction(function () use ($id, $idPelapor, $validated) {
+                // Kunci barang agar dua pengajuan bersamaan tidak lolos pemeriksaan.
+                $barangTemuan = BarangDitemukan::where('id_barang', $id)
+                    ->where('status', 'Dipublikasikan')
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-        $sudahMengklaim = Klaim::where('id_barang', $barangTemuan->id_barang)
-            ->where('id_pelapor', $idPelapor)
-            ->exists();
+                $sudahMengklaim = Klaim::where('id_barang', $barangTemuan->id_barang)
+                    ->where('id_pelapor', $idPelapor)
+                    ->where('status', '!=', 'Ditolak')
+                    ->exists();
 
-        if ($sudahMengklaim) {
+                if ($sudahMengklaim) {
+                    throw new \DomainException('Kamu sudah pernah mengajukan klaim untuk barang ini.');
+                }
+
+                Klaim::create([
+                    'id_barang' => $barangTemuan->id_barang,
+                    'id_pelapor' => $idPelapor,
+                    'id_admin' => null,
+                    'keterangan_privat' => $validated['keterangan_privat'],
+                    'status' => 'Menunggu Verifikasi',
+                    'catatan_admin' => null,
+                ]);
+            });
+        } catch (\DomainException $exception) {
             return redirect()
-                ->route('pelapor.klaim.show', $barangTemuan->id_barang)
-                ->with('error', 'Kamu sudah pernah mengajukan klaim untuk barang ini.');
+                ->route('pelapor.klaim.show', $id)
+                ->with('error', $exception->getMessage());
         }
-
-        Klaim::create([
-            'id_barang' => $barangTemuan->id_barang,
-            'id_pelapor' => $idPelapor,
-            'id_admin' => null,
-            'keterangan_privat' => $validated['keterangan_privat'],
-            'status' => 'Menunggu Verifikasi',
-            'catatan_admin' => null,
-        ]);
 
         return redirect()
             ->route('pelapor.klaim.riwayat')

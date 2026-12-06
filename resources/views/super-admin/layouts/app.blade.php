@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{{ asset('images/gunadarma-logo.png') }}">
     <title>@yield('title', 'Super Admin - Lost &amp; Found')</title>
 
     <style>
@@ -593,6 +594,8 @@ html,body{background:#f7f5fa;color:#30283a}
     <link rel="stylesheet" href="{{ asset('css/lost-found-status.css') }}">
     <link rel="stylesheet" href="{{ asset('css/lost-found-sidebar-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/lost-found-actions.css') }}?v=20261119-1">
+
+    {{-- Breadcrumb Global --}}
 <style>
 
 /* Password toggle control: scoped so it cannot inherit global button sizing */
@@ -613,16 +616,150 @@ button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outl
 button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
 
 </style>
+
+<style>
+/* FIX MOBILE OFFCANVAS SUPER ADMIN */
+.sa-mobile-menu-toggle,
+.sa-sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .sa-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: min(280px, 85vw) !important;
+        min-width: 0 !important;
+        max-width: 280px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+        z-index: 1201 !important;
+        transform: translateX(-105%) !important;
+        transition: transform .25s ease !important;
+        box-shadow: 4px 0 18px rgba(0,0,0,.18) !important;
+    }
+
+    .sa-sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .sa-sidebar-overlay {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 1200 !important;
+        background: rgba(20,12,30,.48) !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transition: opacity .25s ease, visibility .25s ease !important;
+    }
+
+    .sa-sidebar-overlay.is-visible {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    .sa-main {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .sa-topbar {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        min-height: 60px !important;
+        padding: 10px 14px !important;
+    }
+
+    .sa-mobile-menu-toggle {
+        display: inline-flex !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 9px !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 5px !important;
+        border: 1px solid #e5dced !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        cursor: pointer !important;
+    }
+
+    .sa-mobile-menu-toggle span {
+        display: block !important;
+        width: 19px !important;
+        height: 2px !important;
+        border-radius: 2px !important;
+        background: #4b2d73 !important;
+    }
+
+    .sa-topbar h1 {
+        min-width: 0 !important;
+        margin: 0 !important;
+        font-size: 17px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .sa-user {
+        margin-left: auto !important;
+        font-size: 12px !important;
+        text-align: right !important;
+    }
+
+    body.sa-sidebar-open {
+        overflow: hidden !important;
+    }
+}
+
+/* FIX TINGGI PENUH SIDEBAR SUPER ADMIN */
+@media (max-width: 760px) {
+    .sa-sidebar {
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        max-height: none !important;
+        box-sizing: border-box !important;
+    }
+
+    .sa-sidebar-overlay {
+        inset: 0 !important;
+    }
+}
+</style>
+
 </head>
 
 <body>
     <div class="sa-shell">
 
         @include('super-admin.partials.sidebar')
+        <div class="sa-sidebar-overlay" id="saSidebarOverlay" aria-hidden="true"></div>
 
         <main class="sa-main">
 
             <header class="sa-topbar">
+                <button type="button" class="sa-mobile-menu-toggle"
+                    id="saMobileMenuToggle" aria-controls="saSidebar"
+                    aria-expanded="false" aria-label="Buka menu navigasi">
+                    <span></span><span></span><span></span>
+                </button>
                 <h1>@yield('heading', 'Super Admin')</h1>
 
                 <div class="sa-user">
@@ -673,5 +810,55 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 })();
 </script>
 
+
+<script id="super-admin-mobile-sidebar-script">
+(function () {
+    const sidebar = document.querySelector('.sa-sidebar');
+    const toggle = document.getElementById('saMobileMenuToggle');
+    const overlay = document.getElementById('saSidebarOverlay');
+
+    if (!sidebar || !toggle || !overlay) return;
+
+
+    function openMenu() {
+        sidebar.scrollTop = 0;
+        sidebar.classList.add('is-open');
+        overlay.classList.add('is-visible');
+        document.body.classList.add('sa-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Tutup menu navigasi');
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove('is-open');
+        overlay.classList.remove('is-visible');
+        document.body.classList.remove('sa-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Buka menu navigasi');
+    }
+
+    toggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('is-open')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    overlay.addEventListener('click', closeMenu);
+
+    sidebar.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 760) closeMenu();
+    });
+})();
+</script>
 </body>
 </html>

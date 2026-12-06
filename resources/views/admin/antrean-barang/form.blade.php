@@ -1,163 +1,458 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Catat & Validasi Barang Temuan')
-@section('heading', 'Catat & Validasi Barang Temuan')
+@section('title', 'Catat dan Validasi Barang Temuan')
+@section('heading', 'Catat dan Validasi Barang Temuan')
 
 @section('pageStyles')
 <style>
 
-        .admin-kampus-admin-antrean-barang-form-blade-php .brand{
-            margin-bottom: 30px;
-            line-height: 1.5;
+    /* Form Catat & Validasi Barang */
+    .admin-kampus-admin-antrean-barang-form-blade-php {
+        width: 100%;
+        min-width: 0;
+        color: #30283a;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php * {
+        box-sizing: border-box;
+    }
+
+    /* Area formulir dan pratinjau */
+    .admin-kampus-admin-antrean-barang-form-blade-php .content {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+        align-items: start;
+        gap: 18px;
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* Panel */
+    .admin-kampus-admin-antrean-barang-form-blade-php .panel {
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid #eee8f2;
+        border-radius: 9px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(35, 22, 49, .05);
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .panel-title {
+        margin: -18px -18px 15px;
+        padding: 13px 16px;
+        border-bottom: 1px solid #e5e1e9;
+        border-radius: 9px 9px 0 0;
+        background: #f2edf7;
+        color: #392451;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    /* Field */
+    .admin-kampus-admin-antrean-barang-form-blade-php .field {
+        margin-bottom: 17px;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .field label {
+        display: block;
+        margin-bottom: 7px;
+        color: #49365e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .field input,
+    .admin-kampus-admin-antrean-barang-form-blade-php .field select,
+    .admin-kampus-admin-antrean-barang-form-blade-php .field textarea {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 40px;
+        padding: 9px 12px;
+        border: 1px solid #d9d1e1;
+        border-radius: 7px;
+        background: #fff;
+        color: #30283a;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .field textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .field input[readonly],
+    .admin-kampus-admin-antrean-barang-form-blade-php .field textarea[readonly] {
+        background: #f7f5fa;
+        color: #62596b;
+        cursor: default;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .field input:focus,
+    .admin-kampus-admin-antrean-barang-form-blade-php .field select:focus,
+    .admin-kampus-admin-antrean-barang-form-blade-php .field textarea:focus {
+        border-color: #62408b;
+        outline: 3px solid rgba(98, 64, 139, .12);
+    }
+
+    /* Kolom kanan */
+    .admin-kampus-admin-antrean-barang-form-blade-php .right-column {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* Checklist */
+    .admin-kampus-admin-antrean-barang-form-blade-php .check {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-bottom: 14px;
+        color: #49365e;
+        font-size: 13px;
+        line-height: 1.5;
+        cursor: pointer;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .check input {
+        width: 16px;
+        height: 16px;
+        margin: 2px 0 0;
+        accent-color: #4b2d73;
+        flex-shrink: 0;
+    }
+
+    /* Pratinjau */
+    .admin-kampus-admin-antrean-barang-form-blade-php .preview {
+        padding: 13px;
+        border: 1px solid #e5e1e9;
+        border-radius: 8px;
+        background: #faf8fc;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .photo {
+        display: flex;
+        height: 130px;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        border: 1px dashed #c9bdd6;
+        border-radius: 7px;
+        background: #f1edf5;
+        color: #716879;
+        font-size: 13px;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .preview strong {
+        display: block;
+        color: #392451;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .preview small {
+        display: block;
+        margin-top: 8px;
+        color: #62596b;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* Informasi dan petunjuk */
+    .admin-kampus-admin-antrean-barang-form-blade-php .help {
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #e2d9eb;
+        border-radius: 7px;
+        background: #f7f3fa;
+        color: #49365e;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Alur status */
+    .admin-kampus-admin-antrean-barang-form-blade-php .flow {
+        padding: 10px;
+        border-radius: 7px;
+        background: #faf8fc;
+        color: #49365e;
+        text-align: center;
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    /* Tombol */
+    .admin-kampus-admin-antrean-barang-form-blade-php .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin-top: 20px;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button,
+    .admin-kampus-admin-antrean-barang-form-blade-php .button {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 15px;
+        border: 1px solid #e2d9eb;
+        border-radius: 7px;
+        background: #f1edf5;
+        color: #49365e;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color .18s ease,
+                    border-color .18s ease,
+                    color .18s ease;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button:hover,
+    .admin-kampus-admin-antrean-barang-form-blade-php .button:hover {
+        background: #e8e0ef;
+        border-color: #d5c8e1;
+        color: #392451;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button.primary,
+    .admin-kampus-admin-antrean-barang-form-blade-php .primary {
+        background: #4b2d73;
+        border-color: #4b2d73;
+        color: #fff;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button.primary:hover,
+    .admin-kampus-admin-antrean-barang-form-blade-php .primary:hover {
+        background: #62408b;
+        border-color: #62408b;
+        color: #fff;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button.danger,
+    .admin-kampus-admin-antrean-barang-form-blade-php .danger {
+        background: #b42318;
+        border-color: #b42318;
+        color: #fff;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button.danger:hover,
+    .admin-kampus-admin-antrean-barang-form-blade-php .danger:hover {
+        background: #941f16;
+        border-color: #941f16;
+        color: #fff;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php button:focus-visible,
+    .admin-kampus-admin-antrean-barang-form-blade-php .button:focus-visible {
+        outline: 3px solid rgba(98, 64, 139, .25);
+        outline-offset: 2px;
+    }
+
+    /* Status */
+    .admin-kampus-admin-antrean-barang-form-blade-php .status {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 9px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .status-approved {
+        background: #e5f3df;
+        border-color: #70ad47;
+        color: #386525;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .status-rejected {
+        background: #fde8e8;
+        border-color: #cc6666;
+        color: #922d2d;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .status-pending {
+        background: #fff4d6;
+        border-color: #e5b83b;
+        color: #805b00;
+    }
+
+    .admin-kampus-admin-antrean-barang-form-blade-php .status-other {
+        background: #f0e5f7;
+        border-color: #a477c1;
+        color: #60377b;
+    }
+
+    /* Peringatan validasi */
+    .admin-kampus-admin-antrean-barang-form-blade-php .alert {
+        margin: 20px 20px 0;
+        padding: 12px 15px;
+        border: 1px solid #efb4b4;
+        border-radius: 7px;
+        background: #fde8e8;
+        color: #922d2d;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Responsif */
+    @media (max-width: 950px) {
+        .admin-kampus-admin-antrean-barang-form-blade-php .content {
+            grid-template-columns: 1fr;
         }
+    }
 
-        .admin-kampus-admin-antrean-barang-form-blade-php .brand strong{ display: block; }
-        .admin-kampus-admin-antrean-barang-form-blade-php .brand small{ color: #ccc; }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .sidebar a.active, .admin-kampus-admin-antrean-barang-form-blade-php .content{
-            display: grid;
-            grid-template-columns: 1.7fr 1fr;
-            gap: 18px;
-            padding: 20px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .panel{
-            border: 1px solid #bbb;
-            padding: 18px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .field{ margin-bottom: 16px; }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php label{
-            display: block;
-            margin-bottom: 7px;
-            font-size: 12px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php input, .admin-kampus-admin-antrean-barang-form-blade-php select, .admin-kampus-admin-antrean-barang-form-blade-php textarea{
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #aaa;
-            border-radius: 4px;
-            font-family: Arial, sans-serif;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php textarea{
-            min-height: 90px;
-            resize: vertical;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php input[readonly]{
-            background: #f5f5f5;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .right-column{
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .panel-title{
-            margin: -18px -18px 15px;
-            padding: 10px;
-            background: #eee7f5;
-            border-bottom: 1px solid #c9b2e6;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .check{
-            display: flex;
-            align-items: flex-start;
-            gap: 9px;
-            margin-bottom: 16px;
-            font-size: 12px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .check input{
-            width: auto;
-            margin-top: 1px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .preview{
-            border: 1px solid #ccc;
-            padding: 10px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .photo{
-            height: 110px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #e8e8e8;
-            border: 1px solid #bbb;
-            color: #777;
-            font-size: 12px;
-            margin-bottom: 10px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .preview small{
-            display: block;
-            margin-top: 8px;
-            color: #666;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .flow{
-            text-align: center;
-            font-size: 11px;
-            line-height: 2;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .actions{
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 20px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php button, .admin-kampus-admin-antrean-barang-form-blade-php .button{
-            padding: 11px 15px;
-            border: 1px solid #555;
-            border-radius: 4px;
-            background: white;
-            color: #333;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .primary{
-            background: #7040a5;
-            color: white;
-            border-color: #7040a5;
-            font-weight: bold;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .danger{
-            background: #c9302c;
-            color: white;
-            border-color: #c9302c;
-        }
-
-        .admin-kampus-admin-antrean-barang-form-blade-php .alert{
-            margin: 20px 20px 0;
+    @media (max-width: 600px) {
+        .admin-kampus-admin-antrean-barang-form-blade-php .content {
             padding: 12px;
-            background: #fee2e2;
-            color: #991b1b;
         }
 
-        .admin-kampus-admin-antrean-barang-form-blade-php .help{
-            padding: 10px;
-            margin-bottom: 15px;
-            background: #f0e8f8;
-            border: 1px solid #9bbde9;
-            font-size: 12px;
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel {
+            padding: 14px;
         }
 
-        @media (max-width: 950px) {
-            .admin-kampus-admin-antrean-barang-form-blade-php .content{ grid-template-columns: 1fr; }
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel-title {
+            margin: -14px -14px 14px;
         }
 
+        .admin-kampus-admin-antrean-barang-form-blade-php .actions {
+            align-items: stretch;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .actions button,
+        .admin-kampus-admin-antrean-barang-form-blade-php .actions .button {
+            flex: 1 1 auto;
+        }
+    }
+
+
+    /* FIX MOBILE FORM ANTREAN BARANG ADMIN */
+    @media (max-width: 600px) {
+        .admin-kampus-admin-antrean-barang-form-blade-php,
+        .admin-kampus-admin-antrean-barang-form-blade-php .main,
+        .admin-kampus-admin-antrean-barang-form-blade-php .content,
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel,
+        .admin-kampus-admin-antrean-barang-form-blade-php .right-column {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .content {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 12px !important;
+            padding: 10px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel {
+            padding: 13px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel-title {
+            margin: -13px -13px 13px !important;
+            padding: 12px !important;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .field {
+            min-width: 0 !important;
+            margin-bottom: 14px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .field input,
+        .admin-kampus-admin-antrean-barang-form-blade-php .field select,
+        .admin-kampus-admin-antrean-barang-form-blade-php .field textarea {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            font-size: 16px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .check {
+            align-items: flex-start !important;
+            min-width: 0 !important;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .check input {
+            flex: 0 0 16px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .help,
+        .admin-kampus-admin-antrean-barang-form-blade-php .preview,
+        .admin-kampus-admin-antrean-barang-form-blade-php .flow,
+        .admin-kampus-admin-antrean-barang-form-blade-php .alert {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            overflow-wrap: anywhere;
+            box-sizing: border-box !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .actions {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            width: 100% !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .actions button,
+        .admin-kampus-admin-antrean-barang-form-blade-php .actions .button,
+        .admin-kampus-admin-antrean-barang-form-blade-php form > button {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 42px !important;
+            box-sizing: border-box !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .topbar {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: flex-start !important;
+            gap: 6px 10px !important;
+            min-width: 0 !important;
+            height: auto !important;
+            padding: 12px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .topbar span,
+        .admin-kampus-admin-antrean-barang-form-blade-php .user-info {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .alert {
+            margin: 12px 10px 0 !important;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .admin-kampus-admin-antrean-barang-form-blade-php .content {
+            padding: 8px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel {
+            padding: 11px !important;
+        }
+
+        .admin-kampus-admin-antrean-barang-form-blade-php .panel-title {
+            margin: -11px -11px 11px !important;
+        }
+    }
 </style>
 @endsection
 
@@ -167,7 +462,7 @@
 
     <div class="topbar">
         <span>
-            {{ $barangTemuan ? 'Catat & Validasi Barang Temuan' : 'Catat Barang Temuan' }}
+            {{ $barangTemuan ? 'Catat dan Validasi Barang Temuan' : 'Catat Barang Temuan' }}
         </span>
 
         <span class="user-info">
@@ -185,6 +480,7 @@
         </div>
     @endif
 
+    {{-- BREADCRUMB --}}
     <div class="content">
 
         <div class="panel">

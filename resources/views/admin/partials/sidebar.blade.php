@@ -1,4 +1,4 @@
-<aside class="admin-sidebar">
+<aside class="admin-sidebar" id="adminSidebar">
     <div class="admin-brand">
         <img class="admin-brand-logo" src="{{ asset('images/gunadarma-logo.png') }}" alt="Logo Universitas Gunadarma">
         <div class="admin-brand-text">
@@ -15,20 +15,24 @@
 
         <div class="nav-group">
             <div class="nav-group-title">Operasional Barang</div>
-            <a href="{{ route('admin.validasi-barang.index') }}" class="{{ request()->routeIs('admin.validasi-barang.*', 'admin.antrean-barang.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'inbox']) Antrean Barang</a>
-            <a href="{{ route('admin.barang-diterima.create') }}" class="{{ request()->routeIs('admin.barang-diterima.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'package-plus']) Catat Barang Langsung</a>
+            <a href="{{ route('admin.validasi-barang.index') }}" class="{{ request()->routeIs('admin.validasi-barang.*', 'admin.antrean-barang.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'inbox']) Antrean Validasi Barang</a>
+
+            <a href="{{ route('admin.barang-diterima.index') }}" class="{{ request()->routeIs('admin.barang-diterima.index', 'admin.barang-diterima.edit') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'package-check']) Daftar Barang Diterima</a>
+
+            <a href="{{ route('admin.barang-diterima.create') }}" class="{{ request()->routeIs('admin.barang-diterima.create') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'package-plus']) Catat Barang Temuan</a>
+
             <a href="{{ route('admin.laporan-kehilangan.index') }}" class="{{ request()->routeIs('admin.laporan-kehilangan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'file-text']) Laporan Kehilangan</a>
         </div>
 
         <div class="nav-group">
-            <div class="nav-group-title">Layanan &amp; Pengelolaan</div>
-            <a href="{{ route('admin.satpam.index') }}" class="{{ request()->routeIs('admin.satpam.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Manajemen Satpam</a>
+            <div class="nav-group-title">Pengelolaan dan Layanan</div>
+            <a href="{{ route('admin.satpam.index') }}" class="{{ request()->routeIs('admin.satpam.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Kelola Akun Satpam</a>
             <a href="{{ route('admin.manajemen-klaim.index') }}" class="{{ request()->routeIs('admin.manajemen-klaim.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'shield-check']) Verifikasi Klaim</a>
             <a href="{{ route('admin.penyerahan.index') }}" class="{{ request()->routeIs('admin.penyerahan.index', 'admin.penyerahan.show', 'admin.penyerahan.store') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'handshake']) Penyerahan Barang</a>
         </div>
 
         <div class="nav-group">
-            <div class="nav-group-title">Arsip &amp; Riwayat</div>
+            <div class="nav-group-title">Riwayat dan Arsip</div>
             <a href="{{ route('admin.penyerahan.riwayat') }}" class="{{ request()->routeIs('admin.penyerahan.riwayat') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'history']) Riwayat Penyerahan</a>
             <a href="{{ route('admin.riwayat-pengelolaan.index') }}" class="{{ request()->routeIs('admin.riwayat-pengelolaan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'clipboard-list']) Riwayat Pengelolaan</a>
         </div>

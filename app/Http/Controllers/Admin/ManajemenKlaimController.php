@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AdminKampus;
 use App\Models\BarangDitemukan;
 use App\Models\Klaim;
+use App\Models\RiwayatAktivitas;
 use App\Services\FileStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -41,6 +42,30 @@ class ManajemenKlaimController extends Controller
                 $query->where('id_kampus', $admin->id_kampus);
             })
             ->firstOrFail();
+    }
+
+    /**
+     * Mengunci barang terlebih dahulu, kemudian klaim.
+     */
+    private function kunciBarangDanKlaim(AdminKampus $admin, $id): array
+    {
+        $klaimAwal = Klaim::where('id_klaim', $id)
+            ->firstOrFail();
+
+        $barang = BarangDitemukan::where('id_barang', $klaimAwal->id_barang)
+            ->where('id_kampus', $admin->id_kampus)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $klaim = Klaim::where('id_klaim', $id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        if ((int) $klaim->id_barang !== (int) $barang->id_barang) {
+            throw new \DomainException('Data klaim berubah. Silakan muat ulang halaman.');
+        }
+
+        return [$barang, $klaim];
     }
 
     public function index(Request $request)
@@ -93,29 +118,20 @@ class ManajemenKlaimController extends Controller
             'catatan_admin' => 'nullable|string|max:2000',
         ]);
 
-        DB::transaction(function () use ($admin, $id, $validated) {
+        try {
+            DB::transaction(function () use ($admin, $id, $validated) {
 
-            $klaim = Klaim::where('id_klaim', $id)
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            $barang = BarangDitemukan::where(
-                'id_barang',
-                $klaim->id_barang
-            )
-                ->where('id_kampus', $admin->id_kampus)
-                ->lockForUpdate()
-                ->firstOrFail();
+            [$barang, $klaim] = $this->kunciBarangDanKlaim($admin, $id);
 
             if (!in_array($klaim->status, [
                 'Menunggu Verifikasi',
                 'Perlu Bukti Tambahan',
             ], true)) {
-                abort(422, 'Klaim ini sudah diproses sebelumnya.');
+                throw new \DomainException('Klaim ini sudah diproses sebelumnya.');
             }
 
             if ($barang->status !== 'Dipublikasikan') {
-                abort(422, 'Barang tidak tersedia untuk disetujui.');
+                throw new \DomainException('Barang tidak tersedia untuk disetujui.');
             }
 
             $klaim->update([
@@ -128,19 +144,42 @@ class ManajemenKlaimController extends Controller
                 'status' => 'Dalam Proses Penyerahan',
             ]);
 
-            // Tolak klaim lain yang masih menunggu untuk barang yang sama.
-            Klaim::where('id_barang', $barang->id_barang)
+            // Ambil dan kunci seluruh klaim lain yang masih menunggu.
+            $klaimOtomatisDitolak = Klaim::where('id_barang', $barang->id_barang)
                 ->where('id_klaim', '!=', $klaim->id_klaim)
                 ->whereIn('status', [
                     'Menunggu Verifikasi',
                     'Perlu Bukti Tambahan',
                 ])
-                ->update([
-                    'id_admin' => $admin->id_admin,
-                    'status' => 'Ditolak',
-                    'catatan_admin' => 'Barang telah disetujui untuk klaim lain dan sedang dalam proses penyerahan.',
-                ]);
-        });
+                ->orderBy('id_klaim')
+                ->lockForUpdate()
+                ->pluck('id_klaim');
+
+            if ($klaimOtomatisDitolak->isNotEmpty()) {
+                Klaim::whereIn('id_klaim', $klaimOtomatisDitolak)
+                    ->update([
+                        'id_admin' => $admin->id_admin,
+                        'status' => 'Ditolak',
+                        'catatan_admin' => 'Barang telah disetujui untuk klaim lain dan sedang dalam proses penyerahan.',
+                    ]);
+
+                // Catat setiap klaim yang ditolak secara otomatis.
+                foreach ($klaimOtomatisDitolak as $idKlaimDitolak) {
+                    RiwayatAktivitas::create([
+                        'id_super_admin' => null,
+                        'id_admin' => $admin->id_admin,
+                        'id_satpam' => null,
+                        'tindakan' => 'Klaim Ditolak Otomatis karena Klaim Lain Disetujui',
+                        'waktu' => now(),
+                        'referensi_jenis' => 'klaim',
+                        'referensi_id' => $idKlaimDitolak,
+                    ]);
+                }
+            }
+            });
+        } catch (\DomainException $exception) {
+            return back()->with('error', $exception->getMessage());
+        }
 
         return redirect()
             ->route('admin.manajemen-klaim.index')
@@ -161,26 +200,29 @@ class ManajemenKlaimController extends Controller
             'catatan_admin.min' => 'Catatan minimal 5 karakter.',
         ]);
 
-        $klaim = $this->cariKlaim($request, $id);
+        try {
+        DB::transaction(function () use ($admin, $id, $validated) {
+            [$barang, $klaim] = $this->kunciBarangDanKlaim($admin, $id);
 
-        if (!in_array($klaim->status, [
-            'Menunggu Verifikasi',
-            'Perlu Bukti Tambahan',
-        ], true)) {
-            return back()->with(
-                'error',
-                'Klaim ini sudah diproses dan tidak dapat diminta bukti tambahan.'
-            );
+            if (!in_array($klaim->status, [
+                'Menunggu Verifikasi',
+                'Perlu Bukti Tambahan',
+            ], true)) {
+                throw new \DomainException('Klaim ini sudah diproses dan tidak dapat diminta bukti tambahan.');
+            }
+
+            $klaim->update([
+                'id_admin' => $admin->id_admin,
+                'status' => 'Perlu Bukti Tambahan',
+                'catatan_admin' => $validated['catatan_admin'],
+            ]);
+        });
+        } catch (\DomainException $exception) {
+            return back()->with('error', $exception->getMessage());
         }
 
-        $klaim->update([
-            'id_admin' => $admin->id_admin,
-            'status' => 'Perlu Bukti Tambahan',
-            'catatan_admin' => $validated['catatan_admin'],
-        ]);
-
         return redirect()
-            ->route('admin.manajemen-klaim.show', $klaim->id_klaim)
+            ->route('admin.manajemen-klaim.show', $id)
             ->with('success', 'Permintaan bukti tambahan berhasil disimpan.');
     }
 
@@ -198,20 +240,26 @@ class ManajemenKlaimController extends Controller
             'catatan_admin.min' => 'Alasan penolakan minimal 5 karakter.',
         ]);
 
-        $klaim = $this->cariKlaim($request, $id);
+        try {
+        DB::transaction(function () use ($admin, $id, $validated) {
+            [$barang, $klaim] = $this->kunciBarangDanKlaim($admin, $id);
 
-        if (!in_array($klaim->status, [
-            'Menunggu Verifikasi',
-            'Perlu Bukti Tambahan',
-        ], true)) {
-            return back()->with('error', 'Klaim ini sudah diproses sebelumnya.');
+            if (!in_array($klaim->status, [
+                'Menunggu Verifikasi',
+                'Perlu Bukti Tambahan',
+            ], true)) {
+                throw new \DomainException('Klaim ini sudah diproses sebelumnya.');
+            }
+
+            $klaim->update([
+                'id_admin' => $admin->id_admin,
+                'status' => 'Ditolak',
+                'catatan_admin' => $validated['catatan_admin'],
+            ]);
+        });
+        } catch (\DomainException $exception) {
+            return back()->with('error', $exception->getMessage());
         }
-
-        $klaim->update([
-            'id_admin' => $admin->id_admin,
-            'status' => 'Ditolak',
-            'catatan_admin' => $validated['catatan_admin'],
-        ]);
 
         return redirect()
             ->route('admin.manajemen-klaim.index')

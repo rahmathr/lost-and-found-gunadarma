@@ -21,6 +21,9 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
+        $emailInput = strtolower(trim((string) $request->input('email')));
+        $request->merge(['email' => $emailInput]);
+
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
@@ -44,6 +47,7 @@ class AuthController extends Controller
                     'id' => $user->{$account['id_column']},
                     'role' => $account['role'],
                     'password_hash' => $user->password_hash,
+                    'status_aktif' => in_array($account['role'], ['admin_kampus', 'satpam'], true) ? (bool) $user->status_aktif : true,
                     'email_verified_at' => $account['role'] === 'pelapor' ? $user->email_verified_at : true,
                 ];
             }
@@ -51,6 +55,10 @@ class AuthController extends Controller
 
         if (!$matchedAccount || !Hash::check($credentials['password'], $matchedAccount['password_hash'])) {
             return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        }
+
+        if (!$matchedAccount['status_aktif']) {
+            return back()->withErrors(['email' => 'Akun sedang dinonaktifkan. Hubungi administrator kampus untuk informasi lebih lanjut.'])->onlyInput('email');
         }
 
         if ($matchedAccount['role'] === 'pelapor' && !$matchedAccount['email_verified_at']) {

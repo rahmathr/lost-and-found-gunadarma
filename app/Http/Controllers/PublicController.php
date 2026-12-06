@@ -58,11 +58,17 @@ class PublicController extends Controller
 
         $kampus = Kampus::orderBy('nama_kampus')->get();
 
-        $kategori = BarangDitemukan::where('status', 'Dipublikasikan')
+        $kategoriLama = BarangDitemukan::where('status', 'Dipublikasikan')
             ->select('kategori')
             ->distinct()
             ->orderBy('kategori')
             ->pluck('kategori');
+
+        $kategori = collect(config('kategori_barang'))
+            ->merge($kategoriLama)
+            ->filter()
+            ->unique()
+            ->values();
 
         return view('public.cari-barang', compact(
             'barang',

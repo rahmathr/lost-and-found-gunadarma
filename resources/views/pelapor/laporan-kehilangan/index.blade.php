@@ -10,6 +10,124 @@
     .pelapor-page-surface .pelapor-content-panel > .claim-table-section {
         margin-top: 18px;
     }
+
+    /* Perbaikan jarak teks ketika tabel tidak memiliki data */
+    .pelapor-page-surface .pelapor-content-panel td.empty {
+        padding: 16px 14px !important;
+        text-align: left !important;
+        vertical-align: middle !important;
+        line-height: 1.5 !important;
+    }
+
+/* FIX MOBILE LAPORAN DAN KLAIM PELAPOR */
+@media (max-width: 600px) {
+    .pelapor-page-surface > .pelapor-content-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .pelapor-content-panel .page-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .pelapor-content-panel .page-heading h1 {
+        font-size: 19px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .pelapor-content-panel .page-heading .primary-button {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+    }
+
+    .pelapor-content-panel .summary-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .pelapor-content-panel .summary-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 13px !important;
+    }
+
+    .pelapor-content-panel .table-wrapper {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-x: contain !important;
+        touch-action: pan-x pan-y !important;
+    }
+
+    .pelapor-content-panel .table-wrapper table {
+        width: 680px !important;
+        min-width: 680px !important;
+        max-width: none !important;
+        table-layout: auto !important;
+    }
+
+    .pelapor-content-panel .table-wrapper th,
+    .pelapor-content-panel .table-wrapper td {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        padding: 9px 8px !important;
+    }
+
+    .pelapor-content-panel .status,
+    .pelapor-content-panel .action-button {
+        max-width: 100% !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .pelapor-content-panel .pagination {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 5px !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+
+    .pelapor-content-panel .notification,
+    .pelapor-content-panel .alert {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow-wrap: anywhere !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .pelapor-page-surface > .pelapor-content-panel {
+        padding: 10px !important;
+    }
+
+    .pelapor-content-panel .summary-card {
+        padding: 11px !important;
+    }
+
+    .pelapor-content-panel .table-wrapper th,
+    .pelapor-content-panel .table-wrapper td {
+        padding: 8px 6px !important;
+    }
+}
 </style>
 @endpush
 
@@ -18,7 +136,7 @@
 
 <div class="page-heading">
 
-        <h1>Status Laporan &amp; Klaim Saya</h1>
+
 
         <a
             href="{{ route('pelapor.laporan-kehilangan.create') }}"
@@ -136,7 +254,7 @@
                                         href="{{ route('pelapor.laporan-kehilangan.edit', ['laporan' => $item->id_laporan]) }}"
                                         class="action-button"
                                     >
-                                        Edit
+                                        Ubah
                                     </a>
 
                                 @else
@@ -223,7 +341,7 @@
                                     href="{{ route('pelapor.klaim.detail', $item->id_klaim) }}"
                                     class="action-button"
                                 >
-                                    Detail
+                                    Lihat Detail
                                 </a>
                             </td>
                         </tr>

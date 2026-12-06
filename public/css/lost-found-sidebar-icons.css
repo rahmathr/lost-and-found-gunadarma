@@ -9,10 +9,10 @@
 }
 .lf-sidebar-icon {
     display: inline-block !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    flex: 0 0 18px !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    flex: 0 0 20px !important;
     color: currentColor !important;
     vertical-align: middle !important;
 }
@@ -22,5 +22,5 @@
     text-align: left !important;
 }
 @media (max-width: 760px) {
-    .lf-sidebar-icon { width: 17px !important; height: 17px !important; min-width: 17px !important; flex-basis: 17px !important; }
+    .lf-sidebar-icon { width: 20px !important; height: 20px !important; min-width: 20px !important; flex-basis: 20px !important; }
 }

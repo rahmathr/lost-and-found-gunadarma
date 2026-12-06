@@ -42,7 +42,7 @@ class PenyerahanController extends Controller
             ->where('status', 'Disetujui')
             ->whereHas('barangDitemukan', function ($query) use ($admin) {
                 $query->where('id_kampus', $admin->id_kampus)
-                    ->where('status', 'Dalam Proses Penyerahan');
+                    ->whereIn('status', ['Dalam Proses Penyerahan', 'Diserahkan']);
             })
             ->firstOrFail();
     }
@@ -149,21 +149,29 @@ class PenyerahanController extends Controller
 
         DB::transaction(function () use ($admin, $id, $validated) {
 
+            // Ambil ID barang tanpa mengunci baris klaim.
+            $idBarang = Klaim::where('id_klaim', $id)
+                ->value('id_barang');
+
+            if (!$idBarang) {
+                abort(404, 'Klaim tidak ditemukan.');
+            }
+
+            // Kunci barang terlebih dahulu.
+            $barang = BarangDitemukan::where('id_barang', $idBarang)
+                ->where('id_kampus', $admin->id_kampus)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // Setelah barang terkunci, baru kunci klaim.
             $klaim = Klaim::where('id_klaim', $id)
+                ->where('id_barang', $barang->id_barang)
                 ->lockForUpdate()
                 ->firstOrFail();
 
             if ($klaim->status !== 'Disetujui') {
                 abort(422, 'Klaim belum disetujui atau sudah diproses.');
             }
-
-            $barang = BarangDitemukan::where(
-                'id_barang',
-                $klaim->id_barang
-            )
-                ->where('id_kampus', $admin->id_kampus)
-                ->lockForUpdate()
-                ->firstOrFail();
 
             if ($barang->status !== 'Dalam Proses Penyerahan') {
                 abort(422, 'Barang tidak berada dalam proses penyerahan.');
@@ -213,7 +221,6 @@ class PenyerahanController extends Controller
             'klaim.pelaporKehilangan',
             'admin',
         ])
-            ->where('id_admin', $admin->id_admin)
             ->whereHas('klaim.barangDitemukan', function ($query) use ($admin) {
                 $query->where('id_kampus', $admin->id_kampus);
             });

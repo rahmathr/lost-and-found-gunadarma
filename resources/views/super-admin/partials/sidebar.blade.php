@@ -1,4 +1,4 @@
-<aside class="sa-sidebar">
+<aside class="sa-sidebar" id="saSidebar">
     <div class="sa-brand">
         <div class="sa-logo"><img src="{{ asset('images/gunadarma-logo.png') }}" alt="Logo Universitas Gunadarma"></div>
         <div>
@@ -13,9 +13,9 @@
             <a href="{{ route('dashboard.super-admin') }}" class="{{ request()->routeIs('dashboard.super-admin') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'dashboard']) Dashboard Lintas Kampus</a>
         </div>
         <div class="nav-group">
-            <div class="nav-group-title">Data &amp; Akses</div>
+            <div class="nav-group-title">Data dan Akses</div>
             <a href="{{ route('super-admin.kampus.index') }}" class="{{ request()->routeIs('super-admin.kampus.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'university']) Kelola Data Kampus</a>
-            <a href="{{ route('super-admin.admin-kampus.index') }}" class="{{ request()->routeIs('super-admin.admin-kampus.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Kelola Akun Admin</a>
+            <a href="{{ route('super-admin.admin-kampus.index') }}" class="{{ request()->routeIs('super-admin.admin-kampus.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Kelola Akun Admin Kampus</a>
         </div>
         <div class="nav-group">
             <div class="nav-group-title">Pemantauan</div>

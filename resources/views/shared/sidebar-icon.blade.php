@@ -15,6 +15,7 @@
         @case('search')<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>@break
         @case('clipboard-list')<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6m-6 4h6m-6 4h3"/>@break
         @case('log-out')<path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>@break
+        @case('clipboard-plus')<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M12 10v6m-3-3h6"/>@break
         @default<circle cx="12" cy="12" r="8"/>
     @endswitch
 </svg>

@@ -5,7 +5,6 @@
 
 @push('styles')
 <style>
-    /* Reset posisi halaman */
     html,
     body {
         margin: 0 !important;
@@ -17,11 +16,10 @@
         overflow-x: hidden;
     }
 
-    /* Dashboard Satpam */
     .satpam-dashboard {
         width: 100%;
         min-width: 0;
-        font-family: Arial, sans-serif;
+        font-family: Arial, Helvetica, sans-serif;
         font-size: 14px;
         line-height: 1.55;
         color: #30283a;
@@ -55,36 +53,55 @@
         line-height: 1.6;
     }
 
-    /* Tombol */
-    .satpam-dashboard .action-link {
+    /* Standar tombol */
+    .satpam-dashboard .action-link,
+    .satpam-dashboard .quick-actions a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         min-height: 40px;
         padding: 9px 15px;
-        border: 1px solid #ddd6e5;
-        border-radius: 6px;
-        background: #f4f1f7;
-        color: #393142;
+        border: 1px solid #e2d9eb;
+        border-radius: 7px;
+        background: #f1edf5;
+        color: #49365e;
+        font-family: Arial, Helvetica, sans-serif;
         font-size: 14px;
         font-weight: 600;
+        line-height: 1.3;
+        text-align: center;
         text-decoration: none;
         cursor: pointer;
-        transition: background .15s ease;
+        transition: background-color .18s ease,
+                    border-color .18s ease,
+                    color .18s ease;
     }
 
-    .satpam-dashboard .action-link:hover {
-        background: #e9e2ef;
+    .satpam-dashboard .action-link:hover,
+    .satpam-dashboard .quick-actions a:hover {
+        background: #e8e0ef;
+        border-color: #d5c8e1;
+        color: #392451;
     }
 
-    .satpam-dashboard .action-link.primary {
+    .satpam-dashboard .action-link.primary,
+    .satpam-dashboard .quick-actions a.primary {
         background: #4b2d73;
         border-color: #4b2d73;
         color: #fff;
     }
 
-    .satpam-dashboard .action-link.primary:hover {
+    .satpam-dashboard .action-link.primary:hover,
+    .satpam-dashboard .quick-actions a.primary:hover {
         background: #62408b;
+        border-color: #62408b;
+        color: #fff;
+    }
+
+    .satpam-dashboard .action-link:focus-visible,
+    .satpam-dashboard .quick-actions a:focus-visible {
+        outline: 3px solid rgba(98, 64, 139, .25);
+        outline-offset: 2px;
     }
 
     /* Statistik */
@@ -145,6 +162,7 @@
     .satpam-dashboard .table-responsive {
         width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .satpam-dashboard table {
@@ -152,12 +170,12 @@
         min-width: 650px;
         border-collapse: collapse;
         background: #fff;
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .satpam-dashboard th,
     .satpam-dashboard td {
-        padding: 12px;
+        padding: 7px 12px;
         border: 1px solid #e5e1e9;
         text-align: left;
         vertical-align: middle;
@@ -178,7 +196,7 @@
         background: #f5f0fa;
     }
 
-    /* Status barang */
+    /* Status barang - warna tetap dipertahankan */
     .satpam-dashboard .status {
         display: inline-flex;
         align-items: center;
@@ -238,34 +256,7 @@
     }
 
     .satpam-dashboard .quick-actions a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        padding: 11px 14px;
-        border: 1px solid #ddd6e5;
-        border-radius: 6px;
-        background: #f4f1f7;
-        color: #393142;
-        text-align: center;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        transition: background .15s ease;
-    }
-
-    .satpam-dashboard .quick-actions a:hover {
-        background: #e9e2ef;
-    }
-
-    .satpam-dashboard .quick-actions a.primary {
-        background: #4b2d73;
-        border-color: #4b2d73;
-        color: #fff;
-    }
-
-    .satpam-dashboard .quick-actions a.primary:hover {
-        background: #62408b;
+        width: 100%;
     }
 
     /* Responsif */
@@ -300,10 +291,6 @@
         .satpam-dashboard .quick-actions {
             grid-template-columns: 1fr;
         }
-
-        .satpam-dashboard .quick-actions a {
-            width: 100%;
-        }
     }
 
     @media (max-width: 380px) {
@@ -336,60 +323,39 @@
 
     {{-- Statistik --}}
     <section class="stats">
-
         <div class="stat-card">
-            <div class="stat-number">
-                {{ $totalBarang }}
-            </div>
-            <div class="stat-label">
-                Total Barang Dicatat
-            </div>
+            <div class="stat-number">{{ $totalBarang }}</div>
+            <div class="stat-label">Total Barang Dicatat</div>
         </div>
 
         <div class="stat-card">
-            <div class="stat-number">
-                {{ $barangMenunggu }}
-            </div>
-            <div class="stat-label">
-                Dalam Antrean Admin
-            </div>
+            <div class="stat-number">{{ $barangMenunggu }}</div>
+            <div class="stat-label">Dalam Antrean Admin</div>
         </div>
 
         <div class="stat-card">
-            <div class="stat-number">
-                {{ $barangDipublikasikan }}
-            </div>
-            <div class="stat-label">
-                Sudah Dipublikasikan
-            </div>
+            <div class="stat-number">{{ $barangDipublikasikan }}</div>
+            <div class="stat-label">Sudah Dipublikasikan</div>
         </div>
 
         <div class="stat-card">
-            <div class="stat-number">
-                {{ $barangDitolak }}
-            </div>
-            <div class="stat-label">
-                Ditolak Admin
-            </div>
+            <div class="stat-number">{{ $barangDitolak }}</div>
+            <div class="stat-label">Ditolak Admin</div>
         </div>
-
     </section>
 
     {{-- Barang temuan terbaru --}}
     <section class="panel">
-
         <div class="panel-title">
             Barang Temuan Terbaru
         </div>
 
         <div class="panel-body">
-
             <div class="table-responsive">
                 <table>
                     <thead>
                         <tr>
                             <th>No.</th>
-
                             <th>Nama Barang</th>
                             <th>Kategori</th>
                             <th>Tanggal Ditemukan</th>
@@ -399,13 +365,13 @@
 
                     <tbody>
                         @forelse ($barangTerbaru as $item)
-
                             @php
                                 $statusClass = match ($item->status) {
-                                    'Diterima Satpam' => 'waiting',
+                                    'Diterima Satpam', 'Diterima Admin' => 'waiting',
                                     'Dalam Pemeriksaan' => 'checking',
                                     'Siap Dipublikasikan' => 'ready',
-                                    'Dipublikasikan' => 'approved',
+                                    'Dipublikasikan', 'Diserahkan' => 'approved',
+                                    'Dalam Proses Penyerahan' => 'other',
                                     'Ditolak' => 'rejected',
                                     default => '',
                                 };
@@ -413,7 +379,6 @@
 
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-
                                 <td>{{ $item->nama_publik }}</td>
                                 <td>{{ $item->kategori }}</td>
                                 <td>
@@ -425,10 +390,9 @@
                                     </span>
                                 </td>
                             </tr>
-
                         @empty
                             <tr>
-                                <td colspan="6" class="empty">
+                                <td colspan="5" class="empty">
                                     Belum ada barang temuan yang dicatat.
                                 </td>
                             </tr>
@@ -444,21 +408,17 @@
                     Lihat Semua Barang
                 </a>
             </p>
-
         </div>
     </section>
 
     {{-- Menu cepat --}}
     <section class="panel">
-
         <div class="panel-title">
             Menu Cepat
         </div>
 
         <div class="panel-body">
-
             <div class="quick-actions">
-
                 <a
                     href="{{ route('satpam.barang-temuan.create') }}"
                     class="primary">
@@ -472,9 +432,7 @@
                 <a href="{{ route('satpam.riwayat-penerimaan.index') }}">
                     Riwayat Penerimaan
                 </a>
-
             </div>
-
         </div>
     </section>
 

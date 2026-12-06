@@ -25,19 +25,19 @@
     </div>
 
     <div class="sa-field">
-        <label for="password">Password</label>
-        <input type="password" name="password" id="password" minlength="8" {{ isset($adminKampus) ? '' : 'required' }}>
+        <label for="password">Kata Sandi</label>
+        <input type="password" name="password" id="password" minlength="12" {{ isset($adminKampus) ? '' : 'required' }}>
         @if (isset($adminKampus))
             <small>Kosongkan jika tidak ingin mengubah password.</small>
         @else
-            <small>Password minimal 8 karakter.</small>
+            <small>Kata sandi minimal 12 karakter dan wajib mengandung huruf, angka, serta simbol.</small>
         @endif
         @error('password') <p class="sa-error">{{ $message }}</p> @enderror
     </div>
 
     <div class="sa-field">
-        <label for="password_confirmation">Konfirmasi Password</label>
-        <input type="password" name="password_confirmation" id="password_confirmation" minlength="8">
+        <label for="password_confirmation">Konfirmasi Kata Sandi</label>
+        <input type="password" name="password_confirmation" id="password_confirmation" minlength="12">
     </div>
 </div>
 

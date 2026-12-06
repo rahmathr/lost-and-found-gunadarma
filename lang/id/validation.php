@@ -116,6 +116,11 @@ return [
         'foto' => 'foto', 'deskripsi' => 'deskripsi', 'lokasi' => 'lokasi',
         'tanggal' => 'tanggal', 'tanggal_penyerahan' => 'tanggal penyerahan',
         'catatan' => 'catatan', 'kode' => 'kode verifikasi', 'code' => 'kode verifikasi',
+        'nama_publik' => 'nama barang',
+        'deskripsi_publik' => 'deskripsi barang',
+        'tanggal_ditemukan' => 'tanggal ditemukan',
+        'lokasi_ditemukan' => 'lokasi ditemukan',
+        'foto.*' => 'foto',
         'konfirmasi_identitas' => 'konfirmasi identitas',
     ],
 ];
