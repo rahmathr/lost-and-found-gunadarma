@@ -311,7 +311,7 @@
         <p>
             Selamat datang di sistem Lost and Found Gunadarma.
             Kelola pencatatan barang temuan dan pantau status
-            pemeriksaan barang oleh Admin Kampus.
+            pemeriksaan barang oleh Admin.
         </p>
 
         <a

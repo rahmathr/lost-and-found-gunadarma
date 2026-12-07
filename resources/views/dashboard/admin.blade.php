@@ -1,7 +1,7 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Dashboard Admin Kampus')
-@section('heading', 'Dashboard Admin Kampus')
+@section('title', 'Dashboard Admin')
+@section('heading', 'Dashboard Admin')
 
 @section('pageStyles')
 <style>
@@ -51,7 +51,7 @@
 /* Kolom dashboard */
 .dashboard-page .columns {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(280px, .9fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     align-items: start;
 }
@@ -285,7 +285,7 @@
     }
 }
 
-/* FIX MOBILE DASHBOARD ADMIN KAMPUS */
+/* FIX MOBILE DASHBOARD Admin */
 @media (max-width: 600px) {
     .dashboard-page {
         width: 100%;
@@ -339,6 +339,74 @@
         max-width: 100%;
         overflow-wrap: anywhere;
     }
+}
+/* Panel laporan kehilangan terbaru */
+.dashboard-page .report-card {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #eee8f2;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.dashboard-page .report-card:last-child {
+    margin-bottom: 0;
+}
+
+.dashboard-page .report-card strong {
+    color: #392451;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .report-meta {
+    margin-top: 5px;
+    color: #62596b;
+    line-height: 1.5;
+}
+
+.dashboard-page .report-status {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .report-pending {
+    background: #fff4db;
+    border-color: #edcf91;
+    color: #80520b;
+}
+
+.dashboard-page .report-progress {
+    background: #f1edf5;
+    border-color: #cbb9dc;
+    color: #62408b;
+}
+
+.dashboard-page .report-done {
+    background: #e8f5e9;
+    border-color: #a5d6a7;
+    color: #256b35;
+}
+
+.dashboard-page .report-rejected {
+    background: #fdecea;
+    border-color: #e8b4af;
+    color: #b42318;
+}
+
+.dashboard-page .report-neutral {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #4b5563;
 }
 </style>
 @endsection
@@ -396,6 +464,116 @@
 
     {{-- Kolom utama --}}
     <div class="columns">
+
+    {{-- Laporan kehilangan terbaru --}}
+    <div class="panel">
+        <div class="panel-title">
+            Laporan Kehilangan Terbaru
+        </div>
+
+        <div class="panel-body">
+            @forelse ($laporanTerbaru as $laporan)
+                @php
+                    $reportStatusClass = match ($laporan->status) {
+                        'Diajukan' => 'report-pending',
+                        'Dalam Penanganan', 'Menunggu Informasi' => 'report-progress',
+                        'Selesai' => 'report-done',
+                        'Ditolak' => 'report-rejected',
+                        default => 'report-neutral',
+                    };
+                @endphp
+
+                <div class="report-card">
+                    <strong>
+                        {{ $laporan->nama_barang ?? 'Nama barang tidak tersedia' }}
+                    </strong>
+
+                    <div class="report-meta">
+                        Pelapor: {{ optional($laporan->pelapor)->nama ?? '-' }}
+                    </div>
+
+                    <div class="report-meta">
+                        Tanggal kehilangan:
+                        {{ $laporan->tanggal_hilang ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->format('d-m-Y') : '-' }}
+                    </div>
+
+                    <div style="margin: 8px 0;">
+                        <span class="report-status {{ $reportStatusClass }}">
+                            {{ $laporan->status }}
+                        </span>
+                    </div>
+
+                    <a
+                        href="{{ route('admin.laporan-kehilangan.show', $laporan->id_laporan) }}"
+                        class="action-link">
+                        Lihat Detail
+                    </a>
+                </div>
+            @empty
+                <div class="empty">
+                    Belum ada laporan kehilangan.
+                </div>
+            @endforelse
+
+            <div style="margin-top: 14px;">
+                <a href="{{ route('admin.laporan-kehilangan.index') }}" class="action-link">
+                    Lihat Semua Laporan
+                </a>
+            </div>
+        </div>
+    </div>
+        {{-- Klaim perlu tindakan --}}
+        <div class="panel">
+
+            <div class="panel-title">
+                Klaim Perlu Tindakan
+            </div>
+
+            <div class="panel-body">
+
+                @forelse ($klaimPerluTindakan as $klaim)
+
+                    <div class="claim-card">
+
+                        <strong>
+                            {{ $klaim->barangDitemukan->nama_publik ?? 'Barang tidak tersedia' }}
+                        </strong>
+
+                        <div class="claim-meta">
+                            Pengajuan klaim
+                        </div>
+
+                        <div class="claim-meta">
+                            Pelapor:
+                            {{ $klaim->pelaporKehilangan->nama ?? '-' }}
+                        </div>
+
+                        <div style="margin: 8px 0;">
+                            <span class="status waiting">
+                                {{ $klaim->status }}
+                            </span>
+                        </div>
+
+                        <a
+                            href="{{ route('admin.manajemen-klaim.show', $klaim->id_klaim) }}"
+                            class="action-link">
+                            Periksa Klaim
+                        </a>
+
+                    </div>
+
+                @empty
+
+                    <div class="empty">
+                        Tidak ada klaim yang menunggu verifikasi.
+                    </div>
+
+                @endforelse
+
+            </div>
+        </div>
+
+    </div>
 
         {{-- Antrean barang terbaru --}}
         <div class="panel">
@@ -476,59 +654,6 @@
 
             </div>
         </div>
-
-        {{-- Klaim perlu tindakan --}}
-        <div class="panel">
-
-            <div class="panel-title">
-                Klaim Perlu Tindakan
-            </div>
-
-            <div class="panel-body">
-
-                @forelse ($klaimPerluTindakan as $klaim)
-
-                    <div class="claim-card">
-
-                        <strong>
-                            {{ $klaim->barangDitemukan->nama_publik ?? 'Barang tidak tersedia' }}
-                        </strong>
-
-                        <div class="claim-meta">
-                            Pengajuan klaim
-                        </div>
-
-                        <div class="claim-meta">
-                            Pelapor:
-                            {{ $klaim->pelaporKehilangan->nama ?? '-' }}
-                        </div>
-
-                        <div style="margin: 8px 0;">
-                            <span class="status waiting">
-                                {{ $klaim->status }}
-                            </span>
-                        </div>
-
-                        <a
-                            href="{{ route('admin.manajemen-klaim.show', $klaim->id_klaim) }}"
-                            class="action-link">
-                            Periksa Klaim
-                        </a>
-
-                    </div>
-
-                @empty
-
-                    <div class="empty">
-                        Tidak ada klaim yang menunggu verifikasi.
-                    </div>
-
-                @endforelse
-
-            </div>
-        </div>
-
-    </div>
 
     {{-- Aksi cepat --}}
     <div class="panel">

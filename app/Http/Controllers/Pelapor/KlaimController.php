@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Pelapor;
 use App\Http\Controllers\Controller;
 use App\Models\BarangDitemukan;
 use App\Models\Klaim;
+use App\Models\LaporanKehilangan;
 use App\Services\FileStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -58,15 +59,28 @@ class KlaimController extends Controller
 
         $klaim = Klaim::where('id_barang', $barangTemuan->id_barang)
             ->where('id_pelapor', $idPelapor)
-            ->where('status', '!=', 'Ditolak')
             ->latest('id_klaim')
             ->first();
 
-        $sudahMengklaim = $klaim !== null;
+        // Klaim Ditolak boleh diajukan ulang sebagai klaim baru.
+        $sudahMengklaim = $klaim !== null && $klaim->status !== 'Ditolak';
+
+        if ($sudahMengklaim) {
+            return redirect()->route(
+                'pelapor.klaim.detail',
+                $klaim->id_klaim
+            );
+        }
+
+        $laporanTersedia = LaporanKehilangan::where('id_pelapor', $idPelapor)
+            ->where('id_kampus', $barangTemuan->id_kampus)
+            ->whereNotIn('status', ['Selesai', 'Ditolak'])
+            ->orderByDesc('id_laporan')
+            ->get();
 
         return view(
             'pelapor.klaim.show',
-            compact('barangTemuan', 'sudahMengklaim', 'klaim')
+            compact('barangTemuan', 'sudahMengklaim', 'klaim', 'laporanTersedia')
         );
     }
 
@@ -78,6 +92,10 @@ class KlaimController extends Controller
         $idPelapor = $this->idPelapor($request);
 
         $validated = $request->validate([
+            'id_laporan' => [
+                'nullable',
+                'integer',
+            ],
             'keterangan_privat' => [
                 'required',
                 'string',
@@ -88,6 +106,7 @@ class KlaimController extends Controller
                 'accepted',
             ],
         ], [
+            'id_laporan.integer' => 'Pilihan laporan kehilangan tidak valid.',
             'keterangan_privat.required' => 'Keterangan kepemilikan wajib diisi.',
             'keterangan_privat.min' => 'Keterangan minimal 10 karakter.',
             'persetujuan.required' => 'Pernyataan kepemilikan wajib disetujui.',
@@ -95,12 +114,30 @@ class KlaimController extends Controller
         ]);
 
         try {
-            DB::transaction(function () use ($id, $idPelapor, $validated) {
+            $idLaporan = $validated['id_laporan'] ?? null;
+
+            DB::transaction(function () use ($id, $idPelapor, $validated, $idLaporan) {
                 // Kunci barang agar dua pengajuan bersamaan tidak lolos pemeriksaan.
                 $barangTemuan = BarangDitemukan::where('id_barang', $id)
                     ->where('status', 'Dipublikasikan')
                     ->lockForUpdate()
                     ->firstOrFail();
+
+                // Pastikan laporan milik Pelapor dan berasal dari kampus yang sama.
+                if ($idLaporan !== null) {
+                    $laporan = LaporanKehilangan::where('id_laporan', $idLaporan)
+                        ->where('id_pelapor', $idPelapor)
+                        ->where('id_kampus', $barangTemuan->id_kampus)
+                        ->whereNotIn('status', ['Selesai', 'Ditolak'])
+                        ->lockForUpdate()
+                        ->first();
+
+                    if (!$laporan) {
+                        throw new \DomainException(
+                            'Laporan tidak valid, bukan milik kamu, berbeda kampus, atau sudah tidak dapat dihubungkan.'
+                        );
+                    }
+                }
 
                 $sudahMengklaim = Klaim::where('id_barang', $barangTemuan->id_barang)
                     ->where('id_pelapor', $idPelapor)
@@ -114,6 +151,7 @@ class KlaimController extends Controller
                 Klaim::create([
                     'id_barang' => $barangTemuan->id_barang,
                     'id_pelapor' => $idPelapor,
+                    'id_laporan' => $idLaporan,
                     'id_admin' => null,
                     'keterangan_privat' => $validated['keterangan_privat'],
                     'status' => 'Menunggu Verifikasi',
@@ -130,7 +168,7 @@ class KlaimController extends Controller
             ->route('pelapor.klaim.riwayat')
             ->with(
                 'success',
-                'Klaim berhasil diajukan. Silakan tunggu verifikasi Admin Kampus.'
+                'Klaim berhasil diajukan. Silakan tunggu verifikasi Admin.'
             );
     }
 
@@ -264,10 +302,10 @@ class KlaimController extends Controller
         }
 
         return redirect()
-            ->route('pelapor.klaim.show', $hasil['id_barang'])
+            ->route('pelapor.klaim.detail', $id)
             ->with(
                 'success',
-                'Bukti tambahan berhasil dikirim. Klaim menunggu pemeriksaan Admin Kampus.'
+                'Bukti tambahan berhasil dikirim. Klaim menunggu pemeriksaan Admin.'
             );
     }
 

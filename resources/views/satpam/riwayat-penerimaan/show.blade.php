@@ -158,30 +158,6 @@
         line-height: 1.3;
     }
 
-    /* WARNA BADGE STATUS */
-    .satpam-detail-view .status.status-rejected {
-        background: #fff1f2;
-        color: #b42318;
-        border: 1px solid #fecdd3;
-    }
-
-    .satpam-detail-view .status.status-approved {
-        background: #ecfdf3;
-        color: #166534;
-        border: 1px solid #bbf7d0;
-    }
-
-    .satpam-detail-view .status.status-other {
-        background: #f1edf5;
-        color: #49365e;
-        border: 1px solid #e2d9eb;
-    }
-
-    .satpam-detail-view .status.status-pending {
-        background: #fff7e6;
-        color: #946200;
-        border: 1px solid #f3dfad;
-    }
     /* Informasi lengkap */
     .satpam-detail-view .section-title {
         margin: 26px 0 14px;
@@ -491,7 +467,8 @@
 
                         <span class="status {{ match ($barangTemuan->status) {
                             'Ditolak' => 'status-rejected',
-                            'Dipublikasikan', 'Diserahkan' => 'status-approved',
+                            'Dipublikasikan' => 'status-approved',
+                'Diserahkan' => 'diserahkan',
                             'Dalam Proses Penyerahan' => 'status-other',
                             default => 'status-pending',
                         } }}">

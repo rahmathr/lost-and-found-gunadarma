@@ -143,7 +143,7 @@
                     <td>{{ $kampus->firstItem() + $loop->index }}</td><td>{{ $item->nama_kampus }}</td><td>{{ $item->alamat ?? '-' }}</td>
                     <td><div class="sa-kampus-row-actions">
                         <a href="{{ route('super-admin.kampus.edit', $item->id_kampus) }}" class="sa-btn">Ubah</a>
-                        <form action="{{ route('super-admin.kampus.destroy', $item->id_kampus) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus kampus ini?')">@csrf @method('DELETE')<button type="submit" class="sa-btn sa-btn-danger btn-delete">Hapus</button></form>
+                        <form action="{{ route('super-admin.kampus.destroy', $item->id_kampus) }}" method="POST" data-confirm="Yakin ingin menghapus kampus ini?">@csrf @method('DELETE')<button type="submit" class="sa-btn sa-btn-danger btn-delete">Hapus</button></form>
                     </div></td>
                 </tr>
             @empty <tr><td colspan="4" style="text-align:center;">Belum ada data kampus.</td></tr> @endforelse

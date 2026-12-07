@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\BarangDitemukan;
 use Illuminate\Http\Request;
 
@@ -17,7 +17,7 @@ class AntreanBarangController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        return AdminKampus::findOrFail($auth['id']);
+        return Admin::findOrFail($auth['id']);
     }
 
     public function index(Request $request)

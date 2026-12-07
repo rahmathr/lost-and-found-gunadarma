@@ -40,7 +40,7 @@
         .agreement input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#7040a5}
         .agreement label{margin:0;font-size:14px;font-weight:400}
         .submit-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:11px 16px;border:0;border-radius:6px;background:#4b2d73;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
-        .submit-button:hover{background:#62408b}
+        .submit-button:hover{background:#6b5a7d}
         .form-footer{margin-top:20px;text-align:center;color:#62596b;font-size:14px}
         .form-footer a{color:#7040a5;font-weight:700;text-decoration:none}
         .form-footer a:hover{text-decoration:underline}
@@ -74,12 +74,12 @@ button.lf-password-toggle:focus-visible {
  width:34px!important;min-width:34px!important;max-width:34px!important;
  height:32px!important;min-height:32px!important;max-height:32px!important;
  margin:0!important;padding:0!important;border:0!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#62408b!important;
+ background:transparent!important;box-shadow:none!important;color:#6b5a7d!important;
  text-align:center!important;line-height:1!important;cursor:pointer!important;
 }
 button.lf-password-toggle:hover{background:#f1ebf7!important}
 button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outline-offset:1px!important}
-button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
+button.lf-password-toggle svg{display:block!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;stroke:currentColor!important;pointer-events:none!important}
 
 </style>
 
@@ -484,8 +484,8 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 <script id="lf-password-toggle-script">
 (function(){
  function icon(show){return show
- ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path d="m3 3 18 18"></path></svg>'
- : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';}
+ ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A11.4 11.4 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.2 4.1"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"></path></svg>'
+ : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle></svg>';}
  function init(){
   document.querySelectorAll('input[type="password"]:not([data-lf-toggle-ready])').forEach(function(input){
    var parent=input.parentElement;if(!parent)return;

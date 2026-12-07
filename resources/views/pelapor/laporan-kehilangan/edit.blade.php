@@ -7,6 +7,51 @@
 @push('styles')
 <style>
 
+/* LAYOUT EDIT LAPORAN: FORM KIRI, FOTO KANAN */
+.pelapor-page-surface .lf-edit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+    align-items: start;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+.pelapor-page-surface .lf-edit-fields,
+.pelapor-page-surface .lf-edit-photos {
+    min-width: 0;
+    width: 100%;
+}
+
+.pelapor-page-surface .lf-edit-photos .lf-photo-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: 100%;
+}
+
+.pelapor-page-surface .lf-edit-photos .lf-photo-item {
+    width: 100%;
+    min-width: 0;
+}
+
+.pelapor-page-surface .lf-edit-photos .lf-photo-preview,
+.pelapor-page-surface .lf-edit-photos .lf-photo-preview img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.pelapor-page-surface .lf-edit-photos .lf-photo-delete {
+    width: 100%;
+    margin-top: 8px;
+}
 /* FIX MOBILE FORM EDIT LAPORAN PELAPOR */
 @media (max-width: 600px) {
     .pelapor-page-surface > .pelapor-content-panel {
@@ -22,6 +67,14 @@
         overflow-wrap: anywhere !important;
     }
 
+    .pelapor-page-surface .lf-edit-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .pelapor-page-surface .lf-edit-photos {
+        margin-top: 4px;
+    }
     .pelapor-page-surface .page-layout {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;

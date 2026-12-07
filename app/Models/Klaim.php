@@ -17,6 +17,7 @@ class Klaim extends Model
     protected $fillable = [
         'id_barang',
         'id_pelapor',
+        'id_laporan',
         'id_admin',
         'tanggal_klaim',
         'keterangan_privat',
@@ -57,12 +58,24 @@ class Klaim extends Model
     }
 
     /**
-     * Relasi ke Admin Kampus.
+     * Relasi ke Admin.
      */
+
+    /**
+     * Relasi opsional ke laporan kehilangan.
+     */
+    public function laporanKehilangan(): BelongsTo
+    {
+        return $this->belongsTo(
+            LaporanKehilangan::class,
+            'id_laporan',
+            'id_laporan'
+        );
+    }
     public function admin(): BelongsTo
     {
         return $this->belongsTo(
-            AdminKampus::class,
+            Admin::class,
             'id_admin',
             'id_admin'
         );

@@ -36,3 +36,11 @@ Thumbs.db
 /backup-patch-validasi-akun-20261206-102314/
 /.gitignore.before-cleanup-*.bak
 /backup-composer-update-*/
+*.bak
+/audit-percakapan-laporan.zip
+
+# Backup database lokal (jangan unggah ke GitHub)
+/database/backups/*.sql
+
+# Arsip backup lokal, jangan unggah ke GitHub
+/arsip-lokal/

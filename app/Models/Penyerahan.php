@@ -39,7 +39,7 @@ class Penyerahan extends Model
     public function admin(): BelongsTo
     {
         return $this->belongsTo(
-            AdminKampus::class,
+            Admin::class,
             'id_admin',
             'id_admin'
         );

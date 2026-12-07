@@ -43,7 +43,7 @@
 
 <div class="sa-form-actions">
     <button type="submit" class="sa-btn sa-btn-primary">
-        {{ isset($adminKampus) ? 'Simpan Perubahan' : 'Tambah Admin Kampus' }}
+        {{ isset($adminKampus) ? 'Simpan Perubahan' : 'Tambah Admin' }}
     </button>
     <a href="{{ route('super-admin.admin-kampus.index') }}" class="sa-btn sa-btn-secondary">Batal</a>
 </div>

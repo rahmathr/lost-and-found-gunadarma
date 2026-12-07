@@ -686,7 +686,7 @@
                             class="claim-decision-form active"
                             action="{{ route('admin.manajemen-klaim.setujui', $klaim->id_klaim) }}"
                             method="POST"
-                            onsubmit="return confirm('Yakin ingin menyetujui klaim ini?')"
+                            data-confirm="Yakin ingin menyetujui klaim ini?"
                         >
                             @csrf
 
@@ -717,7 +717,7 @@
                             class="claim-decision-form"
                             action="{{ route('admin.manajemen-klaim.minta-bukti', $klaim->id_klaim) }}"
                             method="POST"
-                            onsubmit="return confirm('Kirim permintaan bukti tambahan untuk klaim ini?')"
+                            data-confirm="Kirim permintaan bukti tambahan untuk klaim ini?"
                         >
                             @csrf
 
@@ -750,7 +750,7 @@
                             class="claim-decision-form"
                             action="{{ route('admin.manajemen-klaim.tolak', $klaim->id_klaim) }}"
                             method="POST"
-                            onsubmit="return confirm('Yakin ingin menolak klaim ini?')"
+                            data-confirm="Yakin ingin menolak klaim ini?"
                         >
                             @csrf
 

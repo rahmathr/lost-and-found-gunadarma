@@ -47,7 +47,7 @@ class BarangDitemukan extends Model
     public function adminValidator(): BelongsTo
     {
         return $this->belongsTo(
-            AdminKampus::class,
+            Admin::class,
             'id_admin_validator',
             'id_admin'
         );
@@ -65,7 +65,7 @@ class BarangDitemukan extends Model
     public function adminPenerima(): BelongsTo
     {
         return $this->belongsTo(
-            AdminKampus::class,
+            Admin::class,
             'id_admin_penerima',
             'id_admin'
         );

@@ -360,7 +360,7 @@
                                             action="{{ route('satpam.barang-temuan.destroy', $item->id_barang) }}"
                                             method="POST"
                                             class="received-delete-form"
-                                            onsubmit="return confirm('Yakin ingin menghapus barang ini beserta foto-fotonya? Data yang sudah dihapus tidak dapat dikembalikan.');"
+                                            data-confirm="Yakin ingin menghapus barang ini beserta foto-fotonya? Data yang sudah dihapus tidak dapat dikembalikan."
                                         >
                                             @csrf
                                             @method('DELETE')

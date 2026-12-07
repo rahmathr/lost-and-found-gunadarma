@@ -1,7 +1,7 @@
 @extends('super-admin.layouts.app')
 
-@section('title', 'Tambah Admin Kampus')
-@section('heading', 'Tambah Admin Kampus')
+@section('title', 'Tambah Admin')
+@section('heading', 'Tambah Admin')
 
 
 @push('styles')
@@ -29,7 +29,7 @@
 
 @section('content')
 <div class="sa-card">
-    <p class="sa-description">Buat akun Admin Kampus dan tentukan kampus yang dikelolanya.</p>
+    <p class="sa-description">Buat akun Admin dan tentukan kampus yang dikelolanya.</p>
 
     @if ($errors->any())
         <div class="sa-alert sa-alert-error">
@@ -44,7 +44,7 @@
 
     <form action="{{ route('super-admin.admin-kampus.store') }}" method="POST">
         @csrf
-        @include('super-admin.admin-kampus._form')
+        @include('super-admin.admin._form')
     </form>
 </div>
 @endsection

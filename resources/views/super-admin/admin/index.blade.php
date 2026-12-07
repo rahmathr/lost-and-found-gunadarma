@@ -1,7 +1,7 @@
 @extends('super-admin.layouts.app')
 
-@section('title', 'Kelola Akun Admin Kampus')
-@section('heading', 'Kelola Akun Admin Kampus')
+@section('title', 'Kelola Akun Admin')
+@section('heading', 'Kelola Akun Admin')
 
 @push('styles')
 <style>
@@ -286,7 +286,7 @@
         }
     }
 
-/* FIX: Tata letak kolom dan tombol status Admin Kampus */
+/* FIX: Tata letak kolom dan tombol status Admin */
 .sa-admin-table {
     min-width: 720px;
     table-layout: fixed;
@@ -335,7 +335,7 @@
     white-space: nowrap;
 }
 
-/* FIX WARNA TOMBOL STATUS ADMIN KAMPUS */
+/* FIX WARNA TOMBOL STATUS Admin */
 .sa-admin-table td:last-child form button[style*="#b42318"] {
     background: #b42318 !important;
     border-color: #b42318 !important;
@@ -348,7 +348,7 @@
     color: #ffffff !important;
 }
 
-    /* Perbaikan responsif halaman Kelola Akun Admin Kampus */
+    /* Perbaikan responsif halaman Kelola Akun Admin */
     @media (max-width: 1200px) {
         .sa-admin-layout {
             grid-template-columns: minmax(0, 1fr);
@@ -368,7 +368,7 @@
         }
     }
 
-    /* Tombol Aksi Admin Kampus: vertikal, ringkas, dan tidak terpotong */
+    /* Tombol Aksi Admin: vertikal, ringkas, dan tidak terpotong */
     .sa-admin-table td:last-child {
         text-align: center;
     }
@@ -437,7 +437,7 @@
 
     <div class="sa-admin-layout">
 
-        {{-- Daftar Admin Kampus --}}
+        {{-- Daftar Admin --}}
         <div class="sa-admin-table-section">
 
             <a
@@ -471,7 +471,7 @@
                                 <td>{{ $admin->kampus->nama_kampus ?? '-' }}</td>
                                 <td>{{ $admin->superAdminPembuat->nama ?? '-' }}</td>
                                 <td>
-                                    <span class="sa-status-badge" style="display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:600;background:{{ $admin->status_aktif ? '#dcfce7' : '#fee2e2' }};color:{{ $admin->status_aktif ? '#166534' : '#991b1b' }}">
+                                    <span class="sa-status-badge status {{ $admin->status_aktif ? 'status-approved' : 'status-rejected' }}">
                                         {{ $admin->status_aktif ? 'Aktif' : 'Nonaktif' }}
                                     </span>
                                 </td>
@@ -482,7 +482,7 @@
                                     >
                                         Ubah
                                     </a>
-                                    <form action="{{ route('super-admin.admin-kampus.status', $admin->id_admin) }}" method="POST" style="display:inline-flex;margin-left:6px" onsubmit="return confirm('Yakin ingin {{ $admin->status_aktif ? 'menonaktifkan' : 'mengaktifkan kembali' }} akun ini?')">
+                                    <form action="{{ route('super-admin.admin-kampus.status', $admin->id_admin) }}" method="POST" style="display:inline-flex;margin-left:6px" data-confirm="Yakin ingin {{ $admin->status_aktif ? 'menonaktifkan' : 'mengaktifkan kembali' }} akun ini?">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="sa-btn" style="background-color:{{ $admin->status_aktif ? '#b42318' : '#15803d' }} !important;border-color:{{ $admin->status_aktif ? '#b42318' : '#15803d' }} !important;color:#ffffff !important">
@@ -494,7 +494,7 @@
                         @empty
                             <tr>
                                 <td colspan="6" class="sa-admin-empty">
-                                    Belum ada data Admin Kampus.
+                                    Belum ada data Admin.
                                 </td>
                             </tr>
                         @endforelse
@@ -513,7 +513,7 @@
         <div class="sa-admin-form-panel">
 
             <h2>
-                {{ $adminTerpilih ? 'Ubah Akun Admin' : 'Tambah / Ubah Akun Admin Kampus' }}
+                {{ $adminTerpilih ? 'Ubah Akun Admin' : 'Tambah / Ubah Akun Admin' }}
             </h2>
 
             <form

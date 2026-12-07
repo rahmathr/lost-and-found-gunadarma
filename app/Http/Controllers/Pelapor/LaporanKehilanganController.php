@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Kampus;
 use App\Models\Klaim;
 use App\Models\LaporanKehilangan;
+use App\Models\PesanLaporanKehilangan;
 use App\Services\FileStorageService;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
@@ -70,6 +71,7 @@ class LaporanKehilanganController extends Controller
 
         // Mengambil laporan kehilangan milik Pelapor.
         $laporan = LaporanKehilangan::with('kampus')
+            ->withCount('pesan')
             ->where('id_pelapor', $idPelapor)
             ->orderBy('id_laporan', 'desc')
             ->paginate(10, ['*'], 'halaman_laporan')
@@ -389,4 +391,41 @@ class LaporanKehilanganController extends Controller
                 );
         }
     }
+
+    /** Menampilkan percakapan laporan milik Pelapor yang sedang login. */
+    public function percakapan(Request $request, $id)
+    {
+        $laporan = $this->cariLaporan($request, $id);
+        $laporan->load(['kampus', 'pesan.adminPengirim']);
+
+        return view('pelapor.laporan-kehilangan.percakapan', compact('laporan'));
+    }
+
+    /** Menyimpan balasan Pelapor hanya ketika laporan menunggu informasi. */
+    public function kirimBalasan(Request $request, $id)
+    {
+        $laporan = $this->cariLaporan($request, $id);
+
+        abort_unless(
+            $laporan->status === 'Menunggu Informasi',
+            403,
+            'Balasan hanya dapat dikirim saat status Menunggu Informasi.'
+        );
+
+        $validated = $request->validate([
+            'pesan' => ['required', 'string', 'max:2000'],
+        ]);
+
+        PesanLaporanKehilangan::create([
+            'id_laporan' => $laporan->id_laporan,
+            'pengirim_role' => 'pelapor',
+            'id_pengirim' => $this->idPelapor($request),
+            'pesan' => trim($validated['pesan']),
+        ]);
+
+        return redirect()
+            ->route('pelapor.laporan-kehilangan.percakapan', $laporan->id_laporan)
+            ->with('success', 'Balasan berhasil dikirim kepada Admin.');
+    }
+
 }

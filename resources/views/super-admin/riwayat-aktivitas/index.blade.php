@@ -99,6 +99,20 @@
         overflow-x: auto !important;
     }
 }
+.sa-content .sa-reference {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    padding: 5px 9px;
+    border: 1px solid #e2d9eb;
+    border-radius: 6px;
+    background: #f1edf5;
+    color: #49365e;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
 </style>
 @endpush
 
@@ -134,8 +148,12 @@
             <tr>
                 <td>{{ $aktivitas->firstItem() + $loop->index }}</td><td>{{ $item->waktu?->format('d-m-Y H:i:s') ?? '-' }}</td>
                 <td>@if ($item->id_super_admin){{ $item->superAdmin->nama ?? '-' }}@elseif ($item->id_admin){{ $item->admin->nama ?? '-' }}@elseif ($item->id_satpam){{ $item->satpam->nama ?? '-' }}@else - @endif</td>
-                <td>@if ($item->id_super_admin)Super Admin @elseif ($item->id_admin)Admin Kampus @elseif ($item->id_satpam)Satpam @else Tidak diketahui @endif</td>
-                <td>{{ $item->tindakan }}</td><td>{{ $item->referensi_jenis ?? '-' }}</td>
+                <td>@if ($item->id_super_admin)Super Admin @elseif ($item->id_admin)Admin @elseif ($item->id_satpam)Satpam @else Tidak diketahui @endif</td>
+                <td>{{ $item->tindakan }}</td><td>
+    <span class="sa-reference">
+        {{ $item->referensi_tampilan ?? '—' }}
+    </span>
+</td>
             </tr>
         @empty <tr><td colspan="6" style="text-align:center;">Tidak ada aktivitas yang sesuai dengan filter.</td></tr> @endforelse
         </tbody>

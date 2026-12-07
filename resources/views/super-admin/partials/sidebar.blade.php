@@ -15,11 +15,15 @@
         <div class="nav-group">
             <div class="nav-group-title">Data dan Akses</div>
             <a href="{{ route('super-admin.kampus.index') }}" class="{{ request()->routeIs('super-admin.kampus.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'university']) Kelola Data Kampus</a>
-            <a href="{{ route('super-admin.admin-kampus.index') }}" class="{{ request()->routeIs('super-admin.admin-kampus.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Kelola Akun Admin Kampus</a>
+            <a href="{{ route('super-admin.admin-kampus.index') }}" class="{{ request()->routeIs('super-admin.admin-kampus.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Kelola Akun Admin</a>
         </div>
         <div class="nav-group">
             <div class="nav-group-title">Pemantauan</div>
             <a href="{{ route('super-admin.riwayat-aktivitas.index') }}" class="{{ request()->routeIs('super-admin.riwayat-aktivitas.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'history']) Riwayat Aktivitas</a>
+        </div>
+        <div class='nav-group'>
+            <div class='nav-group-title'>Akun</div>
+            <a href='{{ route('super-admin.profil') }}' class='{{ request()->routeIs('super-admin.profil*') ? 'active' : '' }}'>@include('shared.sidebar-icon', ['name' => 'profile']) Profil Akun</a>
         </div>
     </nav>
 

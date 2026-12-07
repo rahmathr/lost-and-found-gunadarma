@@ -4,7 +4,7 @@
     <input
         type="text"
         id="sumber_penerimaan"
-        value="Langsung - Admin Kampus yang sedang login"
+        value="Langsung - Admin yang sedang login"
         readonly
     >
 
@@ -167,7 +167,7 @@
                         form="hapus-foto-barang-{{ $fotoLama->id_foto }}"
                         class="photo-action btn-delete"
                         style="background:#b42318!important;border:1px solid #b42318!important;color:#fff!important;"
-                        onclick="return confirm('Hapus foto ini saja? Data barang tidak akan dihapus.')"
+                        data-confirm="Hapus foto ini saja? Data barang tidak akan dihapus."
                     >
                         Hapus Foto
                     </button>

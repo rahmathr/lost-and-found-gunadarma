@@ -215,7 +215,7 @@ class BarangTemuanController extends Controller
             ->route('satpam.barang-temuan.index')
             ->with(
                 'success',
-                'Catatan penerimaan berhasil disimpan. Barang menunggu validasi Admin Kampus.'
+                'Catatan penerimaan berhasil disimpan. Barang menunggu validasi Admin.'
             );
     }
 

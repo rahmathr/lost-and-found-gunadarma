@@ -257,7 +257,16 @@
                                         Ubah
                                     </a>
 
-                                @else
+                                @endif
+
+                                @if ($item->status === 'Menunggu Informasi' || $item->pesan_count > 0)
+
+                                    <a
+                                        href="{{ route('pelapor.laporan-kehilangan.percakapan', $item->id_laporan) }}"
+                                        class="action-button"
+                                    >
+                                        Lihat Percakapan
+                                    </a>
 
                                 @endif
                             </td>
@@ -365,7 +374,7 @@
 
     @if ($klaim->contains(fn ($item) => $item->status === 'Disetujui' && !$item->penyerahan))
         <div class="notification">
-            &#10003; Kamu memiliki klaim yang disetujui dan masih menunggu proses penyerahan barang. Silakan periksa catatan Admin Kampus pada tabel Klaim Saya untuk informasi lebih lanjut.
+            &#10003; Kamu memiliki klaim yang disetujui dan masih menunggu proses penyerahan barang. Silakan periksa catatan Admin pada tabel Klaim Saya untuk informasi lebih lanjut.
         </div>
     @endif
 

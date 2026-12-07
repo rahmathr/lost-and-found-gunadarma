@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="{{ asset('images/gunadarma-logo.png') }}">
 
-    <title>@yield('title', 'Admin Kampus - Lost &amp; Found')</title>
+    <title>@yield('title', 'Admin - Lost &amp; Found')</title>
 
     <style>
         * {
@@ -344,7 +344,7 @@
         .admin-content .btn-primary:hover,
         .admin-content .primary:hover,
         .admin-content button[type=submit]:hover {
-            background: #62408b;
+            background: #6b5a7d;
         }
 
         .admin-content .btn-secondary,
@@ -567,7 +567,7 @@
             background:#7040a5 !important; color:#fff !important;
         }
 
-            /* Standar tombol hapus Admin Kampus */
+            /* Standar tombol hapus Admin */
         .admin-content button.btn-delete,
         .admin-content .btn-delete {
             display: inline-flex !important;
@@ -620,12 +620,12 @@ button.lf-password-toggle:focus-visible {
  width:34px!important;min-width:34px!important;max-width:34px!important;
  height:32px!important;min-height:32px!important;max-height:32px!important;
  margin:0!important;padding:0!important;border:0!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#62408b!important;
+ background:transparent!important;box-shadow:none!important;color:#6b5a7d!important;
  text-align:center!important;line-height:1!important;cursor:pointer!important;
 }
 button.lf-password-toggle:hover{background:#f1ebf7!important}
 button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outline-offset:1px!important}
-button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
+button.lf-password-toggle svg{display:block!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;stroke:currentColor!important;pointer-events:none!important}
 
 
         /* FIX MOBILE SIDEBAR: NAVIGASI SATU KOLOM */
@@ -746,7 +746,7 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
     }
 }
 
-/* MOBILE OFFCANVAS SIDEBAR ADMIN KAMPUS */
+/* MOBILE OFFCANVAS SIDEBAR Admin */
 .admin-mobile-menu-toggle,
 .admin-sidebar-overlay {
     display: none;
@@ -890,10 +890,10 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
     <span></span>
     <span></span>
 </button>
-                <h1>@yield('heading', 'Admin Kampus')</h1>
+                <h1>@yield('heading', 'Admin')</h1>
 
                 <div class="admin-user">
-                    Admin Kampus
+                    {{ session('auth.nama', 'Admin') }} | Admin @if(session('auth.nama_kampus')) | {{ session('auth.nama_kampus') }} @endif
                 </div>
             </header>
 
@@ -905,7 +905,7 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
     </div>
 
 <script id="admin-mobile-sidebar-script">
-/* MOBILE SIDEBAR TOGGLE ADMIN KAMPUS */
+/* MOBILE SIDEBAR TOGGLE Admin */
 (function () {
     const sidebar = document.querySelector('.admin-sidebar');
     const toggle = document.getElementById('adminMobileMenuToggle');
@@ -957,8 +957,8 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 <script id="lf-password-toggle-script">
 (function(){
  function icon(show){return show
- ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path d="m3 3 18 18"></path></svg>'
- : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';}
+ ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A11.4 11.4 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.2 4.1"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"></path></svg>'
+ : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle></svg>';}
  function init(){
   document.querySelectorAll('input[type="password"]:not([data-lf-toggle-ready])').forEach(function(input){
    var parent=input.parentElement;if(!parent)return;
@@ -977,5 +977,7 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 })();
 </script>
 
+
+@include('shared.confirmation-modal')
 </body>
 </html>

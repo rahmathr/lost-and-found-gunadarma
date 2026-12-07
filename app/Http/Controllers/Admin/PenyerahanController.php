@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\BarangDitemukan;
 use App\Models\Klaim;
+use App\Models\LaporanKehilangan;
 use App\Models\Penyerahan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 class PenyerahanController extends Controller
 {
     /**
-     * Mengambil Admin Kampus yang sedang login.
+     * Mengambil Admin yang sedang login.
      */
     private function adminLogin(Request $request)
     {
@@ -23,7 +24,7 @@ class PenyerahanController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        return AdminKampus::findOrFail($auth['id']);
+        return Admin::findOrFail($auth['id']);
     }
 
     /**
@@ -196,6 +197,26 @@ class PenyerahanController extends Controller
             $barang->update([
                 'status' => 'Diserahkan',
             ]);
+
+            // Selesaikan laporan yang terhubung setelah penyerahan berhasil.
+            if ($klaim->id_laporan !== null) {
+                $laporanTerhubung = LaporanKehilangan::where(
+                    'id_laporan',
+                    $klaim->id_laporan
+                )
+                    ->where('id_pelapor', $klaim->id_pelapor)
+                    ->where('id_kampus', $barang->id_kampus)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (!$laporanTerhubung || in_array($laporanTerhubung->status, ['Selesai', 'Ditolak'], true)) {
+                    abort(422, 'Laporan kehilangan yang terhubung tidak valid atau sudah berstatus final. Penyerahan dibatalkan.');
+                }
+
+                $laporanTerhubung->update([
+                    'status' => 'Selesai',
+                ]);
+            }
         });
 
         return redirect()

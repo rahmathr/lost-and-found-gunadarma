@@ -20,7 +20,7 @@ class CreateFirstSuperAdmin extends Command
     {
         $tables = [
             'super_admin',
-            'admin_kampus',
+            'admin',
             'satpam',
             'pelapor_kehilangan',
         ];

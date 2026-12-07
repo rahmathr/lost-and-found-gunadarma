@@ -31,11 +31,32 @@ class LaporanKehilangan extends Model
         ];
     }
 
+    public function pesan(): HasMany
+    {
+        return $this->hasMany(
+            PesanLaporanKehilangan::class,
+            'id_laporan',
+            'id_laporan'
+        )->orderBy('created_at')->orderBy('id_pesan');
+    }
+
     public function foto(): HasMany
     {
         return $this->hasMany(FotoLaporanKehilangan::class, 'id_laporan', 'id_laporan')->orderBy('urutan');
     }
 
+
+    /**
+     * Relasi ke klaim yang menghubungkan laporan ini.
+     */
+    public function klaim(): HasMany
+    {
+        return $this->hasMany(
+            Klaim::class,
+            'id_laporan',
+            'id_laporan'
+        );
+    }
     public function kampus(): BelongsTo
     {
         return $this->belongsTo(

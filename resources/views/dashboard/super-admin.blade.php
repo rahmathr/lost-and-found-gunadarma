@@ -277,7 +277,7 @@
 
         <div class="sa-dashboard-stat-card">
             <div class="sa-dashboard-stat-number">{{ $totalAdmin }}</div>
-            <div class="sa-dashboard-stat-label">Akun Admin Kampus</div>
+            <div class="sa-dashboard-stat-label">Akun Admin</div>
         </div>
 
         <div class="sa-dashboard-stat-card">

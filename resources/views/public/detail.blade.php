@@ -124,9 +124,9 @@
         .detail-container > section { min-width: 0; }
 
         .main-photo {
+            position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            height: auto;
+            min-height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -136,16 +136,66 @@
             background: var(--brand-pale);
             color: var(--muted);
             font-size: 14px;
+            touch-action: pan-y;
         }
 
         .main-photo img {
             display: block;
             width: 100%;
-            height: 100%;
+            height: auto;
+            max-height: 520px;
             object-fit: contain;
+            object-position: center;
             background: var(--brand-pale);
+            user-select: none;
         }
 
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 50%;
+            background: rgba(48, 29, 68, .75);
+            color: #fff;
+            font-size: 27px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .gallery-arrow:hover {
+            background: rgba(48, 29, 68, .95);
+        }
+
+        .gallery-arrow:focus-visible {
+            outline: 3px solid var(--brand);
+            outline-offset: 3px;
+        }
+
+        .gallery-arrow.prev { left: 12px; }
+        .gallery-arrow.next { right: 12px; }
+
+        .gallery-arrow-icon {
+            display: block;
+            width: 11px;
+            height: 11px;
+            border-top: 2px solid #fff;
+            border-right: 2px solid #fff;
+            transform: rotate(45deg);
+            margin-left: -5px;
+        }
+
+        .gallery-arrow.prev .gallery-arrow-icon {
+            transform: rotate(-135deg);
+            margin-left: 5px;
+        }
         .thumbnail-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
@@ -161,11 +211,21 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            border: 1px solid var(--border);
+            padding: 0;
+            border: 2px solid var(--border);
             border-radius: 6px;
             background: var(--brand-pale);
-            color: var(--muted);
-            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .thumbnail.active {
+            border: 2px solid var(--brand);
+            box-shadow: 0 0 0 2px rgba(112, 64, 165, .12);
+        }
+
+        .thumbnail:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 3px;
         }
 
         .thumbnail img {
@@ -173,6 +233,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            pointer-events: none;
         }
 
         .detail-info h1 {
@@ -750,21 +811,47 @@
 
     <section>
 
-        <div class="main-photo" style="overflow:hidden;">
-            @if($barang->foto->isNotEmpty())
-                <img src="{{ app(\App\Services\FileStorageService::class)->url($barang->foto->first()->path_foto) }}" alt="Foto {{ $barang->nama_publik }}" style="width:100%;height:100%;object-fit:contain;background:#f3f0f7;">
-            @else
-                Foto belum tersedia
-            @endif
-        </div>
+        @if($barang->foto->isNotEmpty())
+            @php
+                $fotoUtama = $barang->foto->firstWhere('is_utama', true)
+                    ?? $barang->foto->first();
+            @endphp
 
-        @if($barang->foto->count() > 1)
-            <div class="thumbnail-grid">
-                @foreach($barang->foto->skip(1) as $foto)
-                    <div class="thumbnail" style="overflow:hidden;">
-                        <img src="{{ app(\App\Services\FileStorageService::class)->url($foto->path_foto) }}" alt="Foto tambahan {{ $barang->nama_publik }}" style="width:100%;height:100%;object-fit:cover;">
-                    </div>
-                @endforeach
+            <div class="main-photo" id="main-photo-gallery">
+                @if($barang->foto->count() > 1)
+                    <button type="button" class="gallery-arrow prev" id="gallery-prev" aria-label="Foto sebelumnya"><span class="gallery-arrow-icon"></span></button>
+                    <button type="button" class="gallery-arrow next" id="gallery-next" aria-label="Foto berikutnya"><span class="gallery-arrow-icon"></span></button>
+                @endif
+                <img
+                    id="main-gallery-image"
+                    src="{{ app(\App\Services\FileStorageService::class)->url($fotoUtama->path_foto) }}"
+                    alt="Foto {{ $barang->nama_publik }}"
+                    data-gallery-index="0"
+                >
+            </div>
+
+            @if($barang->foto->count() > 1)
+                <div class="thumbnail-grid" id="thumbnail-gallery">
+                    @foreach($barang->foto->sortByDesc(fn ($foto) => (int) $foto->is_utama)->values() as $index => $foto)
+                        <button
+                            type="button"
+                            class="thumbnail {{ $foto->id_foto === $fotoUtama->id_foto ? 'active' : '' }}"
+                            data-gallery-src="{{ app(\App\Services\FileStorageService::class)->url($foto->path_foto) }}"
+                            data-gallery-index="{{ $index }}"
+                            aria-label="Tampilkan foto {{ $index + 1 }}"
+                            aria-pressed="{{ $foto->id_foto === $fotoUtama->id_foto ? 'true' : 'false' }}"
+                        >
+                            <img
+                                src="{{ app(\App\Services\FileStorageService::class)->url($foto->path_foto) }}"
+                                alt="Thumbnail foto {{ $index + 1 }}"
+                            >
+                        </button>
+                    @endforeach
+                </div>
+            @endif
+        @else
+            <div class="main-photo">
+                Foto belum tersedia
             </div>
         @endif
 
@@ -836,6 +923,101 @@
     </section>
 
 </main>
+
+<script id="photo-gallery-script">
+document.addEventListener('DOMContentLoaded', function () {
+    const mainPhoto = document.getElementById('main-photo-gallery');
+    const mainImage = document.getElementById('main-gallery-image');
+    const gallery = document.getElementById('thumbnail-gallery');
+
+    if (!mainPhoto || !mainImage || !gallery) return;
+
+    const thumbnails = Array.from(
+        gallery.querySelectorAll('[data-gallery-src]')
+    );
+
+    let activeIndex = thumbnails.findIndex(
+        button => button.classList.contains('active')
+    );
+
+    if (activeIndex < 0) activeIndex = 0;
+
+    const previousButton = document.getElementById('gallery-prev');
+    const nextButton = document.getElementById('gallery-next');
+    function showPhoto(index) {
+        if (index < 0 || index >= thumbnails.length) return;
+
+        activeIndex = index;
+
+        const selected = thumbnails[index];
+        mainImage.src = selected.dataset.gallerySrc;
+        mainImage.alt = selected.querySelector('img')?.alt || 'Foto barang';
+        mainImage.dataset.galleryIndex = String(index);
+
+        thumbnails.forEach((button, i) => {
+            const active = i === index;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+    }
+
+    thumbnails.forEach((button, index) => {
+        button.addEventListener('click', function () {
+            showPhoto(index);
+        });
+    });
+
+    let startX = 0;
+    let startY = 0;
+
+    mainPhoto.addEventListener('touchstart', function (event) {
+        if (!event.touches.length) return;
+
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+    }, { passive: true });
+
+    mainPhoto.addEventListener('touchend', function (event) {
+        if (!event.changedTouches.length) return;
+
+        const deltaX = event.changedTouches[0].clientX - startX;
+        const deltaY = event.changedTouches[0].clientY - startY;
+
+        if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY)) {
+            return;
+        }
+
+        if (deltaX < 0) {
+            showPhoto((activeIndex + 1) % thumbnails.length);
+        } else {
+            showPhoto((activeIndex - 1 + thumbnails.length) % thumbnails.length);
+        }
+    }, { passive: true });
+
+    previousButton?.addEventListener('click', function () {
+        showPhoto((activeIndex - 1 + thumbnails.length) % thumbnails.length);
+    });
+
+    nextButton?.addEventListener('click', function () {
+        showPhoto((activeIndex + 1) % thumbnails.length);
+    });
+
+    mainPhoto.setAttribute('tabindex', '0');
+
+    mainPhoto.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            showPhoto((activeIndex - 1 + thumbnails.length) % thumbnails.length);
+        }
+
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            showPhoto((activeIndex + 1) % thumbnails.length);
+        }
+    });
+    showPhoto(activeIndex);
+});
+</script>
 
 <script id="mobile-menu-script">
 document.addEventListener('DOMContentLoaded', function () {

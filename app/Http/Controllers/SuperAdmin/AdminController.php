@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\RiwayatAktivitas;
 use App\Models\Kampus;
 use App\Rules\GunadarmaEmail;
@@ -13,14 +13,14 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
-class AdminKampusController extends Controller
+class AdminController extends Controller
 {
     /**
-     * Menampilkan daftar Admin Kampus dan form tambah/ubah.
+     * Menampilkan daftar Admin dan form tambah/ubah.
      */
     public function index(Request $request)
     {
-        $adminKampus = AdminKampus::with([
+        $adminKampus = Admin::with([
             'kampus',
             'superAdminPembuat',
         ])
@@ -33,7 +33,7 @@ class AdminKampusController extends Controller
         $adminTerpilih = null;
 
         if ($request->filled('edit')) {
-            $adminTerpilih = AdminKampus::with([
+            $adminTerpilih = Admin::with([
                 'kampus',
                 'superAdminPembuat',
             ])->findOrFail($request->query('edit'));
@@ -46,7 +46,7 @@ class AdminKampusController extends Controller
             ->value('nama');
 
         return view(
-            'super-admin.admin-kampus.index',
+            'super-admin.admin.index',
             compact(
                 'adminKampus',
                 'kampus',
@@ -65,7 +65,7 @@ class AdminKampusController extends Controller
     }
 
     /**
-     * Menyimpan Admin Kampus baru.
+     * Menyimpan Admin baru.
      */
     public function store(Request $request)
     {
@@ -90,7 +90,7 @@ class AdminKampusController extends Controller
                 'email',
                 'max:150',
                 new GunadarmaEmail(),
-                'unique:admin_kampus,email',
+                'unique:admin,email',
                 'unique:super_admin,email',
                 'unique:satpam,email',
                 'unique:pelapor_kehilangan,email',
@@ -124,7 +124,7 @@ class AdminKampusController extends Controller
             'Akses tidak diizinkan.'
         );
 
-        AdminKampus::create([
+        $adminKampus = Admin::create([
             'id_kampus' => $validated['id_kampus'],
             'id_super_admin_pembuat' => $auth['id'],
             'nama' => $validated['nama'],
@@ -132,15 +132,20 @@ class AdminKampusController extends Controller
             'password_hash' => Hash::make($validated['password']),
         ]);
 
+        $request->attributes->set('catat_aktivitas_referensi', [
+            'jenis' => 'admin_kampus',
+            'id' => $adminKampus->id_admin,
+        ]);
+
         return redirect()
             ->route('super-admin.admin-kampus.index')
-            ->with('success', 'Akun Admin Kampus berhasil ditambahkan.');
+            ->with('success', 'Akun Admin berhasil ditambahkan.');
     }
 
     /**
      * Mengarahkan halaman edit ke halaman utama dengan form terpilih.
      */
-    public function edit(AdminKampus $adminKampus)
+    public function edit(Admin $adminKampus)
     {
         return redirect()->route(
             'super-admin.admin-kampus.index',
@@ -149,9 +154,9 @@ class AdminKampusController extends Controller
     }
 
     /**
-     * Memperbarui data Admin Kampus.
+     * Memperbarui data Admin.
      */
-    public function update(Request $request, AdminKampus $adminKampus)
+    public function update(Request $request, Admin $adminKampus)
     {
         $emailInput = $request->input('email');
         if (is_string($emailInput)) {
@@ -174,7 +179,7 @@ class AdminKampusController extends Controller
                 'email',
                 'max:150',
                 new GunadarmaEmail(),
-                Rule::unique('admin_kampus', 'email')
+                Rule::unique('admin', 'email')
                     ->ignore($adminKampus->id_admin, 'id_admin'),
                 'unique:super_admin,email',
                 'unique:satpam,email',
@@ -214,13 +219,13 @@ class AdminKampusController extends Controller
 
         return redirect()
             ->route('super-admin.admin-kampus.index')
-            ->with('success', 'Data Admin Kampus berhasil diperbarui.');
+            ->with('success', 'Data Admin berhasil diperbarui.');
     }
 
     /**
-     * Mengaktifkan atau menonaktifkan akun Admin Kampus tanpa menghapus riwayat.
+     * Mengaktifkan atau menonaktifkan akun Admin tanpa menghapus riwayat.
      */
-    public function ubahStatus(Request $request, AdminKampus $adminKampus)
+    public function ubahStatus(Request $request, Admin $adminKampus)
     {
         $auth = $request->session()->get('auth');
 
@@ -229,7 +234,7 @@ class AdminKampusController extends Controller
         }
 
         $statusAktif = DB::transaction(function () use ($adminKampus, $auth) {
-            $akun = AdminKampus::whereKey($adminKampus->getKey())
+            $akun = Admin::whereKey($adminKampus->getKey())
                 ->lockForUpdate()
                 ->firstOrFail();
 
@@ -241,8 +246,8 @@ class AdminKampusController extends Controller
                 'id_admin' => null,
                 'id_satpam' => null,
                 'tindakan' => $akun->status_aktif
-                    ? 'Admin Kampus diaktifkan kembali: ' . $akun->nama
-                    : 'Admin Kampus dinonaktifkan: ' . $akun->nama,
+                    ? 'Admin diaktifkan kembali: ' . $akun->nama
+                    : 'Admin dinonaktifkan: ' . $akun->nama,
                 'waktu' => now(),
                 'referensi_jenis' => 'admin_kampus',
                 'referensi_id' => $akun->id_admin,
@@ -252,8 +257,8 @@ class AdminKampusController extends Controller
         });
 
         $pesan = $statusAktif
-            ? 'Akun Admin Kampus berhasil diaktifkan kembali.'
-            : 'Akun Admin Kampus berhasil dinonaktifkan.';
+            ? 'Akun Admin berhasil diaktifkan kembali.'
+            : 'Akun Admin berhasil dinonaktifkan.';
 
         return redirect()
             ->route('super-admin.admin-kampus.index')

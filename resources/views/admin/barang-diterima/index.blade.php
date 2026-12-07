@@ -399,7 +399,7 @@
                                     <form
                                         action="{{ route('admin.barang-diterima.destroy', $item->id_barang) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus barang ini?')">
+                                        data-confirm="Yakin ingin menghapus barang ini?">
                                         @csrf
                                         @method('DELETE')
 

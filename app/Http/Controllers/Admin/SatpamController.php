@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\RiwayatAktivitas;
 use App\Models\Satpam;
 use App\Rules\GunadarmaEmail;
@@ -16,7 +16,7 @@ use Illuminate\Validation\ValidationException;
 class SatpamController extends Controller
 {
     /**
-     * Mengambil data Admin Kampus yang sedang login.
+     * Mengambil data Admin yang sedang login.
      */
     private function adminLogin(Request $request)
     {
@@ -26,13 +26,13 @@ class SatpamController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        return AdminKampus::findOrFail($auth['id']);
+        return Admin::findOrFail($auth['id']);
     }
 
     /**
      * Memastikan Satpam berasal dari kampus Admin yang login.
      */
-    private function periksaKepemilikan(Satpam $satpam, AdminKampus $admin)
+    private function periksaKepemilikan(Satpam $satpam, Admin $admin)
     {
         if ($satpam->id_kampus != $admin->id_kampus) {
             abort(404);
@@ -102,7 +102,7 @@ class SatpamController extends Controller
                 ->where('email', $validated['email'])
                 ->exists()
             ||
-            DB::table('admin_kampus')
+            DB::table('admin')
                 ->where('email', $validated['email'])
                 ->exists()
             ||
@@ -116,11 +116,16 @@ class SatpamController extends Controller
             ]);
         }
 
-        Satpam::create([
+        $satpam = Satpam::create([
             'id_kampus' => $admin->id_kampus,
             'nama' => $validated['nama'],
             'email' => $validated['email'],
             'password_hash' => Hash::make($validated['password']),
+        ]);
+
+        $request->attributes->set('catat_aktivitas_referensi', [
+            'jenis' => 'satpam',
+            'id' => $satpam->id_satpam,
         ]);
 
         return redirect()
@@ -180,7 +185,7 @@ class SatpamController extends Controller
                 ->where('email', $validated['email'])
                 ->exists()
             ||
-            DB::table('admin_kampus')
+            DB::table('admin')
                 ->where('email', $validated['email'])
                 ->exists()
             ||

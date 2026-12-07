@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         $accounts = [
             ['table' => 'super_admin', 'id_column' => 'id_super_admin', 'role' => 'super_admin'],
-            ['table' => 'admin_kampus', 'id_column' => 'id_admin', 'role' => 'admin_kampus'],
+            ['table' => 'admin', 'id_column' => 'id_admin', 'role' => 'admin_kampus'],
             ['table' => 'satpam', 'id_column' => 'id_satpam', 'role' => 'satpam'],
             ['table' => 'pelapor_kehilangan', 'id_column' => 'id_pelapor', 'role' => 'pelapor'],
         ];
@@ -46,6 +46,10 @@ class AuthController extends Controller
                 $matchedAccount = [
                     'id' => $user->{$account['id_column']},
                     'role' => $account['role'],
+                    'nama' => $user->nama,
+                    'nama_kampus' => in_array($account['role'], ['admin_kampus', 'satpam'], true)
+                        ? DB::table('kampus')->where('id_kampus', $user->id_kampus)->value('nama_kampus')
+                        : null,
                     'password_hash' => $user->password_hash,
                     'status_aktif' => in_array($account['role'], ['admin_kampus', 'satpam'], true) ? (bool) $user->status_aktif : true,
                     'email_verified_at' => $account['role'] === 'pelapor' ? $user->email_verified_at : true,
@@ -67,7 +71,7 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
-        $request->session()->put('auth', ['id' => $matchedAccount['id'], 'role' => $matchedAccount['role']]);
+        $request->session()->put('auth', ['id' => $matchedAccount['id'], 'role' => $matchedAccount['role'], 'nama' => $matchedAccount['nama'], 'nama_kampus' => $matchedAccount['nama_kampus']]);
         return $this->redirectByRole($matchedAccount['role']);
     }
 
@@ -99,7 +103,7 @@ class AuthController extends Controller
         ]);
 
         $email = Str::lower(trim($validated['email']));
-        foreach (['super_admin', 'admin_kampus', 'satpam', 'pelapor_kehilangan'] as $table) {
+        foreach (['super_admin', 'admin', 'satpam', 'pelapor_kehilangan'] as $table) {
             if (DB::table($table)->where('email', $email)->exists()) {
                 return back()->withErrors(['email' => 'Email sudah terdaftar. Gunakan email lain.'])
                     ->withInput($request->except(['password', 'password_confirmation']));
@@ -188,7 +192,7 @@ class AuthController extends Controller
     {
         $request->session()->forget('pending_verification_email');
         $request->session()->regenerate();
-        $request->session()->put('auth', ['id' => $pelaporId, 'role' => 'pelapor']);
+        $request->session()->put('auth', ['id' => $pelaporId, 'role' => 'pelapor', 'nama' => DB::table('pelapor_kehilangan')->where('id_pelapor', $pelaporId)->value('nama')]);
         return redirect()->route('dashboard.pelapor')->with('success', 'Email berhasil diverifikasi. Selamat datang!');
     }
 

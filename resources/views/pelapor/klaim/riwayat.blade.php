@@ -7,10 +7,6 @@
 @push('styles')
 <style>
 .pelapor-content-panel .claim-status-badge{display:inline-flex;align-items:center;justify-content:center;min-width:94px;max-width:100%;padding:6px 11px;border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:700;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:anywhere}
-.pelapor-content-panel .claim-status-badge.is-done{background:#eaf8ef;border-color:#b7e4c7;color:#166534}
-.pelapor-content-panel .claim-status-badge.is-rejected{background:#fff0f0;border-color:#f2c0c0;color:#991b1b}
-.pelapor-content-panel .claim-status-badge.is-pending{background:#fff7df;border-color:#f2d98d;color:#8a6200}
-.pelapor-content-panel .claim-status-badge.is-progress{background:#f2eafa;border-color:#ddc6ef;color:#63368b}
 
 /* FIX MOBILE RIWAYAT KLAIM PELAPOR */
 @media (max-width: 600px) {

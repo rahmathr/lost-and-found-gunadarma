@@ -526,7 +526,7 @@
                                 {{ $item->admin->nama ?? '-' }}
 
                                 <span class="actor-role">
-                                    Admin Kampus
+                                    Admin
                                 </span>
                             @elseif ($item->id_satpam)
                                 {{ $item->satpam->nama ?? '-' }}
@@ -545,7 +545,7 @@
 
                         <td>
                             <span class="reference">
-                                {{ $item->referensi_jenis ?? '-' }}
+                                {{ $item->referensi_tampilan ?? '—' }}
                             </span>
                         </td>
                     </tr>

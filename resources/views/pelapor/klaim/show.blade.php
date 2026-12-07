@@ -242,45 +242,19 @@
         @endif
 
         @if ($klaim->status === 'Perlu Bukti Tambahan')
-            <section class="panel form-panel">
-
-                <h3>Kirim Bukti Tambahan</h3>
-
-                <p>
-                    Unggah bukti yang diminta Admin.
-                    Format JPG, PNG, atau PDF, maksimal 5 MB.
+            <div class="alert alert-info">
+                <strong>Admin meminta bukti tambahan.</strong>
+                <p style="margin:8px 0 0;">
+                    Buka detail klaim melalui menu Laporan dan Klaim Saya
+                    untuk mengunggah bukti yang diminta Admin.
                 </p>
+            </div>
 
-                <form
-                    action="{{ route('pelapor.klaim.upload-bukti', $klaim->id_klaim) }}"
-                    method="POST"
-                    enctype="multipart/form-data"
-                >
-                    @csrf
-
-                    <label for="bukti_tambahan">File Bukti *</label>
-
-                    <input
-                        type="file"
-                        id="bukti_tambahan"
-                        name="bukti_tambahan"
-                        accept=".jpg,.jpeg,.png,.pdf"
-                        required
-                    >
-
-                    @error('bukti_tambahan')
-                        <div class="field-error">{{ $message }}</div>
-                    @enderror
-
-                    <div class="buttons" style="margin-top:15px;">
-                        <button type="submit" class="primary">
-                            Kirim Bukti Tambahan
-                        </button>
-                    </div>
-                </form>
-
-            </section>
-
+            <div class="buttons" style="margin:15px 0;">
+                <a href="{{ route('pelapor.laporan-kehilangan.index') }}" class="primary">
+                    Buka Laporan dan Klaim Saya
+                </a>
+            </div>
         @elseif ($klaim->bukti_tambahan)
             <p>
                 Bukti tambahan sudah dikirim dan menunggu pemeriksaan Admin.
@@ -355,6 +329,33 @@
 
                     @csrf
 
+                    <label for="id_laporan">Hubungkan dengan Laporan Kehilangan (Opsional)</label>
+                    <select name="id_laporan" id="id_laporan">
+                        <option value="">Tidak menghubungkan laporan kehilangan</option>
+                        @foreach($laporanTersedia as $laporanPilihan)
+                            <option
+                                value="{{ $laporanPilihan->id_laporan }}"
+                                @selected((string) old('id_laporan') === (string) $laporanPilihan->id_laporan)
+                            >
+                                {{ $laporanPilihan->nama_barang }} | {{ $laporanPilihan->tanggal_hilang?->format('d-m-Y') }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    @if($laporanTersedia->isEmpty())
+                        <small class="form-help">
+                            Tidak ada laporan kehilangan yang dapat dihubungkan untuk barang dari kampus ini. Kamu tetap dapat mengajukan klaim tanpa menghubungkan laporan.
+                        </small>
+                    @else
+                        <small class="form-help">
+                            Hanya laporan milik kamu dari kampus yang sama dan belum selesai atau ditolak yang ditampilkan.
+                        </small>
+                    @endif
+
+                    @error('id_laporan')
+                        <div class="field-error">{{ $message }}</div>
+                    @enderror
+
                     <label for="keterangan_privat">
                         Keterangan Privat *
                     </label>
@@ -390,7 +391,7 @@
                         </span>
 
                         <span>
-                            Keterangan ini hanya dilihat Admin Kampus
+                            Keterangan ini hanya dilihat Admin
                             untuk verifikasi dan tidak ditampilkan ke publik.
                         </span>
                     </div>

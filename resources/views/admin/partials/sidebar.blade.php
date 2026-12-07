@@ -3,11 +3,11 @@
         <img class="admin-brand-logo" src="{{ asset('images/gunadarma-logo.png') }}" alt="Logo Universitas Gunadarma">
         <div class="admin-brand-text">
             Lost &amp; Found Gundar
-            <small>Admin Kampus</small>
+            <small>Admin</small>
         </div>
     </div>
 
-    <nav class="admin-nav" aria-label="Navigasi Admin Kampus">
+    <nav class="admin-nav" aria-label="Navigasi Admin">
         <div class="nav-group">
             <div class="nav-group-title">Ringkasan</div>
             <a href="{{ route('dashboard.admin') }}" class="{{ request()->routeIs('dashboard.admin') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'dashboard']) Dashboard</a>
@@ -35,6 +35,10 @@
             <div class="nav-group-title">Riwayat dan Arsip</div>
             <a href="{{ route('admin.penyerahan.riwayat') }}" class="{{ request()->routeIs('admin.penyerahan.riwayat') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'history']) Riwayat Penyerahan</a>
             <a href="{{ route('admin.riwayat-pengelolaan.index') }}" class="{{ request()->routeIs('admin.riwayat-pengelolaan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'clipboard-list']) Riwayat Pengelolaan</a>
+        </div>
+        <div class='nav-group'>
+            <div class='nav-group-title'>Akun</div>
+            <a href='{{ route('admin.profil') }}' class='{{ request()->routeIs('admin.profil*') ? 'active' : '' }}'>@include('shared.sidebar-icon', ['name' => 'profile']) Profil Akun</a>
         </div>
     </nav>
 

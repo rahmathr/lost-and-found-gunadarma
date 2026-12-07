@@ -71,8 +71,8 @@
     }
 
     .satpam-form-shared .satpam-password-toggle svg {
-        width: 19px;
-        height: 19px;
+        width: 21px;
+        height: 21px;
         fill: none;
         stroke: currentColor;
         stroke-width: 1.8;

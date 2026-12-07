@@ -22,7 +22,7 @@ class SuperAdmin extends Model
     public function adminKampusDibuat(): HasMany
     {
         return $this->hasMany(
-            AdminKampus::class,
+            Admin::class,
             'id_super_admin_pembuat',
             'id_super_admin'
         );

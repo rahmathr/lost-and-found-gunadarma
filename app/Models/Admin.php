@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class AdminKampus extends Model
+class Admin extends Model
 {
-    protected $table = 'admin_kampus';
+    protected $table = 'admin';
 
     protected $primaryKey = 'id_admin';
 

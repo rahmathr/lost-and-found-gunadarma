@@ -449,7 +449,7 @@
                             </td>
 
                             <td>
-                                <span style="display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:600;background:{{ $item->status_aktif ? '#dcfce7' : '#fee2e2' }};color:{{ $item->status_aktif ? '#166534' : '#991b1b' }}">
+                                <span class="status {{ $item->status_aktif ? 'status-approved' : 'status-rejected' }}">
                                     {{ $item->status_aktif ? 'Aktif' : 'Nonaktif' }}
                                 </span>
                             </td>
@@ -469,7 +469,7 @@
                                     <form
                                         action="{{ route('admin.satpam.status', ['satpam' => $item->id_satpam]) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Yakin ingin {{ $item->status_aktif ? 'menonaktifkan' : 'mengaktifkan kembali' }} akun Satpam ini?')"
+                                        data-confirm="Yakin ingin {{ $item->status_aktif ? 'menonaktifkan' : 'mengaktifkan kembali' }} akun Satpam ini?"
                                     >
                                         @csrf
                                         @method('PATCH')

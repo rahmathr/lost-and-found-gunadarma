@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\RiwayatAktivitas;
+use App\Support\RiwayatReferensi;
 use Illuminate\Http\Request;
 
 class RiwayatPengelolaanController extends Controller
@@ -17,7 +18,7 @@ class RiwayatPengelolaanController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        $admin = AdminKampus::findOrFail($auth['id']);
+        $admin = Admin::findOrFail($auth['id']);
 
         $validated = $request->validate([
             'tanggal_mulai' => ['nullable', 'date'],
@@ -87,6 +88,8 @@ class RiwayatPengelolaanController extends Controller
             ->distinct()
             ->orderBy('tindakan')
             ->pluck('tindakan');
+
+        RiwayatReferensi::isiLabel($aktivitas->getCollection(), (int) $admin->id_kampus);
 
         return view(
             'admin.riwayat-pengelolaan.index',

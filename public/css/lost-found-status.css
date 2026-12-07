@@ -73,10 +73,10 @@
   background: #eaf1ff !important; border-color: #c8d8fb !important; color: #244b91 !important;
 }
 
-/* Badge dalam sel tabel diratakan di tengah dan tidak melampaui lebar sel. */
+/* Badge status berada di sisi kiri kolom tabel. */
 :is(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface, .dashboard-page, .satpam-dashboard, .public-detail) td:has(> :is(.status, .badge, .claim-status, .claim-status-badge, .claim-current-status, .kampus-detail-status)),
 :is(.admin-content, .sa-content, .satpam-content, .pelapor-page-surface, .dashboard-page, .satpam-dashboard, .public-detail) td:has(> * :is(.status, .badge, .claim-status, .claim-status-badge, .claim-current-status, .kampus-detail-status)) {
-  text-align: center !important;
+  text-align: left !important;
   vertical-align: middle !important;
 }
 

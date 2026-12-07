@@ -20,7 +20,7 @@ class Kampus extends Model
 
     public function adminKampus(): HasMany
     {
-        return $this->hasMany(AdminKampus::class, 'id_kampus', 'id_kampus');
+        return $this->hasMany(Admin::class, 'id_kampus', 'id_kampus');
     }
 
     public function satpam(): HasMany

@@ -186,8 +186,8 @@
         }
 
         .satpam-content .satpam-action-primary:hover {
-            background: #62408b !important;
-            border-color: #62408b !important;
+            background: #6b5a7d !important;
+            border-color: #6b5a7d !important;
             color: #fff !important;
         }
 
@@ -245,7 +245,7 @@
             border: 0 !important;
             border-radius: 5px !important;
             background: transparent !important;
-            color: #62408b !important;
+            color: #6b5a7d !important;
         }
 
         @media (max-width: 760px) {
@@ -463,7 +463,7 @@
         .satpam-content .satpam-form-page button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border-radius:6px;font-size:14px!important;font-weight:600;text-decoration:none}
         .satpam-content .primary,.satpam-content button[type=submit],
         .satpam-content .satpam-form-page button{background:#4b2d73!important;border-color:#4b2d73!important;color:#fff!important}
-        .satpam-content .primary:hover,.satpam-content button[type=submit]:hover{background:#62408b!important}
+        .satpam-content .primary:hover,.satpam-content button[type=submit]:hover{background:#6b5a7d!important}
         .satpam-content .satpam-form-page,.satpam-content .satpam-detail-page{max-width:900px!important;padding:24px!important;background:#fff!important}
         .satpam-content .satpam-form-page h1,.satpam-content .satpam-detail-page h1{margin:0 0 16px}
         .satpam-content .satpam-form-page label{display:block;margin:0 0 7px}
@@ -635,12 +635,12 @@ button.lf-password-toggle:focus-visible {
  width:34px!important;min-width:34px!important;max-width:34px!important;
  height:32px!important;min-height:32px!important;max-height:32px!important;
  margin:0!important;padding:0!important;border:0!important;border-radius:5px!important;
- background:transparent!important;box-shadow:none!important;color:#62408b!important;
+ background:transparent!important;box-shadow:none!important;color:#6b5a7d!important;
  text-align:center!important;line-height:1!important;cursor:pointer!important;
 }
 button.lf-password-toggle:hover{background:#f1ebf7!important}
 button.lf-password-toggle:focus-visible{outline:2px solid #7040a5!important;outline-offset:1px!important}
-button.lf-password-toggle svg{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;stroke:currentColor!important;pointer-events:none!important}
+button.lf-password-toggle svg{display:block!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;stroke:currentColor!important;pointer-events:none!important}
 
 
 /* FIX FINAL MOBILE OFFCANVAS SATPAM */
@@ -741,7 +741,15 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
                 <div class="nav-group-title">Riwayat dan Arsip</div>
                 <a href="{{ route('satpam.riwayat-penerimaan.index') }}" class="{{ request()->routeIs('satpam.riwayat-penerimaan.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'history']) Riwayat Penerimaan</a>
             </div>
-            <form class="sidebar-logout" action="{{ route('logout') }}" method="POST">@csrf<button type="submit">@include('shared.sidebar-icon', ['name' => 'log-out']) Keluar</button></form>
+            <div class="nav-group">
+                <div class="nav-group-title">Akun</div>
+                <a href="{{ route('satpam.profil') }}"
+                   class="{{ request()->routeIs('satpam.profil*') ? 'active' : '' }}">
+                    @include('shared.sidebar-icon', ['name' => 'profile'])
+                    Profil Akun
+                </a>
+            </div>
+            <form action="{{ route('logout') }}" method="POST" class="sidebar-logout">@csrf<button type="submit">@include('shared.sidebar-icon', ['name' => 'log-out']) Keluar</button></form>
         </nav>
     </aside>
     <div class="satpam-sidebar-overlay" id="satpamSidebarOverlay" aria-hidden="true"></div>
@@ -752,7 +760,7 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
         aria-expanded="false" aria-label="Buka menu navigasi">
         <span></span><span></span><span></span>
     </button>
-    <h1>@yield('heading')</h1><div class="satpam-user">{{ $satpam->nama ?? auth()->user()->name ?? 'Satpam' }} · {{ $satpam->kampus->nama_kampus ?? 'Kampus' }}</div></header>
+    <h1>@yield('heading')</h1><div class="satpam-user">{{ session('auth.nama', 'Satpam') }} | Satpam @if(session('auth.nama_kampus')) | {{ session('auth.nama_kampus') }} @endif</div></header>
         <div class="satpam-content">@yield('content')</div>
     </main>
 </div>
@@ -810,8 +818,8 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 <script id="lf-password-toggle-script">
 (function(){
  function icon(show){return show
- ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path d="m3 3 18 18"></path></svg>'
- : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';}
+ ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A11.4 11.4 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.2 4.1"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"></path></svg>'
+ : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"></circle></svg>';}
  function init(){
   document.querySelectorAll('input[type="password"]:not([data-lf-toggle-ready])').forEach(function(input){
    var parent=input.parentElement;if(!parent)return;
@@ -830,5 +838,7 @@ button.lf-password-toggle svg{display:block!important;width:19px!important;heigh
 })();
 </script>
 
+
+@include('shared.confirmation-modal')
 </body>
 </html>

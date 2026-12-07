@@ -7,6 +7,18 @@
 @section('content')
 <div class="pelapor-content-panel pelapor-klaim-detail">
 
+    @if (session('success'))
+        <div class="success" role="alert" style="margin-bottom:16px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger" role="alert" style="margin-bottom:16px;">
+            {{ session('error') }}
+        </div>
+    @endif
+
 <div class="page-heading">
 
         <a href="{{ route('dashboard.pelapor') }}" class="secondary">Kembali ke Dashboard</a>
@@ -16,6 +28,7 @@
         $statusKlaim = $item->penyerahan ? 'Diserahkan' : $item->status;
         $statusClass = match ($statusKlaim) {
             'Menunggu Verifikasi' => 'status-pending',
+            'Perlu Bukti Tambahan' => 'status-other',
             'Disetujui', 'Diserahkan' => 'status-approved',
             'Ditolak' => 'status-rejected',
             default => 'status-other',
@@ -95,6 +108,50 @@
         </table>
     </div>
 
+    @if ($item->status === 'Perlu Bukti Tambahan' && !$item->penyerahan)
+        <h2 class="section-title">Kirim Bukti Tambahan</h2>
+        <div class="alert alert-info" style="margin-bottom:14px;">
+            Admin meminta bukti tambahan untuk memverifikasi klaim ini.
+            Silakan unggah bukti yang diminta agar pemeriksaan dapat dilanjutkan.
+        </div>
+
+        <form
+            action="{{ route('pelapor.klaim.upload-bukti', $item->id_klaim) }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="table-wrapper"
+            style="padding:18px;"
+        >
+            @csrf
+            <input type="hidden" name="dari_detail" value="1">
+
+            <div style="margin-bottom:14px;">
+                <label for="bukti_tambahan" style="display:block;margin-bottom:8px;font-weight:600;">
+                    Pilih File Bukti Tambahan
+                </label>
+                <input
+                    type="file"
+                    id="bukti_tambahan"
+                    name="bukti_tambahan"
+                    accept=".jpg,.jpeg,.png,.pdf"
+                    required
+                    style="width:100%;"
+                >
+                <small style="display:block;margin-top:8px;color:#6b7280;">
+                    Format JPG, JPEG, PNG, atau PDF. Ukuran maksimal 5 MB.
+                </small>
+                @error('bukti_tambahan')
+                    <small style="display:block;color:#b91c1c;margin-top:6px;">
+                        {{ $message }}
+                    </small>
+                @enderror
+            </div>
+
+            <button type="submit" class="primary">
+                Kirim Bukti Tambahan
+            </button>
+        </form>
+    @endif
     @if ($item->penyerahan)
         <h2 class="section-title">Informasi Penyerahan Barang</h2>
         <div class="table-wrapper">

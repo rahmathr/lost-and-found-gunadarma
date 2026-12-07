@@ -695,7 +695,7 @@
                     <div class="panel-body">
                         @if (in_array($barangTemuan->status, ['Diterima Satpam', 'Diterima Admin'], true))
                             <p>
-                                Barang baru diterima dan menunggu pemeriksaan Admin Kampus.
+                                Barang baru diterima dan menunggu pemeriksaan Admin.
                             </p>
 
                             <form
@@ -727,7 +727,7 @@
                                 <form
                                     action="{{ route('admin.validasi-barang.tolak', $barangTemuan->id_barang) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Yakin ingin menolak barang ini?')">
+                                    data-confirm="Yakin ingin menolak barang ini?">
                                     @csrf
 
                                     <button type="submit" class="danger">
@@ -745,7 +745,7 @@
                                 <form
                                     action="{{ route('admin.validasi-barang.publikasikan', $barangTemuan->id_barang) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Publikasikan barang ini?')">
+                                    data-confirm="Publikasikan barang ini?">
                                     @csrf
 
                                     <button type="submit" class="primary">
@@ -756,7 +756,7 @@
                                 <form
                                     action="{{ route('admin.validasi-barang.tolak', $barangTemuan->id_barang) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Yakin ingin menolak barang ini?')">
+                                    data-confirm="Yakin ingin menolak barang ini?">
                                     @csrf
 
                                     <button type="submit" class="danger">

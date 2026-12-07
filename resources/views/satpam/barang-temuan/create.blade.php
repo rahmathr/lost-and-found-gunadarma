@@ -711,7 +711,7 @@
 
                     <div class="note">
                         Barang fisik disimpan sementara di pos keamanan
-                        sampai diproses Admin Kampus. Tanggal yang ditampilkan
+                        sampai diproses Admin. Tanggal yang ditampilkan
                         merupakan tanggal ditemukan, bukan jam penerimaan.
                     </div>
                 </div>
@@ -768,7 +768,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (files.length > 4) {
             fotoInput.value = '';
             showPlaceholder('Belum ada foto yang dipilih.');
-            alert('Maksimal 4 foto yang dapat dipilih.');
+            window.LFModal.alert('Maksimal 4 foto yang dapat dipilih.');
             return;
         }
 
@@ -788,9 +788,9 @@ document.addEventListener('DOMContentLoaded', function () {
             showPlaceholder('Belum ada foto yang dipilih.');
 
             if (!allowedTypes.includes(invalidFile.type)) {
-                alert('Format foto harus JPG, PNG, atau WebP.');
+                window.LFModal.alert('Format foto harus JPG, PNG, atau WebP.');
             } else {
-                alert('Ukuran setiap foto maksimal 5 MB.');
+                window.LFModal.alert('Ukuran setiap foto maksimal 5 MB.');
             }
 
             return;

@@ -466,7 +466,7 @@
         </span>
 
         <span class="user-info">
-            Admin Kampus –
+            Admin –
             {{ $admin->kampus->nama_kampus ?? 'Kampus' }}
             | {{ $admin->nama }}
         </span>
@@ -568,7 +568,7 @@
                     <form
                         action="{{ route('admin.antrean-barang.tolak', $barangTemuan->id_barang) }}"
                         method="POST"
-                        onsubmit="return confirm('Yakin ingin menolak barang ini?')"
+                        data-confirm="Yakin ingin menolak barang ini?"
                         style="margin-top:10px;">
 
                         @csrf

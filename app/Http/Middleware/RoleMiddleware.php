@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\Satpam;
 
 class RoleMiddleware
@@ -26,7 +26,7 @@ class RoleMiddleware
         }
 
         if ($auth['role'] === 'admin_kampus') {
-            $akunAktif = AdminKampus::where('id_admin', $auth['id'])
+            $akunAktif = Admin::where('id_admin', $auth['id'])
                 ->where('status_aktif', true)
                 ->exists();
         } elseif ($auth['role'] === 'satpam') {

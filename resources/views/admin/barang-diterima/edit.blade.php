@@ -405,11 +405,17 @@
         }
     }
 
+/* RATA KANAN GALERI FOTO EDIT BARANG */
+@media (min-width: 801px) {
+    .admin-kampus-admin-barang-diterima-edit-blade-php .edit-panel form > .existing-photos {
+        justify-content: flex-start !important;
+    }
+}
 /* LAYOUT EDIT ADMIN: FORM KIRI, GALERI FOTO KANAN */
 .admin-kampus-admin-barang-diterima-edit-blade-php .edit-panel form {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr) !important;
-    column-gap: 24px !important;
+    grid-template-columns: minmax(0, 1fr) 340px !important;
+    column-gap: 12px !important;
     align-items: start !important;
 }
 
@@ -433,22 +439,22 @@
 
 .admin-kampus-admin-barang-diterima-edit-blade-php .existing-photo-item {
     display: flex !important;
-    flex: 0 0 276px !important;
+    flex: 0 0 340px !important;
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 7px !important;
-    width: 276px !important;
-    min-width: 276px !important;
-    max-width: 276px !important;
+    width: 340px !important;
+    min-width: 340px !important;
+    max-width: 340px !important;
     padding: 7px !important;
     box-sizing: border-box !important;
 }
 
 .admin-kampus-admin-barang-diterima-edit-blade-php .existing-photo-image {
     display: block !important;
-    width: 260px !important;
-    max-width: 260px !important;
-    height: 195px !important;
+    width: 324px !important;
+    max-width: 324px !important;
+    height: 243px !important;
     object-fit: contain !important;
     background: #f8f6fa !important;
 }
@@ -458,16 +464,16 @@
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 7px !important;
-    width: 260px !important;
-    min-width: 260px !important;
+    width: 324px !important;
+    min-width: 324px !important;
 }
 
 .admin-kampus-admin-barang-diterima-edit-blade-php .photo-actions .photo-action {
     display: flex !important;
     flex: 0 0 auto !important;
-    width: 260px !important;
-    max-width: 260px !important;
-    min-width: 260px !important;
+    width: 324px !important;
+    max-width: 324px !important;
+    min-width: 324px !important;
     min-height: 38px !important;
     height: auto !important;
     box-sizing: border-box !important;

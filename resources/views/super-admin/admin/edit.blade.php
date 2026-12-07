@@ -1,7 +1,7 @@
 @extends('super-admin.layouts.app')
 
-@section('title', 'Edit Admin Kampus')
-@section('heading', 'Edit Admin Kampus')
+@section('title', 'Edit Admin')
+@section('heading', 'Edit Admin')
 
 
 @push('styles')
@@ -29,7 +29,7 @@
 
 @section('content')
 <div class="sa-card">
-    <p class="sa-description">Perbarui informasi akun Admin Kampus. Kosongkan password jika tidak ingin menggantinya.</p>
+    <p class="sa-description">Perbarui informasi akun Admin. Kosongkan password jika tidak ingin menggantinya.</p>
 
     @if ($errors->any())
         <div class="sa-alert sa-alert-error">
@@ -45,7 +45,7 @@
     <form action="{{ route('super-admin.admin-kampus.update', ['adminKampus' => $adminKampus->id_admin]) }}" method="POST">
         @csrf
         @method('PUT')
-        @include('super-admin.admin-kampus._form')
+        @include('super-admin.admin._form')
     </form>
 </div>
 @endsection

@@ -811,7 +811,7 @@
 
 <main class="content">
 
-    <div class="home-section-heading"><div><h2 class="section-title">Barang Ditemukan Terbaru</h2><p>Informasi barang yang sudah diperiksa dan dipublikasikan oleh Admin Kampus.</p></div><a href="{{ route('public.barang.index') }}" class="home-view-all">Lihat Semua Barang</a></div>
+    <div class="home-section-heading"><div><h2 class="section-title">Barang Ditemukan Terbaru</h2><p>Informasi barang yang sudah diperiksa dan dipublikasikan oleh Admin.</p></div><a href="{{ route('public.barang.index') }}" class="home-view-all">Lihat Semua Barang</a></div>
 
     <div class="barang-grid">
 
@@ -819,13 +819,18 @@
 
             <article class="barang-card">
 
-                <div class="barang-image">
-                    @if($item->foto->isNotEmpty())
-                        <img src="{{ app(\App\Services\FileStorageService::class)->url($item->foto->first()->path_foto) }}" alt="Foto {{ $item->nama_publik }}" style="width:100%;height:100%;object-fit:cover;">
+                <a
+                    href="{{ route('public.barang.show', $item->id_barang) }}"
+                    class="barang-image"
+                    style="display:block;color:inherit;text-decoration:none;cursor:pointer;"
+                    aria-label="Lihat detail $($item->nama_publik)"
+                >
+@if($item->foto->isNotEmpty())
+                        <img src="{{ app(\App\Services\FileStorageService::class)->url(($item->foto->firstWhere('is_utama', true) ?? $item->foto->first())->path_foto) }}" alt="Foto {{ $item->nama_publik }}" style="width:100%;height:100%;object-fit:cover;">
                     @else
                         <span>Foto belum tersedia</span>
                     @endif
-                </div>
+                </a>
 
                 <h3 class="barang-name">
                     {{ $item->nama_publik }}

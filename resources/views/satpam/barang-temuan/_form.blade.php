@@ -261,7 +261,7 @@
                         type="submit"
                         form="hapus-foto-barang-{{ $fotoLama->id_foto }}"
                         class="satpam-action satpam-action-danger" style="background:#b42318!important;border:1px solid #b42318!important;color:#fff!important;"
-                        onclick="return confirm('Hapus foto ini saja? Data barang tidak akan dihapus.')"
+                        data-confirm="Hapus foto ini saja? Data barang tidak akan dihapus."
                     >
                         Hapus Foto
                     </button>

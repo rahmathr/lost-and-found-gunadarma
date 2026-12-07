@@ -1,3 +1,5 @@
+<div class="lf-edit-grid">
+    <div class="lf-edit-fields">
 <div class="form-group">
     <label for="id_kampus">Kampus tempat kehilangan *</label>
 
@@ -92,11 +94,30 @@
 </div>
 
 <div class="form-group">
-    <label for="foto">Foto Barang (opsional, maksimal 4 foto)</label>
+    <label for="foto">Foto Referensi Barang (Opsional)</label>
     <input type="file" name="foto[]" id="foto" accept="image/jpeg,image/png,image/webp" multiple>
-    <small>Format JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB per foto.</small>
+    <small>Unggah foto barang sebelum hilang jika tersedia. Foto digunakan sebagai referensi untuk membantu proses pencarian dan identifikasi barang. Maksimal 4 foto, format JPG, JPEG, atau WEBP, maksimal 5 MB per foto.</small>
     @error('foto') <div class="field-error">{{ $message }}</div> @enderror
     @error('foto.*') <div class="field-error">{{ $message }}</div> @enderror
+
+</div>
+    <div class="form-actions">
+
+    <button type="submit" class="button button-primary">
+        {{ isset($laporan) ? 'Perbarui' : 'Simpan Laporan' }}
+    </button>
+
+    <a
+        href="{{ route('pelapor.laporan-kehilangan.index') }}"
+        class="button button-secondary"
+    >
+        Batal
+    </a>
+
+</div>
+
+</div>
+    <div class="lf-edit-photos">
 
     @if(isset($laporan) && $laporan->foto->isNotEmpty())
         <div class="lf-photo-list">
@@ -119,7 +140,7 @@
                             type="submit"
                             form="hapus-foto-laporan-{{ $fotoLaporan->id_foto_laporan }}"
                             class="btn-delete lf-photo-delete"
-                            onclick="return confirm('Hapus foto ini saja? Laporan tidak akan dihapus.')"
+                            data-confirm="Hapus foto ini saja? Laporan tidak akan dihapus."
                         >
                             Hapus Foto
                         </button>
@@ -131,19 +152,7 @@
         <small>Foto yang sudah ada tetap tersimpan. Unggah foto tambahan jika diperlukan.</small>
     @endif
 
-</div>
 
-<div class="form-actions">
 
-    <button type="submit" class="button button-primary">
-        {{ isset($laporan) ? 'Perbarui' : 'Simpan Laporan' }}
-    </button>
-
-    <a
-        href="{{ route('pelapor.laporan-kehilangan.index') }}"
-        class="button button-secondary"
-    >
-        Batal
-    </a>
-
+    </div>
 </div>

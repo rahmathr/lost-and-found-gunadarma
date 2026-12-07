@@ -456,7 +456,7 @@
         <form
             action="{{ route('admin.penyerahan.store', $klaim->id_klaim) }}"
             method="POST"
-            onsubmit="return confirm('Pastikan barang sudah benar-benar diserahkan kepada Pelapor. Lanjutkan?')"
+            data-confirm="Pastikan barang sudah benar-benar diserahkan kepada Pelapor. Lanjutkan?"
         >
             @csrf
 

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\BarangDitemukan;
 use App\Models\Klaim;
 use App\Models\RiwayatAktivitas;
@@ -25,7 +25,7 @@ class ManajemenKlaimController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        return AdminKampus::findOrFail($auth['id']);
+        return Admin::findOrFail($auth['id']);
     }
 
     private function cariKlaim(Request $request, $id)
@@ -47,7 +47,7 @@ class ManajemenKlaimController extends Controller
     /**
      * Mengunci barang terlebih dahulu, kemudian klaim.
      */
-    private function kunciBarangDanKlaim(AdminKampus $admin, $id): array
+    private function kunciBarangDanKlaim(Admin $admin, $id): array
     {
         $klaimAwal = Klaim::where('id_klaim', $id)
             ->firstOrFail();

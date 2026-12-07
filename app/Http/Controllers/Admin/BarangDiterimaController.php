@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\BarangDitemukan;
 use App\Services\FileStorageService;
 use Illuminate\Http\Request;
@@ -55,12 +55,12 @@ class BarangDiterimaController extends Controller
     }
 
     /**
-     * Memastikan admin kampus sudah login.
+     * Memastikan Admin sudah login.
      *
      * @param Request $request
-     * @return AdminKampus
+     * @return Admin
      */
-    private function adminLogin(Request $request): AdminKampus
+    private function adminLogin(Request $request): Admin
     {
         $auth = $request->session()->get('auth');
 
@@ -68,7 +68,7 @@ class BarangDiterimaController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        return AdminKampus::findOrFail($auth['id']);
+        return Admin::findOrFail($auth['id']);
     }
 
     /**
@@ -85,7 +85,6 @@ class BarangDiterimaController extends Controller
         return BarangDitemukan::where('id_barang', $id)
             ->where('id_kampus', $admin->id_kampus)
             ->where('sumber_penerimaan', 'Langsung')
-            ->where('id_admin_penerima', $admin->id_admin)
             ->firstOrFail();
     }
 
@@ -95,6 +94,21 @@ class BarangDiterimaController extends Controller
      * @param Request $request
      * @return \Illuminate\View\View
      */
+
+    /**
+     * Memastikan barang penerimaan langsung hanya dapat diubah oleh Admin pembuatnya.
+     * Admin lain dalam kampus yang sama tetap dapat melihat barang melalui daftar.
+     */
+    private function cariBarangMilikAdmin(Request $request, $id): BarangDitemukan
+    {
+        $admin = $this->adminLogin($request);
+
+        return BarangDitemukan::where('id_barang', $id)
+            ->where('id_kampus', $admin->id_kampus)
+            ->where('sumber_penerimaan', 'Langsung')
+            ->where('id_admin_penerima', $admin->id_admin)
+            ->firstOrFail();
+    }
     public function index(Request $request)
     {
         $admin = $this->adminLogin($request);
@@ -102,7 +116,6 @@ class BarangDiterimaController extends Controller
         $barangTemuan = BarangDitemukan::with(['adminPenerima', 'foto'])
             ->where('id_kampus', $admin->id_kampus)
             ->where('sumber_penerimaan', 'Langsung')
-            ->where('id_admin_penerima', $admin->id_admin)
             ->orderBy('id_barang', 'asc')
             ->paginate(10)
             ->withQueryString();
@@ -216,7 +229,7 @@ class BarangDiterimaController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        $barangTemuan = $this->cariBarang($request, $id);
+        $barangTemuan = $this->cariBarangMilikAdmin($request, $id);
 
         return view('admin.barang-diterima.edit', compact('barangTemuan'));
     }
@@ -230,7 +243,7 @@ class BarangDiterimaController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $barangTemuan = $this->cariBarang($request, $id);
+        $barangTemuan = $this->cariBarangMilikAdmin($request, $id);
 
         $kategoriDiizinkan = config('kategori_barang', []);
 
@@ -319,7 +332,7 @@ class BarangDiterimaController extends Controller
      */
     public function hapusFoto(Request $request, $id, $foto)
     {
-        $barang = $this->cariBarang($request, $id);
+        $barang = $this->cariBarangMilikAdmin($request, $id);
 
         $gambar = $barang->foto()
             ->where('id_foto', $foto)
@@ -357,7 +370,7 @@ class BarangDiterimaController extends Controller
      */
     public function fotoUtama(Request $request, $id, $foto)
     {
-        $barang = $this->cariBarang($request, $id);
+        $barang = $this->cariBarangMilikAdmin($request, $id);
 
         $barang->foto()
             ->where('id_foto', $foto)
@@ -381,7 +394,7 @@ class BarangDiterimaController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        $barangTemuan = $this->cariBarang($request, $id);
+        $barangTemuan = $this->cariBarangMilikAdmin($request, $id);
 
         $pathsFoto = $barangTemuan->foto()
             ->pluck('path_foto')

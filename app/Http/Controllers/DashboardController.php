@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AdminKampus;
+use App\Models\Admin;
 use App\Models\BarangDitemukan;
 use App\Models\Kampus;
 use App\Models\Klaim;
@@ -19,7 +19,7 @@ class DashboardController extends Controller
 
         // Statistik keseluruhan sistem.
         $totalKampus = Kampus::count();
-        $totalAdmin = AdminKampus::count();
+        $totalAdmin = Admin::count();
         $totalBarangDitemukan = BarangDitemukan::count();
 
         $totalKlaimDisetujui = Klaim::where(
@@ -116,7 +116,7 @@ class DashboardController extends Controller
             abort(403, 'Akses tidak diizinkan.');
         }
 
-        $admin = AdminKampus::with('kampus')
+        $admin = Admin::with('kampus')
             ->findOrFail($auth['id']);
 
         $idKampus = $admin->id_kampus;
@@ -148,7 +148,12 @@ class DashboardController extends Controller
             ])
             ->count();
 
-        $antreanTerbaru = BarangDitemukan::with([
+        $laporanTerbaru = LaporanKehilangan::with('pelapor')
+        ->where('id_kampus', $idKampus)
+        ->orderByDesc('id_laporan')
+        ->limit(5)
+        ->get();
+    $antreanTerbaru = BarangDitemukan::with([
             'satpam',
             'adminPenerima',
         ])
@@ -180,7 +185,7 @@ class DashboardController extends Controller
             'barangDalamAntrean',
             'barangSiapDipublikasikan',
             'klaimMenunggu',
-            'laporanAktif',
+            'laporanAktif',        'laporanTerbaru',
             'antreanTerbaru',
             'klaimPerluTindakan'
         ));

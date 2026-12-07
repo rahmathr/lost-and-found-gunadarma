@@ -4,6 +4,7 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Models\RiwayatAktivitas;
+use App\Support\RiwayatReferensi;
 use Illuminate\Http\Request;
 
 class RiwayatAktivitasController extends Controller
@@ -55,6 +56,7 @@ class RiwayatAktivitasController extends Controller
             ->distinct()
             ->orderBy('tindakan')
             ->pluck('tindakan');
+        RiwayatReferensi::isiLabel($aktivitas->getCollection());
 
         return view(
             'super-admin.riwayat-aktivitas.index',

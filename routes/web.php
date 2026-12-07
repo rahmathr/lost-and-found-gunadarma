@@ -7,7 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublicController;
 
 use App\Http\Controllers\SuperAdmin\KampusController;
-use App\Http\Controllers\SuperAdmin\AdminKampusController;
+use App\Http\Controllers\SuperAdmin\AdminController;
 use App\Http\Controllers\SuperAdmin\RiwayatAktivitasController;
 
 use App\Http\Controllers\Admin\SatpamController;
@@ -118,10 +118,10 @@ Route::middleware(['role:super_admin'])
         Route::resource('kampus', KampusController::class)
             ->except(['show']);
 
-        Route::patch('admin-kampus/{adminKampus}/status', [AdminKampusController::class, 'ubahStatus'])
+        Route::patch('admin-kampus/{adminKampus}/status', [AdminController::class, 'ubahStatus'])
             ->name('admin-kampus.status');
 
-        Route::resource('admin-kampus', AdminKampusController::class)
+        Route::resource('admin-kampus', AdminController::class)
             ->parameters([
                 'admin-kampus' => 'adminKampus',
             ])
@@ -132,12 +132,22 @@ Route::middleware(['role:super_admin'])
             [RiwayatAktivitasController::class, 'index']
         )->name('riwayat-aktivitas.index');
 
+        Route::get('profil', [\App\Http\Controllers\ProfilController::class, 'show'])
+            ->name('profil');
+        Route::put('profil/kata-sandi', [\App\Http\Controllers\ProfilController::class, 'updatePassword'])
+            ->middleware('throttle:5,1')
+            ->name('profil.password');
+        Route::put('profil/identitas',
+            [\App\Http\Controllers\ProfilController::class, 'updateIdentitasSuperAdmin'])
+            ->middleware('throttle:5,1')
+            ->name('profil.identitas');
+
     });
 
 
 /*
 |--------------------------------------------------------------------------
-| Admin Kampus
+| Admin
 |--------------------------------------------------------------------------
 */
 
@@ -215,6 +225,11 @@ Route::middleware(['role:admin_kampus'])
             [LaporanAdminController::class, 'lihatFoto']
         )->name('laporan-kehilangan.foto');
 
+        Route::post(
+            'laporan-kehilangan/{id}/pesan',
+            [LaporanAdminController::class, 'kirimPesan']
+        )->name('laporan-kehilangan.pesan');
+
         Route::put(
             'laporan-kehilangan/{id}',
             [LaporanAdminController::class, 'update']
@@ -278,6 +293,12 @@ Route::middleware(['role:admin_kampus'])
             [RiwayatPengelolaanController::class, 'index']
         )->name('riwayat-pengelolaan.index');
 
+        Route::get('profil', [\App\Http\Controllers\ProfilController::class, 'show'])
+            ->name('profil');
+        Route::put('profil/kata-sandi', [\App\Http\Controllers\ProfilController::class, 'updatePassword'])
+            ->middleware('throttle:5,1')
+            ->name('profil.password');
+
     });
 
 
@@ -300,6 +321,16 @@ Route::middleware(['role:pelapor'])
                 'laporan-kehilangan' => 'laporan',
             ])
             ->except(['show']);
+
+        Route::get(
+            'laporan-kehilangan/{id}/percakapan',
+            [LaporanKehilanganController::class, 'percakapan']
+        )->name('laporan-kehilangan.percakapan');
+
+        Route::post(
+            'laporan-kehilangan/{id}/percakapan',
+            [LaporanKehilanganController::class, 'kirimBalasan']
+        )->name('laporan-kehilangan.balasan');
 
         Route::get(
             'laporan-kehilangan/{id}/foto/{foto}',
@@ -341,6 +372,14 @@ Route::middleware(['role:pelapor'])
             [KlaimController::class, 'detailRiwayat']
         )->whereNumber('id')->name('klaim.detail');
 
+        Route::get('profil', [\App\Http\Controllers\ProfilController::class, 'show'])
+            ->name('profil');
+        Route::put('profil/nama', [\App\Http\Controllers\ProfilController::class, 'updateNama'])
+            ->name('profil.nama');
+        Route::put('profil/kata-sandi', [\App\Http\Controllers\ProfilController::class, 'updatePassword'])
+            ->middleware('throttle:5,1')
+            ->name('profil.password');
+
     });
 
 
@@ -373,5 +412,11 @@ Route::middleware(['role:satpam'])
             'riwayat-penerimaan/{id}',
             [RiwayatPenerimaanController::class, 'show']
         )->name('riwayat-penerimaan.show');
+
+        Route::get('profil', [\App\Http\Controllers\ProfilController::class, 'show'])
+            ->name('profil');
+        Route::put('profil/kata-sandi', [\App\Http\Controllers\ProfilController::class, 'updatePassword'])
+            ->middleware('throttle:5,1')
+            ->name('profil.password');
 
     });

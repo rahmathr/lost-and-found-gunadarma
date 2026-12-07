@@ -87,6 +87,16 @@ class CatatAktivitas
         $referensiJenis = count($routeParts) >= 2
             ? Str::limit($routeParts[count($routeParts) - 2], 50, '')
             : null;
+        $referensiKhusus = $request->attributes->get('catat_aktivitas_referensi');
+        if (
+            is_array($referensiKhusus)
+            && in_array($referensiKhusus['jenis'] ?? null, ['satpam', 'admin_kampus'], true)
+            && is_numeric($referensiKhusus['id'] ?? null)
+            && (int) $referensiKhusus['id'] > 0
+        ) {
+            $referensiJenis = $referensiKhusus['jenis'];
+            $referensiId = (int) $referensiKhusus['id'];
+        }
 
         // Login dicatat dengan istilah yang lebih jelas.
         if ($routeName === 'login.process' && $request->isMethod('POST')) {
@@ -94,7 +104,7 @@ class CatatAktivitas
             $referensiJenis = 'login';
         }
 
-        // Pencatatan khusus perubahan status Admin Kampus.
+        // Pencatatan khusus perubahan status Admin.
         if ($routeName === 'super-admin.admin-kampus.status') {
             $target = $route?->parameter('adminKampus');
 
@@ -103,8 +113,8 @@ class CatatAktivitas
                 $referensiJenis = 'admin_kampus';
 
                 $tindakan = (bool) $target->status_aktif
-                    ? 'Mengaktifkan Kembali Akun Admin Kampus'
-                    : 'Menonaktifkan Akun Admin Kampus';
+                    ? 'Mengaktifkan Kembali Akun Admin'
+                    : 'Menonaktifkan Akun Admin';
             }
         }
 
