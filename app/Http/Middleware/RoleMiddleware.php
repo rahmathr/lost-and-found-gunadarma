@@ -6,7 +6,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Models\Admin;
-use App\Models\Satpam;
 
 class RoleMiddleware
 {
@@ -27,10 +26,6 @@ class RoleMiddleware
 
         if ($auth['role'] === 'admin_kampus') {
             $akunAktif = Admin::where('id_admin', $auth['id'])
-                ->where('status_aktif', true)
-                ->exists();
-        } elseif ($auth['role'] === 'satpam') {
-            $akunAktif = Satpam::where('id_satpam', $auth['id'])
                 ->where('status_aktif', true)
                 ->exists();
         } else {

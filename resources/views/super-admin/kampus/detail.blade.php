@@ -52,7 +52,6 @@
         <div class="kampus-detail-stat"><strong>{{ $statistik['klaim_menunggu'] }}</strong><span>Klaim Menunggu Verifikasi</span></div>
         <div class="kampus-detail-stat"><strong>{{ $statistik['klaim_disetujui'] }}</strong><span>Klaim Disetujui</span></div>
         <div class="kampus-detail-stat"><strong>{{ $dataKampus->adminKampus->count() }}</strong><span>Akun Admin</span></div>
-        <div class="kampus-detail-stat"><strong>{{ $dataKampus->satpam->count() }}</strong><span>Petugas Satpam</span></div>
     </div>
 
     <div class="kampus-detail-grid">
@@ -74,23 +73,6 @@
             </div>
         </section>
 
-        <section class="kampus-detail-panel">
-            <h2>Petugas Satpam</h2>
-            <div class="kampus-detail-panel-body">
-                @if ($dataKampus->satpam->isNotEmpty())
-                    <div class="kampus-detail-list">
-                        @foreach ($dataKampus->satpam as $satpam)
-                            <div class="kampus-detail-person">
-                                <strong>{{ $satpam->nama }}</strong>
-                                <span>{{ $satpam->email }}</span>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="kampus-detail-empty">Belum ada petugas Satpam.</div>
-                @endif
-            </div>
-        </section>
     </div>
 
     <section class="kampus-detail-panel">

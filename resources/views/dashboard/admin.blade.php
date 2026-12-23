@@ -600,15 +600,12 @@
 
                                 @php
                                     $statusClass = match ($barang->status) {
-                                        'Diterima Satpam' => 'waiting',
                                         'Dalam Pemeriksaan' => 'checking',
                                         'Siap Dipublikasikan' => 'ready',
                                         default => '',
                                     };
 
-                                    $sumber = $barang->sumber_penerimaan === 'Satpam'
-                                        ? 'Satpam'
-                                        : 'Langsung';
+                                    $sumber = 'Langsung';
                                 @endphp
 
                                 <tr>

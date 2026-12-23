@@ -464,12 +464,12 @@ html,body{background:#f7f5fa;color:#30283a}
             width:42px !important; height:42px !important; min-width:42px !important;
             flex:0 0 42px !important; object-fit:contain !important;
         }
-        .sa-sidebar .admin-brand-text, .sa-sidebar .pelapor-brand strong, .sa-sidebar .satpam-brand strong,
+        .sa-sidebar .admin-brand-text, .sa-sidebar .pelapor-brand strong,
         .sa-sidebar .sa-brand-name {
             color:#fff !important; font-size:14px !important; line-height:1.35 !important;
             font-weight:700 !important;
         }
-        .sa-sidebar .admin-brand small, .sa-sidebar .pelapor-brand small, .sa-sidebar .satpam-brand small,
+        .sa-sidebar .admin-brand small, .sa-sidebar .pelapor-brand small,
         .sa-sidebar .sa-brand-role {
             display:block !important; margin-top:3px !important; color:#e6d9f3 !important;
             font-size:11px !important; line-height:1.35 !important; font-weight:400 !important;

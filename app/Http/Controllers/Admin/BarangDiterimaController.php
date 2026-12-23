@@ -175,7 +175,6 @@ class BarangDiterimaController extends Controller
                     'id_kampus' => $admin->id_kampus,
                     'sumber_penerimaan' => 'Langsung',
                     'id_admin_validator' => null,
-                    'id_satpam' => null,
                     'id_admin_penerima' => $admin->id_admin,
                     'nama_publik' => $validated['nama_publik'],
                     'kategori' => $validated['kategori'],

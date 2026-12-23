@@ -528,12 +528,6 @@
                                 <span class="actor-role">
                                     Admin
                                 </span>
-                            @elseif ($item->id_satpam)
-                                {{ $item->satpam->nama ?? '-' }}
-
-                                <span class="actor-role">
-                                    Satpam
-                                </span>
                             @else
                                 -
                             @endif

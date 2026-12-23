@@ -20,7 +20,6 @@ class CatatAktivitas
 
         if (in_array($routeNameForSkip, [
             'super-admin.admin-kampus.status',
-            'admin.satpam.status',
         ], true)) {
             return $response;
         }
@@ -44,7 +43,6 @@ class CatatAktivitas
         $aktor = [
             'id_super_admin' => null,
             'id_admin' => null,
-            'id_satpam' => null,
         ];
 
         switch ($auth['role']) {
@@ -54,10 +52,6 @@ class CatatAktivitas
 
             case 'admin_kampus':
                 $aktor['id_admin'] = $auth['id'];
-                break;
-
-            case 'satpam':
-                $aktor['id_satpam'] = $auth['id'];
                 break;
 
             default:
@@ -90,7 +84,7 @@ class CatatAktivitas
         $referensiKhusus = $request->attributes->get('catat_aktivitas_referensi');
         if (
             is_array($referensiKhusus)
-            && in_array($referensiKhusus['jenis'] ?? null, ['satpam', 'admin_kampus'], true)
+            && in_array($referensiKhusus['jenis'] ?? null, ['admin_kampus'], true)
             && is_numeric($referensiKhusus['id'] ?? null)
             && (int) $referensiKhusus['id'] > 0
         ) {
@@ -115,20 +109,6 @@ class CatatAktivitas
                 $tindakan = (bool) $target->status_aktif
                     ? 'Mengaktifkan Kembali Akun Admin'
                     : 'Menonaktifkan Akun Admin';
-            }
-        }
-
-        // Pencatatan khusus perubahan status Satpam.
-        if ($routeName === 'admin.satpam.status') {
-            $target = $route?->parameter('satpam');
-
-            if (is_object($target) && method_exists($target, 'getKey')) {
-                $referensiId = $target->getKey();
-                $referensiJenis = 'satpam';
-
-                $tindakan = (bool) $target->status_aktif
-                    ? 'Mengaktifkan Kembali Akun Satpam'
-                    : 'Menonaktifkan Akun Satpam';
             }
         }
 
@@ -169,7 +149,6 @@ class CatatAktivitas
             !in_array($routeName, [
                 'login.process',
                 'super-admin.admin-kampus.status',
-                'admin.satpam.status',
             ], true)
             && isset($aksiKhusus[$routeAction])
         ) {

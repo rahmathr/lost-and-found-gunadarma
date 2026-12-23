@@ -30,17 +30,13 @@ class RiwayatPengelolaanController extends Controller
             'jenis_tindakan' => ['nullable', 'string', 'max:255'],
         ]);
 
-        // Ambil aktivitas Admin dan Satpam dari kampus yang sama.
+        // Ambil aktivitas Admin dari kampus yang sama.
         // Aktivitas Super Admin tidak ditampilkan di sini.
         $query = RiwayatAktivitas::with([
             'admin',
-            'satpam',
         ])
             ->where(function ($query) use ($admin) {
                 $query->whereHas('admin', function ($subQuery) use ($admin) {
-                    $subQuery->where('id_kampus', $admin->id_kampus);
-                })
-                ->orWhereHas('satpam', function ($subQuery) use ($admin) {
                     $subQuery->where('id_kampus', $admin->id_kampus);
                 });
             });
@@ -78,9 +74,6 @@ class RiwayatPengelolaanController extends Controller
         $jenisTindakan = RiwayatAktivitas::query()
             ->where(function ($query) use ($admin) {
                 $query->whereHas('admin', function ($subQuery) use ($admin) {
-                    $subQuery->where('id_kampus', $admin->id_kampus);
-                })
-                ->orWhereHas('satpam', function ($subQuery) use ($admin) {
                     $subQuery->where('id_kampus', $admin->id_kampus);
                 });
             })

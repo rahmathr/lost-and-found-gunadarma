@@ -147,8 +147,8 @@
         @forelse ($aktivitas as $item)
             <tr>
                 <td>{{ $aktivitas->firstItem() + $loop->index }}</td><td>{{ $item->waktu?->format('d-m-Y H:i:s') ?? '-' }}</td>
-                <td>@if ($item->id_super_admin){{ $item->superAdmin->nama ?? '-' }}@elseif ($item->id_admin){{ $item->admin->nama ?? '-' }}@elseif ($item->id_satpam){{ $item->satpam->nama ?? '-' }}@else - @endif</td>
-                <td>@if ($item->id_super_admin)Super Admin @elseif ($item->id_admin)Admin @elseif ($item->id_satpam)Satpam @else Tidak diketahui @endif</td>
+                <td>@if ($item->id_super_admin){{ $item->superAdmin->nama ?? '-' }}@elseif ($item->id_admin){{ $item->admin->nama ?? '-' }}@else - @endif</td>
+                <td>@if ($item->id_super_admin)Super Admin @elseif ($item->id_admin)Admin @else Tidak diketahui @endif</td>
                 <td>{{ $item->tindakan }}</td><td>
     <span class="sa-reference">
         {{ $item->referensi_tampilan ?? '—' }}

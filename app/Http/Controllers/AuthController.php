@@ -32,7 +32,6 @@ class AuthController extends Controller
         $accounts = [
             ['table' => 'super_admin', 'id_column' => 'id_super_admin', 'role' => 'super_admin'],
             ['table' => 'admin', 'id_column' => 'id_admin', 'role' => 'admin_kampus'],
-            ['table' => 'satpam', 'id_column' => 'id_satpam', 'role' => 'satpam'],
             ['table' => 'pelapor_kehilangan', 'id_column' => 'id_pelapor', 'role' => 'pelapor'],
         ];
 
@@ -47,11 +46,11 @@ class AuthController extends Controller
                     'id' => $user->{$account['id_column']},
                     'role' => $account['role'],
                     'nama' => $user->nama,
-                    'nama_kampus' => in_array($account['role'], ['admin_kampus', 'satpam'], true)
+                    'nama_kampus' => in_array($account['role'], ['admin_kampus'], true)
                         ? DB::table('kampus')->where('id_kampus', $user->id_kampus)->value('nama_kampus')
                         : null,
                     'password_hash' => $user->password_hash,
-                    'status_aktif' => in_array($account['role'], ['admin_kampus', 'satpam'], true) ? (bool) $user->status_aktif : true,
+                    'status_aktif' => in_array($account['role'], ['admin_kampus'], true) ? (bool) $user->status_aktif : true,
                     'email_verified_at' => $account['role'] === 'pelapor' ? $user->email_verified_at : true,
                 ];
             }
@@ -103,7 +102,7 @@ class AuthController extends Controller
         ]);
 
         $email = Str::lower(trim($validated['email']));
-        foreach (['super_admin', 'admin', 'satpam', 'pelapor_kehilangan'] as $table) {
+        foreach (['super_admin', 'admin', 'pelapor_kehilangan'] as $table) {
             if (DB::table($table)->where('email', $email)->exists()) {
                 return back()->withErrors(['email' => 'Email sudah terdaftar. Gunakan email lain.'])
                     ->withInput($request->except(['password', 'password_confirmation']));
@@ -208,7 +207,6 @@ class AuthController extends Controller
         return match ($role) {
             'super_admin' => redirect()->route('dashboard.super-admin'),
             'admin_kampus' => redirect()->route('dashboard.admin'),
-            'satpam' => redirect()->route('dashboard.satpam'),
             'pelapor' => redirect()->route('dashboard.pelapor'),
             default => redirect()->route('login'),
         };

@@ -7,7 +7,6 @@ use App\Models\BarangDitemukan;
 use App\Models\Kampus;
 use App\Models\Klaim;
 use App\Models\LaporanKehilangan;
-use App\Models\Satpam;
 use App\Models\PelaporKehilangan;
 use Illuminate\Http\Request;
 
@@ -123,7 +122,6 @@ class DashboardController extends Controller
 
         $barangDalamAntrean = BarangDitemukan::where('id_kampus', $idKampus)
             ->whereIn('status', [
-                'Diterima Satpam',
                 'Diterima Admin',
                 'Dalam Pemeriksaan',
                 'Siap Dipublikasikan',
@@ -154,12 +152,10 @@ class DashboardController extends Controller
         ->limit(5)
         ->get();
     $antreanTerbaru = BarangDitemukan::with([
-            'satpam',
             'adminPenerima',
         ])
             ->where('id_kampus', $idKampus)
             ->whereIn('status', [
-                'Diterima Satpam',
                 'Diterima Admin',
                 'Dalam Pemeriksaan',
                 'Siap Dipublikasikan',
@@ -188,63 +184,6 @@ class DashboardController extends Controller
             'laporanAktif',        'laporanTerbaru',
             'antreanTerbaru',
             'klaimPerluTindakan'
-        ));
-    }
-
-    public function satpam(Request $request)
-    {
-        $auth = $request->session()->get('auth');
-
-        if (!$auth || $auth['role'] !== 'satpam') {
-            abort(403, 'Akses tidak diizinkan.');
-        }
-
-        $satpam = Satpam::with('kampus')
-            ->findOrFail($auth['id']);
-
-        $idSatpam = $satpam->id_satpam;
-
-        $totalBarang = BarangDitemukan::where('id_satpam', $idSatpam)
-            ->where('sumber_penerimaan', 'Satpam')
-            ->count();
-
-        $barangMenunggu = BarangDitemukan::where('id_satpam', $idSatpam)
-            ->where('sumber_penerimaan', 'Satpam')
-            ->whereIn('status', [
-                'Diterima Satpam',
-                'Diterima Admin',
-                'Dalam Pemeriksaan',
-                'Siap Dipublikasikan',
-            ])
-            ->count();
-
-        $barangDipublikasikan = BarangDitemukan::where('id_satpam', $idSatpam)
-            ->where('sumber_penerimaan', 'Satpam')
-            ->whereIn('status', [
-                'Dipublikasikan',
-                'Dalam Proses Penyerahan',
-                'Diserahkan',
-            ])
-            ->count();
-
-        $barangDitolak = BarangDitemukan::where('id_satpam', $idSatpam)
-            ->where('sumber_penerimaan', 'Satpam')
-            ->where('status', 'Ditolak')
-            ->count();
-
-        $barangTerbaru = BarangDitemukan::where('id_satpam', $idSatpam)
-            ->where('sumber_penerimaan', 'Satpam')
-            ->orderBy('id_barang', 'desc')
-            ->limit(5)
-            ->get();
-
-        return view('dashboard.satpam', compact(
-            'satpam',
-            'totalBarang',
-            'barangMenunggu',
-            'barangDipublikasikan',
-            'barangDitolak',
-            'barangTerbaru'
         ));
     }
 

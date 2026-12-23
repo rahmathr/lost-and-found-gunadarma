@@ -11,19 +11,13 @@ Aplikasi berbasis web untuk pengelolaan barang hilang dan barang temuan di lingk
 - Melihat riwayat aktivitas sistem.
 
 ### 2. Admin
-- Mengelola akun Satpam pada kampusnya.
 - Memeriksa dan memvalidasi barang temuan.
 - Mengelola laporan kehilangan serta percakapan dengan Pelapor.
 - Memeriksa dan memproses pengajuan klaim.
 - Mengelola proses dan riwayat penyerahan barang.
 - Melihat riwayat pengelolaan.
 
-### 3. Satpam
-- Mencatat barang temuan.
-- Mengelola data dan foto barang temuan.
-- Melihat riwayat penerimaan barang.
-
-### 4. Pelapor
+### 3. Pelapor
 - Melihat informasi barang temuan yang dipublikasikan.
 - Membuat dan mengelola laporan kehilangan.
 - Berkomunikasi dengan Admin melalui percakapan pada laporan.
@@ -125,7 +119,7 @@ Pastikan nama database sesuai dengan nilai `DB_DATABASE` pada file `.env`.
 php artisan migrate
 ```
 
-Migrasi akan membentuk struktur tabel aplikasi. Perintah ini tidak membuat akun Super Admin, Admin, Satpam, maupun Pelapor secara otomatis.
+Migrasi akan membentuk struktur tabel aplikasi. Perintah ini tidak membuat akun Super Admin, Admin, maupun Pelapor secara otomatis.
 
 Seeder utama saat ini hanya memanggil `KampusSeeder` untuk data dasar kampus. Tidak tersedia akun demo atau password bawaan. Pembuatan akun awal dengan hak Super Admin harus dilakukan melalui prosedur provisioning yang aman dan diotorisasi; jangan menambahkan akun dengan password tetap ke source code atau repository.
 
@@ -181,12 +175,12 @@ Nilai SMTP berbeda untuk setiap penyedia layanan. Jangan memasukkan kredensial e
 
 ## Ketentuan Akun dan Akses
 
-- Sistem memiliki empat role: Super Admin, Admin, Satpam, dan Pelapor.
-- Admin dan Satpam dibuat oleh role yang berwenang melalui pengelolaan akun di dalam aplikasi.
+- Sistem memiliki tiga role: Super Admin, Admin, dan Pelapor.
+- Admin dibuat oleh Super Admin melalui pengelolaan akun di dalam aplikasi.
 - Akun internal menggunakan alamat email dengan domain resmi `gunadarma.ac.id`.
 - Pendaftaran mandiri hanya untuk Pelapor dan menggunakan Gmail serta verifikasi OTP.
 - Alamat email harus unik di seluruh jenis akun.
-- Akun Admin dan Satpam dapat diaktifkan atau dinonaktifkan. Riwayat aktivitas tetap dipertahankan.
+- Akun Admin dapat diaktifkan atau dinonaktifkan. Riwayat aktivitas tetap dipertahankan.
 - Hak akses halaman dan data dibatasi berdasarkan role serta cakupan kampus.
 
 ## Pengujian
@@ -240,7 +234,6 @@ php artisan config:clear
 |---|---|
 | Super Admin | Pengelolaan kampus dan akun Admin lintas kampus |
 | Admin | Pengelolaan operasional barang hilang dan temuan pada kampusnya |
-| Satpam | Pencatatan serta pengelolaan barang temuan |
 | Pelapor | Pelaporan kehilangan, komunikasi, dan pengajuan klaim |
 
 ## Pengembang

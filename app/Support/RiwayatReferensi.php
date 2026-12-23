@@ -46,19 +46,6 @@ class RiwayatReferensi
             $simpanNama('admin_kampus', $query->get(), 'id_admin', 'nama');
         }
 
-        $ids = $ambilId('satpam');
-        if ($ids) {
-            $query = DB::table('satpam')
-                ->select('id_satpam', 'nama')
-                ->whereIn('id_satpam', $ids);
-
-            if ($idKampus !== null) {
-                $query->where('id_kampus', $idKampus);
-            }
-
-            $simpanNama('satpam', $query->get(), 'id_satpam', 'nama');
-        }
-
         $ids = $ambilId('barang_ditemukan');
         if ($ids) {
             $query = DB::table('barang_ditemukan')
@@ -103,7 +90,6 @@ class RiwayatReferensi
 
         $labelJenis = [
             'admin_kampus' => 'Admin',
-            'satpam' => 'Satpam',
             'barang_ditemukan' => 'Barang ditemukan',
             'klaim' => 'Klaim barang',
             'penyerahan' => 'Penyerahan barang',

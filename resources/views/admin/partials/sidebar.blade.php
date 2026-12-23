@@ -15,7 +15,7 @@
 
         <div class="nav-group">
             <div class="nav-group-title">Operasional Barang</div>
-            <a href="{{ route('admin.validasi-barang.index') }}" class="{{ request()->routeIs('admin.validasi-barang.*', 'admin.antrean-barang.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'inbox']) Antrean Validasi Barang</a>
+            <a href="{{ route('admin.validasi-barang.index') }}" class="{{ request()->routeIs('admin.validasi-barang.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'inbox']) Antrean Validasi Barang</a>
 
             <a href="{{ route('admin.barang-diterima.index') }}" class="{{ request()->routeIs('admin.barang-diterima.index', 'admin.barang-diterima.edit') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'package-check']) Daftar Barang Diterima</a>
 
@@ -26,7 +26,6 @@
 
         <div class="nav-group">
             <div class="nav-group-title">Pengelolaan dan Layanan</div>
-            <a href="{{ route('admin.satpam.index') }}" class="{{ request()->routeIs('admin.satpam.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'users']) Kelola Akun Satpam</a>
             <a href="{{ route('admin.manajemen-klaim.index') }}" class="{{ request()->routeIs('admin.manajemen-klaim.*') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'shield-check']) Verifikasi Klaim</a>
             <a href="{{ route('admin.penyerahan.index') }}" class="{{ request()->routeIs('admin.penyerahan.index', 'admin.penyerahan.show', 'admin.penyerahan.store') ? 'active' : '' }}">@include('shared.sidebar-icon', ['name' => 'handshake']) Penyerahan Barang</a>
         </div>

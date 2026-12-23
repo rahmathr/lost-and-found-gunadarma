@@ -16,7 +16,6 @@ class RiwayatAktivitas extends Model
     protected $fillable = [
         'id_super_admin',
         'id_admin',
-        'id_satpam',
         'tindakan',
         'waktu',
         'referensi_jenis',
@@ -45,15 +44,6 @@ class RiwayatAktivitas extends Model
             Admin::class,
             'id_admin',
             'id_admin'
-        );
-    }
-
-    public function satpam(): BelongsTo
-    {
-        return $this->belongsTo(
-            Satpam::class,
-            'id_satpam',
-            'id_satpam'
         );
     }
 }

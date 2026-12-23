@@ -12,7 +12,7 @@ class DetailKampusController extends Controller
 {
     public function show(int $kampus)
     {
-        $dataKampus = Kampus::with(['adminKampus', 'satpam'])
+        $dataKampus = Kampus::with(['adminKampus'])
             ->findOrFail($kampus);
 
         $idKampus = $dataKampus->id_kampus;
@@ -30,7 +30,6 @@ class DetailKampusController extends Controller
                 ])->count(),
             'barang_dalam_proses' => (clone $barangDitemukan)
                 ->whereIn('status', [
-                    'Diterima Satpam',
                     'Diterima Admin',
                     'Menunggu Validasi',
                     'Dalam Pemeriksaan',

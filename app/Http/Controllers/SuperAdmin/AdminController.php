@@ -92,7 +92,6 @@ class AdminController extends Controller
                 new GunadarmaEmail(),
                 'unique:admin,email',
                 'unique:super_admin,email',
-                'unique:satpam,email',
                 'unique:pelapor_kehilangan,email',
             ],
             'password' => [
@@ -182,7 +181,6 @@ class AdminController extends Controller
                 Rule::unique('admin', 'email')
                     ->ignore($adminKampus->id_admin, 'id_admin'),
                 'unique:super_admin,email',
-                'unique:satpam,email',
                 'unique:pelapor_kehilangan,email',
             ],
             'password' => [
@@ -244,7 +242,6 @@ class AdminController extends Controller
             RiwayatAktivitas::create([
                 'id_super_admin' => $auth['id'],
                 'id_admin' => null,
-                'id_satpam' => null,
                 'tindakan' => $akun->status_aktif
                     ? 'Admin diaktifkan kembali: ' . $akun->nama
                     : 'Admin dinonaktifkan: ' . $akun->nama,

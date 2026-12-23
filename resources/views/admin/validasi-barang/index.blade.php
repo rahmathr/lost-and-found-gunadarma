@@ -514,12 +514,6 @@
             <select id="validasi-sumber" name="sumber">
                 <option value="">Semua Sumber</option>
                 <option
-                    value="Satpam"
-                    @selected(request('sumber') === 'Satpam')
-                >
-                    Satpam
-                </option>
-                <option
                     value="Langsung"
                     @selected(request('sumber') === 'Langsung')
                 >
@@ -571,13 +565,8 @@
                         </td>
 
                         <td>
-                            @if ($item->sumber_penerimaan === 'Satpam')
-                                Satpam
-                                ({{ $item->satpam->nama ?? '-' }})
-                            @else
-                                Langsung
-                                ({{ $item->adminPenerima->nama ?? '-' }})
-                            @endif
+                            Langsung
+                            ({{ $item->adminPenerima->nama ?? '-' }})
                         </td>
 
                         <td>
@@ -593,7 +582,6 @@
                         <td class="validasi-status-cell">
                             @php
                                 $statusClass = match ($item->status) {
-                                    'Diterima Satpam',
                                     'Diterima Admin' => 'waiting',
 
                                     'Dalam Pemeriksaan' => 'checking',
@@ -621,7 +609,7 @@
                                 href="{{ route('admin.validasi-barang.show', $item->id_barang) }}"
                                 class="validasi-btn validasi-btn-detail"
                             >
-                                @if ($item->status === 'Diterima Satpam' || $item->status === 'Diterima Admin')
+                                @if ($item->status === 'Diterima Admin')
                                     Periksa
                                 @elseif ($item->status === 'Dalam Pemeriksaan')
                                     Lanjutkan

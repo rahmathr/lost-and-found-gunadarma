@@ -16,7 +16,6 @@ class RiwayatAktivitasSeeder extends Seeder
             [
                 'id_super_admin' => null,
                 'id_admin' => 1,
-                'id_satpam' => null,
                 'tindakan' => 'Memeriksa laporan barang temuan',
                 'referensi_jenis' => 'barang_ditemukan',
                 'referensi_id' => 1,

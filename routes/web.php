@@ -10,7 +10,6 @@ use App\Http\Controllers\SuperAdmin\KampusController;
 use App\Http\Controllers\SuperAdmin\AdminController;
 use App\Http\Controllers\SuperAdmin\RiwayatAktivitasController;
 
-use App\Http\Controllers\Admin\SatpamController;
 use App\Http\Controllers\Admin\ValidasiBarangController;
 use App\Http\Controllers\Admin\BarangDiterimaController;
 use App\Http\Controllers\Admin\ManajemenKlaimController;
@@ -21,8 +20,6 @@ use App\Http\Controllers\Admin\RiwayatPengelolaanController;
 use App\Http\Controllers\Pelapor\LaporanKehilanganController;
 use App\Http\Controllers\Pelapor\KlaimController;
 
-use App\Http\Controllers\Satpam\BarangTemuanController;
-use App\Http\Controllers\Satpam\RiwayatPenerimaanController;
 
 
 /*
@@ -90,10 +87,6 @@ Route::get('/dashboard/admin', [DashboardController::class, 'admin'])
     ->middleware('role:admin_kampus')
     ->name('dashboard.admin');
 
-Route::get('/dashboard/satpam', [DashboardController::class, 'satpam'])
-    ->middleware('role:satpam')
-    ->name('dashboard.satpam');
-
 Route::get('/dashboard/pelapor', [DashboardController::class, 'pelapor'])
     ->middleware('role:pelapor')
     ->name('dashboard.pelapor');
@@ -155,13 +148,6 @@ Route::middleware(['role:admin_kampus'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-
-        // Manajemen Satpam
-        Route::patch('satpam/{satpam}/status', [SatpamController::class, 'ubahStatus'])
-            ->name('satpam.status');
-
-        Route::resource('satpam', SatpamController::class)
-            ->except(['show', 'destroy']);
 
         // Validasi Barang
         Route::get(
@@ -383,40 +369,3 @@ Route::middleware(['role:pelapor'])
     });
 
 
-/*
-|--------------------------------------------------------------------------
-| Satpam
-|--------------------------------------------------------------------------
-*/
-
-Route::middleware(['role:satpam'])
-    ->prefix('satpam')
-    ->name('satpam.')
-    ->group(function () {
-
-        Route::resource('barang-temuan', BarangTemuanController::class)
-            ->parameters([
-                'barang-temuan' => 'barangTemuan',
-            ])
-            ->except(['show']);
-
-        Route::delete('barang-temuan/{id}/foto/{foto}', [BarangTemuanController::class, 'hapusFoto'])->name('barang-temuan.foto.hapus');
-        Route::post('barang-temuan/{id}/foto/{foto}/utama', [BarangTemuanController::class, 'fotoUtama'])->name('barang-temuan.foto.utama');
-
-        Route::get(
-            'riwayat-penerimaan',
-            [RiwayatPenerimaanController::class, 'index']
-        )->name('riwayat-penerimaan.index');
-
-        Route::get(
-            'riwayat-penerimaan/{id}',
-            [RiwayatPenerimaanController::class, 'show']
-        )->name('riwayat-penerimaan.show');
-
-        Route::get('profil', [\App\Http\Controllers\ProfilController::class, 'show'])
-            ->name('profil');
-        Route::put('profil/kata-sandi', [\App\Http\Controllers\ProfilController::class, 'updatePassword'])
-            ->middleware('throttle:5,1')
-            ->name('profil.password');
-
-    });

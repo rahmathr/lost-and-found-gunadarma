@@ -30,7 +30,6 @@ class RiwayatAktivitasController extends Controller
         $query = RiwayatAktivitas::with([
             'superAdmin',
             'admin',
-            'satpam',
         ]);
 
         if (!empty($validated['tanggal_mulai'])) {

@@ -12,7 +12,6 @@ class ProfilController extends Controller
     {
         $configs = [
             'pelapor' => ['table' => 'pelapor_kehilangan', 'key' => 'id_pelapor'],
-            'satpam' => ['table' => 'satpam', 'key' => 'id_satpam'],
             'admin_kampus' => ['table' => 'admin', 'key' => 'id_admin'],
             'super_admin' => ['table' => 'super_admin', 'key' => 'id_super_admin'],
         ];
@@ -27,7 +26,6 @@ class ProfilController extends Controller
         return match ($role) {
             'super_admin' => 'super-admin',
             'admin_kampus' => 'admin',
-            'satpam' => 'satpam',
             'pelapor' => 'pelapor',
             default => abort(403),
         };
@@ -60,7 +58,7 @@ class ProfilController extends Controller
 
         $campus = null;
 
-        if (in_array($role, ['satpam', 'admin_kampus'], true)) {
+        if ($role === 'admin_kampus') {
             $campus = DB::table('kampus')
                 ->where('id_kampus', $account->id_kampus)
                 ->value('nama_kampus');
@@ -68,7 +66,6 @@ class ProfilController extends Controller
 
         $labels = [
             'pelapor' => 'Pelapor',
-            'satpam' => 'Satpam',
             'admin_kampus' => 'Admin',
             'super_admin' => 'Super Admin',
         ];
@@ -77,7 +74,6 @@ class ProfilController extends Controller
             'layout' => match ($role) {
                 'super_admin' => 'super-admin.layouts.app',
                 'admin_kampus' => 'admin.layouts.app',
-                'satpam' => 'satpam.layouts.app',
                 'pelapor' => 'pelapor.layouts.app',
             },
             'account' => $account,
@@ -154,7 +150,6 @@ class ProfilController extends Controller
             $tables = [
                 'super_admin',
                 'admin',
-                'satpam',
                 'pelapor_kehilangan',
             ];
 

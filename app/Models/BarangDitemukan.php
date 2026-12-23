@@ -18,7 +18,6 @@ class BarangDitemukan extends Model
         'id_kampus',
         'sumber_penerimaan',
         'id_admin_validator',
-        'id_satpam',
         'id_admin_penerima',
         'nama_publik',
         'kategori',
@@ -50,15 +49,6 @@ class BarangDitemukan extends Model
             Admin::class,
             'id_admin_validator',
             'id_admin'
-        );
-    }
-
-    public function satpam(): BelongsTo
-    {
-        return $this->belongsTo(
-            Satpam::class,
-            'id_satpam',
-            'id_satpam'
         );
     }
 

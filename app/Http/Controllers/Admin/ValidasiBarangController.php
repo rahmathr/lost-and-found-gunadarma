@@ -25,7 +25,6 @@ class ValidasiBarangController extends Controller
         $admin = $this->adminLogin($request);
 
         return BarangDitemukan::with([
-            'satpam',
             'adminPenerima',
             'kampus',
             'foto'
@@ -41,7 +40,6 @@ class ValidasiBarangController extends Controller
         $admin = $this->adminLogin($request);
 
         $statusPilihan = [
-            'Diterima Satpam',
             'Diterima Admin',
             'Dalam Pemeriksaan',
             'Siap Dipublikasikan',
@@ -52,7 +50,6 @@ class ValidasiBarangController extends Controller
         ];
 
         $query = BarangDitemukan::with([
-            'satpam',
             'adminPenerima',
             'foto'
         ])
@@ -78,7 +75,7 @@ class ValidasiBarangController extends Controller
         // Filter sumber penerimaan.
         if (
             $request->filled('sumber') &&
-            in_array($request->sumber, ['Satpam', 'Langsung'], true)
+            in_array($request->sumber, ['Langsung'], true)
         ) {
             $query->where('sumber_penerimaan', $request->sumber);
         }
@@ -110,7 +107,7 @@ class ValidasiBarangController extends Controller
     {
         $barangTemuan = $this->cariBarang($request, $id);
 
-        if (!in_array($barangTemuan->status, ['Diterima Satpam', 'Diterima Admin'], true)) {
+        if (!in_array($barangTemuan->status, ['Diterima Admin'], true)) {
             return back()->with(
                 'error',
                 'Barang tidak dapat diproses dari status saat ini.'
@@ -177,7 +174,6 @@ class ValidasiBarangController extends Controller
         $barangTemuan = $this->cariBarang($request, $id);
 
         if (!in_array($barangTemuan->status, [
-            'Diterima Satpam',
             'Dalam Pemeriksaan',
             'Siap Dipublikasikan'
         ], true)) {
@@ -203,7 +199,6 @@ class ValidasiBarangController extends Controller
         $barangTemuan = $this->cariBarang($request, $id);
 
         if (!in_array($barangTemuan->status, [
-            'Diterima Satpam',
             'Dalam Pemeriksaan',
             'Siap Dipublikasikan'
         ], true)) {

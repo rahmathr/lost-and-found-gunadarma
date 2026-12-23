@@ -778,7 +778,6 @@
                 $dashboardRoute = match ($role) {
                     'super_admin' => 'dashboard.super-admin',
                     'admin_kampus' => 'dashboard.admin',
-                    'satpam' => 'dashboard.satpam',
                     'pelapor' => 'dashboard.pelapor',
                     default => 'login',
                 };

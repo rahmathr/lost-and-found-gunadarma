@@ -168,7 +168,6 @@ class ManajemenKlaimController extends Controller
                     RiwayatAktivitas::create([
                         'id_super_admin' => null,
                         'id_admin' => $admin->id_admin,
-                        'id_satpam' => null,
                         'tindakan' => 'Klaim Ditolak Otomatis karena Klaim Lain Disetujui',
                         'waktu' => now(),
                         'referensi_jenis' => 'klaim',

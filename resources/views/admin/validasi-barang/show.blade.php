@@ -621,11 +621,7 @@
                         <div class="detail-row">
                             <div class="detail-label">Sumber Penerimaan</div>
                             <div>
-                                @if ($barangTemuan->sumber_penerimaan === 'Satpam')
-                                    Satpam - {{ $barangTemuan->satpam->nama ?? '-' }}
-                                @else
-                                    Langsung - {{ $barangTemuan->adminPenerima->nama ?? '-' }}
-                                @endif
+                                Langsung - {{ $barangTemuan->adminPenerima->nama ?? '-' }}
                             </div>
                         </div>
 
@@ -655,7 +651,6 @@
 
                             @php
                                 $statusClass = match ($barangTemuan->status) {
-                                    'Diterima Satpam',
                                     'Diterima Admin' => 'waiting',
 
                                     'Dalam Pemeriksaan' => 'checking',
@@ -693,7 +688,7 @@
                     </div>
 
                     <div class="panel-body">
-                        @if (in_array($barangTemuan->status, ['Diterima Satpam', 'Diterima Admin'], true))
+                        @if (in_array($barangTemuan->status, ['Diterima Admin'], true))
                             <p>
                                 Barang baru diterima dan menunggu pemeriksaan Admin.
                             </p>
@@ -843,8 +838,8 @@
 
                     <div class="panel-body">
                         <div class="flow">
-                            <div class="flow-step {{ in_array($barangTemuan->status, ['Diterima Satpam', 'Diterima Admin'], true) ? 'flow-current' : '' }}">
-                                {{ $barangTemuan->sumber_penerimaan === 'Satpam' ? 'Diterima Satpam' : 'Diterima Admin' }}
+                            <div class="flow-step {{ in_array($barangTemuan->status, ['Diterima Admin'], true) ? 'flow-current' : '' }}">
+                                Diterima Admin
                             </div>
 
                             <div>↓</div>
