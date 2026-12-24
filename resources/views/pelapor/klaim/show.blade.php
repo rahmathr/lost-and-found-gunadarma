@@ -193,6 +193,18 @@
             padding: 11px !important;
         }
     }
+        /* lf-klaim-spacing-v1-start */
+        .pelapor-content-panel form .form-help {
+            display: block !important;
+            margin-top: 8px !important;
+            margin-bottom: 0 !important;
+            line-height: 1.55 !important;
+        }
+        .pelapor-content-panel form label[for="keterangan_privat"] {
+            display: block !important;
+            margin-top: 20px !important;
+        }
+        /* lf-klaim-spacing-v1-end */
 </style>
 @endpush
 
