@@ -308,7 +308,7 @@
                         {{ $barangTemuan->kampus->nama_kampus ?? '-' }}<br>
 
                         Ditemukan:
-                        {{ $barangTemuan->tanggal_ditemukan->format('d M Y') }}<br>
+                        {{ $barangTemuan->tanggal_ditemukan->translatedFormat('d M Y') }}<br>
 
                         Lokasi:
                         {{ $barangTemuan->lokasi_ditemukan }}
@@ -337,7 +337,7 @@
                                 value="{{ $laporanPilihan->id_laporan }}"
                                 @selected((string) old('id_laporan') === (string) $laporanPilihan->id_laporan)
                             >
-                                {{ $laporanPilihan->nama_barang }} | {{ $laporanPilihan->tanggal_hilang?->format('d-m-Y') }}
+                                {{ $laporanPilihan->nama_barang }} | {{ $laporanPilihan->tanggal_hilang?->translatedFormat('d M Y') }}
                             </option>
                         @endforeach
                     </select>

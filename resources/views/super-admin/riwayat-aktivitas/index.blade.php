@@ -146,7 +146,7 @@
         <tbody>
         @forelse ($aktivitas as $item)
             <tr>
-                <td>{{ $aktivitas->firstItem() + $loop->index }}</td><td>{{ $item->waktu?->format('d-m-Y H:i:s') ?? '-' }}</td>
+                <td>{{ $aktivitas->firstItem() + $loop->index }}</td><td>{{ $item->waktu?->translatedFormat('d M Y, H:i:s') ?? '-' }}</td>
                 <td>@if ($item->id_super_admin){{ $item->superAdmin->nama ?? '-' }}@elseif ($item->id_admin){{ $item->admin->nama ?? '-' }}@else - @endif</td>
                 <td>@if ($item->id_super_admin)Super Admin @elseif ($item->id_admin)Admin @else Tidak diketahui @endif</td>
                 <td>{{ $item->tindakan }}</td><td>

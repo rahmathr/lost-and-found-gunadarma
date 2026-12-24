@@ -628,7 +628,7 @@
                         <div class="detail-row">
                             <div class="detail-label">Tanggal Ditemukan</div>
                             <div>
-                                {{ $barangTemuan->tanggal_ditemukan ? $barangTemuan->tanggal_ditemukan->format('d-m-Y') : '-' }}
+                                {{ $barangTemuan->tanggal_ditemukan ? $barangTemuan->tanggal_ditemukan->translatedFormat('d M Y') : '-' }}
                             </div>
                         </div>
 

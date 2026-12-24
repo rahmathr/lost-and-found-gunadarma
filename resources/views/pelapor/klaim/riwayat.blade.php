@@ -139,7 +139,7 @@
                 <tr>
                     <td>{{ $klaim->firstItem() + $loop->index }}</td>
                     <td>{{ $item->barangDitemukan->nama_publik ?? '-' }}</td>
-                    <td>{{ $item->tanggal_klaim->format('d-m-Y H:i') }}</td>
+                    <td>{{ $item->tanggal_klaim->translatedFormat('d M Y, H:i') }}</td>
                     @php
                         $statusRiwayat = $item->penyerahan ? 'Diserahkan' : $item->status;
                         $kelasStatus = match ($statusRiwayat) {

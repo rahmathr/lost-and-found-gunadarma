@@ -153,7 +153,7 @@
                     <td>{{ $item->nama_publik }}</td>
                     <td>{{ $item->kategori }}</td>
                     <td>{{ $item->kampus->nama_kampus ?? '-' }}</td>
-                    <td>{{ $item->tanggal_ditemukan->format('d-m-Y') }}</td>
+                    <td>{{ $item->tanggal_ditemukan->translatedFormat('d M Y') }}</td>
                     <td>{{ $item->lokasi_ditemukan }}</td>
                     <td>
                         <a

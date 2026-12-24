@@ -520,7 +520,7 @@
                     <div class="claim-detail-row">
                         <span class="claim-label">Tanggal Ditemukan</span>
                         {{ $klaim->barangDitemukan->tanggal_ditemukan
-                            ? \Carbon\Carbon::parse($klaim->barangDitemukan->tanggal_ditemukan)->format('d M Y')
+                            ? \Carbon\Carbon::parse($klaim->barangDitemukan->tanggal_ditemukan)->translatedFormat('d M Y')
                             : '-' }}
                     </div>
 
@@ -560,7 +560,7 @@
                     <div class="claim-detail-row">
                         <span class="claim-label">Tanggal Klaim</span>
                         {{ $klaim->tanggal_klaim
-                            ? $klaim->tanggal_klaim->format('d M Y H:i')
+                            ? $klaim->tanggal_klaim->translatedFormat('d M Y, H:i')
                             : '-' }}
                     </div>
 

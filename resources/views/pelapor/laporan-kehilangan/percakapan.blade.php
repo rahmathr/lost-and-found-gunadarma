@@ -161,7 +161,7 @@
                     <div class="message-item {{ $pesan->pengirim_role === 'pelapor' ? 'is-pelapor' : 'is-admin' }}">
                         <div class="message-meta">
                             <span>{{ $pesan->pengirim_role === 'pelapor' ? 'Anda' : 'Admin | ' . ($pesan->adminPengirim?->nama ?: 'Admin') }}</span>
-                            <span>{{ $pesan->created_at?->format('d M Y, H:i') ?? '-' }}</span>
+                            <span>{{ $pesan->created_at?->translatedFormat('d M Y, H:i') ?? '-' }}</span>
                         </div>
                         <div class="message-text">{{ $pesan->pesan }}</div>
                     </div>

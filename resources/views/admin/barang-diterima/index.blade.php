@@ -371,7 +371,7 @@
 
                             <td>
                                 {{ $item->tanggal_ditemukan
-                                    ? \Carbon\Carbon::parse($item->tanggal_ditemukan)->format('d-m-Y')
+                                    ? \Carbon\Carbon::parse($item->tanggal_ditemukan)->translatedFormat('d M Y')
                                     : '-' }}
                             </td>
 
@@ -388,7 +388,7 @@
                                 </span>
                             </td>
 
-                            <td>
+                            <td class="action-cell">
                                 <div class="action-group">
                                     <a
                                         href="{{ route('admin.barang-diterima.edit', $item->id_barang) }}"

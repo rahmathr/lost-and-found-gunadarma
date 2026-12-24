@@ -101,7 +101,7 @@
                                 <td>{{ $laporan->kampus->nama_kampus ?? '-' }}</td>
                                 <td>
                                     {{ $laporan->tanggal_hilang
-                                        ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->format('d-m-Y')
+                                        ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->translatedFormat('d M Y')
                                         : '-' }}
                                 </td>
                                 <td><span class="status {{ match ($laporan->status) {
@@ -150,7 +150,7 @@
 
                                 <td>
                                     {{ $klaim->tanggal_klaim
-                                        ? \Carbon\Carbon::parse($klaim->tanggal_klaim)->format('d-m-Y H:i')
+                                        ? \Carbon\Carbon::parse($klaim->tanggal_klaim)->translatedFormat('d M Y, H:i')
                                         : '-' }}
                                 </td>
 

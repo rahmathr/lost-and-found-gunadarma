@@ -916,6 +916,37 @@ button.lf-password-toggle svg{display:block!important;width:21px!important;heigh
         box-sizing: border-box !important;
     }
 }</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <style>
+        .flatpickr-alt-input {
+            cursor: pointer;
+            background-color: #fff;
+            box-sizing: border-box;
+        }
+        .flatpickr-calendar {
+            z-index: 9999;
+        }
+    </style>
+    <style>
+        /* lf-ui-polish-v1: panah dropdown select tidak mepet */
+        html body select:not([multiple]):not([size]):not(.flatpickr-monthDropdown-months) {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233f344d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 14px center !important;
+            background-size: 16px 16px !important;
+            padding-right: 42px !important;
+            cursor: pointer;
+        }
+        html body select:not([multiple]):not([size]):not(.flatpickr-monthDropdown-months)::-ms-expand {
+            display: none;
+        }
+        html body select:not([multiple]):not([size]):not(.flatpickr-monthDropdown-months):disabled {
+            cursor: not-allowed;
+        }
+    </style>
 </head>
 
 <body>
@@ -1056,5 +1087,85 @@ button.lf-password-toggle svg{display:block!important;width:21px!important;heigh
 
 
 @include('shared.confirmation-modal')
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/id.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof flatpickr !== 'function') {
+                return;
+            }
+            if (flatpickr.l10ns && flatpickr.l10ns.id) {
+                flatpickr.localize(flatpickr.l10ns.id);
+            }
+
+            document.querySelectorAll('input[type="date"]').forEach(function (el) {
+                if (el._flatpickr) {
+                    return;
+                }
+
+                var isRequired = el.hasAttribute('required');
+                var originalPlaceholder = el.getAttribute('placeholder') || 'Pilih tanggal';
+                var originalAriaLabel = el.getAttribute('aria-label');
+
+                flatpickr(el, {
+                    dateFormat: 'Y-m-d',
+                    altInput: true,
+                    altFormat: 'd M Y',
+                    altInputClass: 'flatpickr-alt-input',
+                    allowInput: true,
+                    disableMobile: true,
+                    minDate: el.getAttribute('min') || undefined,
+                    maxDate: el.getAttribute('max') || undefined,
+                    onReady: function (selectedDates, dateStr, instance) {
+                        var visible = instance.altInput;
+                        if (!visible) {
+                            return;
+                        }
+
+                        visible.setAttribute('autocomplete', 'off');
+                        visible.setAttribute('placeholder', originalPlaceholder);
+                        if (originalAriaLabel) {
+                            visible.setAttribute('aria-label', originalAriaLabel);
+                        }
+
+                        // Pindahkan validasi HTML5 required ke input yang terlihat
+                        if (isRequired) {
+                            el.required = false;
+                            visible.required = true;
+                        }
+
+                        // Cegah ketikan tanggal acak; Backspace/Delete mengosongkan tanggal
+                        visible.addEventListener('keydown', function (e) {
+                            if (e.key === 'Tab' || e.key === 'Enter' || e.key === 'Escape') {
+                                return;
+                            }
+                            if (e.key === 'Backspace' || e.key === 'Delete') {
+                                e.preventDefault();
+                                instance.clear();
+                                el.dispatchEvent(new Event('input', { bubbles: true }));
+                                return;
+                            }
+                            e.preventDefault();
+                        });
+
+                        // Klik pada <label for="..."> membuka kalender
+                        if (el.id) {
+                            var label = document.querySelector('label[for="' + el.id.replace(/"/g, '\\"') + '"]');
+                            if (label) {
+                                label.addEventListener('click', function (e) {
+                                    e.preventDefault();
+                                    instance.open();
+                                });
+                            }
+                        }
+                    },
+                    onChange: function () {
+                        // Picu event input agar pratinjau JS (mis. create.blade.php) ikut terbarui
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

@@ -731,7 +731,7 @@
             <span class="report-info-label">Tanggal Hilang</span>
             <div class="report-info-value">
                 {{ $laporan->tanggal_hilang
-                    ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->format('d M Y')
+                    ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->translatedFormat('d M Y')
                     : '-' }}
             </div>
         </div>
@@ -863,7 +863,7 @@
                                     <div class="message-item {{ $pesan->pengirim_role === 'admin_kampus' ? 'is-admin' : 'is-pelapor' }}">
                                         <div class="message-meta">
                                             <span>{{ $pesan->pengirim_role === 'admin_kampus' ? 'Anda' : ($laporan->pelapor->nama ?? 'Pelapor') }}</span>
-                                            <span>{{ $pesan->created_at?->format('d M Y, H:i') ?? '-' }}</span>
+                                            <span>{{ $pesan->created_at?->translatedFormat('d M Y, H:i') ?? '-' }}</span>
                                         </div>
                                         <div class="message-text">{{ $pesan->pesan }}</div>
                                     </div>

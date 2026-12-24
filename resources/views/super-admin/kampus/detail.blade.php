@@ -84,7 +84,7 @@
                 @forelse ($barangTerbaru as $barang)
                     <tr>
                         <td>{{ $barang->nama_publik }}</td><td>{{ $barang->kategori }}</td>
-                        <td>{{ $barang->tanggal_ditemukan?->format('d-m-Y') ?? '-' }}</td><td>{{ $barang->lokasi_ditemukan }}</td>
+                        <td>{{ $barang->tanggal_ditemukan?->translatedFormat('d M Y') ?? '-' }}</td><td>{{ $barang->lokasi_ditemukan }}</td>
                         <td>{{ $barang->sumber_penerimaan }}</td><td><span class="kampus-detail-status {{ match ($barang->status) {
                             'Ditolak' => 'status-rejected',
                             'Dipublikasikan', 'Diserahkan' => 'status-approved',
@@ -109,7 +109,7 @@
                 @forelse ($laporanTerbaru as $laporan)
                     <tr>
                         <td>{{ $laporan->nama_barang }}</td>
-                        <td>{{ $laporan->tanggal_hilang?->format('d-m-Y') ?? '-' }}</td>
+                        <td>{{ $laporan->tanggal_hilang?->translatedFormat('d M Y') ?? '-' }}</td>
                         <td>{{ $laporan->lokasi_hilang }}</td><td><span class="kampus-detail-status {{ match ($laporan->status) {
                             'Diajukan' => 'status-pending',
                             'Dalam Penanganan', 'Menunggu Informasi' => 'status-other',

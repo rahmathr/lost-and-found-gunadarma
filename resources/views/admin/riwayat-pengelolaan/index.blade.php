@@ -517,7 +517,7 @@
                     <tr>
                         <td>
                             {{ $item->waktu
-                                ? $item->waktu->format('d M Y H:i')
+                                ? $item->waktu->translatedFormat('d M Y, H:i')
                                 : '-' }}
                         </td>
 

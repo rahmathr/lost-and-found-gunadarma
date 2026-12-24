@@ -490,7 +490,7 @@
 
                             <td>
                                 {{ $item->tanggal_klaim
-                                    ? \Carbon\Carbon::parse($item->tanggal_klaim)->format('d M Y')
+                                    ? \Carbon\Carbon::parse($item->tanggal_klaim)->translatedFormat('d M Y')
                                     : '-' }}
                             </td>
 

@@ -310,7 +310,7 @@
 
                             <td>
                                 {{ $item->tanggal_klaim
-                                    ? $item->tanggal_klaim->format('d M Y')
+                                    ? $item->tanggal_klaim->translatedFormat('d M Y')
                                     : '-' }}
                             </td>
 

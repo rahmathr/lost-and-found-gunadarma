@@ -445,7 +445,7 @@
                             </td>
 
                             <td>
-                                {{ $item->tanggal_penyerahan->format('d-m-Y H:i') }}
+                                {{ $item->tanggal_penyerahan->translatedFormat('d M Y, H:i') }}
                             </td>
 
                             <td>

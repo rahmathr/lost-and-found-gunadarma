@@ -494,7 +494,7 @@
 
                     <div class="report-meta">
                         Tanggal kehilangan:
-                        {{ $laporan->tanggal_hilang ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->format('d-m-Y') : '-' }}
+                        {{ $laporan->tanggal_hilang ? \Carbon\Carbon::parse($laporan->tanggal_hilang)->translatedFormat('d M Y') : '-' }}
                     </div>
 
                     <div style="margin: 8px 0;">

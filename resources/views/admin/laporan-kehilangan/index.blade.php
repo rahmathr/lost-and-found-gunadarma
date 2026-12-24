@@ -310,7 +310,7 @@
 
                             <td>
                                 {{ $item->tanggal_hilang
-                                    ? \Carbon\Carbon::parse($item->tanggal_hilang)->format('d M Y')
+                                    ? \Carbon\Carbon::parse($item->tanggal_hilang)->translatedFormat('d M Y')
                                     : '-' }}
                             </td>
 

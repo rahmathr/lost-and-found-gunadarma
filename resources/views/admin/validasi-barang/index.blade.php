@@ -571,7 +571,7 @@
 
                         <td>
                             {{ $item->tanggal_ditemukan
-                                ? $item->tanggal_ditemukan->format('d M Y')
+                                ? $item->tanggal_ditemukan->translatedFormat('d M Y')
                                 : '-' }}
                         </td>
 

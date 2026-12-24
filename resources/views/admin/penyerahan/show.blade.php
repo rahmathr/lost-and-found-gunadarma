@@ -398,7 +398,7 @@
 
         <div class="detail">
             <span class="label">Tanggal Klaim</span>
-            {{ $klaim->tanggal_klaim->format('d-m-Y H:i') }}
+            {{ $klaim->tanggal_klaim->translatedFormat('d M Y, H:i') }}
         </div>
 
         <div class="detail">

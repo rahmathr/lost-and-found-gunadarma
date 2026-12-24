@@ -45,7 +45,7 @@
         <div class="summary-card">
             <div class="summary-label">Tanggal Pengajuan</div>
             <strong style="display:block;margin-top:12px;">
-                {{ $item->tanggal_klaim?->format('d-m-Y H:i') ?? '-' }}
+                {{ $item->tanggal_klaim?->translatedFormat('d M Y, H:i') ?? '-' }}
             </strong>
         </div>
     </section>
@@ -68,7 +68,7 @@
                 </tr>
                 <tr>
                     <th>Tanggal Ditemukan</th>
-                    <td>{{ $item->barangDitemukan?->tanggal_ditemukan?->format('d-m-Y') ?? '-' }}</td>
+                    <td>{{ $item->barangDitemukan?->tanggal_ditemukan?->translatedFormat('d M Y') ?? '-' }}</td>
                 </tr>
                 <tr>
                     <th>Lokasi Ditemukan</th>
@@ -163,7 +163,7 @@
                     </tr>
                     <tr>
                         <th>Tanggal dan Waktu</th>
-                        <td>{{ $item->penyerahan->tanggal_penyerahan?->format('d-m-Y H:i') ?? '-' }}</td>
+                        <td>{{ $item->penyerahan->tanggal_penyerahan?->translatedFormat('d M Y, H:i') ?? '-' }}</td>
                     </tr>
                     <tr>
                         <th>Dicatat oleh Admin</th>

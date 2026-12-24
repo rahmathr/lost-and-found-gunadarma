@@ -475,21 +475,19 @@
                                         {{ $admin->status_aktif ? 'Aktif' : 'Nonaktif' }}
                                     </span>
                                 </td>
-                                <td>
-                                    <a
+                                <td class="sa-admin-action-cell"><div class="sa-admin-row-actions"><a
                                         href="{{ route('super-admin.admin-kampus.index', ['edit' => $admin->id_admin]) }}"
                                         class="sa-btn"
                                     >
                                         Ubah
                                     </a>
-                                    <form action="{{ route('super-admin.admin-kampus.status', $admin->id_admin) }}" method="POST" style="display:inline-flex;margin-left:6px" data-confirm="Yakin ingin {{ $admin->status_aktif ? 'menonaktifkan' : 'mengaktifkan kembali' }} akun ini?">
+                                    <form action="{{ route('super-admin.admin-kampus.status', $admin->id_admin) }}" method="POST" style="display:inline-flex;margin:0" data-confirm="Yakin ingin {{ $admin->status_aktif ? 'menonaktifkan' : 'mengaktifkan kembali' }} akun ini?">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="sa-btn" style="background-color:{{ $admin->status_aktif ? '#b42318' : '#15803d' }} !important;border-color:{{ $admin->status_aktif ? '#b42318' : '#15803d' }} !important;color:#ffffff !important">
                                             {{ $admin->status_aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                         </button>
-                                    </form>
-                                </td>
+                                    </form></div></td>
                             </tr>
                         @empty
                             <tr>

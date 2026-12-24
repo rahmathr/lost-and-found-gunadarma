@@ -750,6 +750,26 @@
 }
 
 </style>
+    <style>
+        /* lf-ui-polish-v1: panah dropdown select tidak mepet */
+        html body select:not([multiple]):not([size]):not(.flatpickr-monthDropdown-months) {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233f344d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 14px center !important;
+            background-size: 16px 16px !important;
+            padding-right: 42px !important;
+            cursor: pointer;
+        }
+        html body select:not([multiple]):not([size]):not(.flatpickr-monthDropdown-months)::-ms-expand {
+            display: none;
+        }
+        html body select:not([multiple]):not([size]):not(.flatpickr-monthDropdown-months):disabled {
+            cursor: not-allowed;
+        }
+    </style>
 </head>
 
 <body>
