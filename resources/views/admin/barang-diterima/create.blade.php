@@ -418,7 +418,55 @@
         object-fit: contain !important;
         object-position: center;
     }
-
+        /* lf-preview-polish-v3-start */
+        html body .admin-kampus-admin-barang-diterima-create-blade-php .record-page .preview-image.has-multiple {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-template-rows: none !important;
+            grid-auto-rows: max-content !important;
+            grid-auto-flow: row !important;
+            align-content: start !important;
+            align-items: start !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+            flex: 0 0 auto !important;
+            gap: 8px !important;
+            padding: 8px !important;
+            overflow: hidden !important;
+            box-sizing: border-box !important;
+        }
+        html body .admin-kampus-admin-barang-diterima-create-blade-php .record-page .preview-image.has-multiple img {
+            position: static !important;
+            display: block !important;
+            width: 100% !important;
+            height: 110px !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            object-fit: cover !important;
+            border-radius: 6px !important;
+        }
+        /* Foto pertama (utama) membentang penuh di atas */
+        html body .admin-kampus-admin-barang-diterima-create-blade-php .record-page .preview-image.has-multiple img:first-child {
+            grid-column: 1 / -1 !important;
+            height: 190px !important;
+        }
+        /* Tepat 2 foto: sejajar 2 kolom sama tinggi */
+        html body .admin-kampus-admin-barang-diterima-create-blade-php .record-page .preview-image.has-multiple:has(img:nth-child(2):last-child) img {
+            grid-column: auto !important;
+            height: 145px !important;
+        }
+        /* Tepat 4 foto: 1 utama di atas + 3 thumbnail sejajar di bawah */
+        html body .admin-kampus-admin-barang-diterima-create-blade-php .record-page .preview-image.has-multiple:has(img:nth-child(4):last-child) {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+        html body .admin-kampus-admin-barang-diterima-create-blade-php .record-page .preview-image.has-multiple:has(img:nth-child(4):last-child) img:not(:first-child) {
+            height: 82px !important;
+        }
+        /* lf-preview-polish-v3-end */
 </style>
 @endsection
 
